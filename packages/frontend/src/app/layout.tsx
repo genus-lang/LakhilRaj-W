@@ -3,8 +3,8 @@ import { Providers } from './providers';
 import '../styles/globals.css';
 
 export const metadata: Metadata = {
-  title: 'NGO E-Commerce Platform',
-  description: 'Supporting communities through sustainable commerce',
+  title: 'Lakhil Raj Welfare Foundation',
+  description: 'NGO Supporting communities through sustainable commerce',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
