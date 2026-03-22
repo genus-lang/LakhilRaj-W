@@ -1,5 +1,6 @@
 # Worker Dockerfile
 FROM node:18-alpine AS base
+RUN apk add --no-cache openssl
 RUN corepack enable && corepack prepare pnpm@8.15.0 --activate
 
 # Dependencies stage
