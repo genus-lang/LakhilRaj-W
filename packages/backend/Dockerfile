@@ -17,6 +17,10 @@ COPY . .
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY --from=dependencies /app/packages/backend/node_modules ./packages/backend/node_modules
 COPY --from=dependencies /app/packages/shared/node_modules ./packages/shared/node_modules
+
+# Must generate Prisma client inside builder for TS compiler
+RUN pnpm --filter @ngo-ecommerce/backend exec prisma generate
+
 RUN pnpm --filter @ngo-ecommerce/shared build
 RUN pnpm --filter @ngo-ecommerce/backend build
 
