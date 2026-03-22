@@ -30,7 +30,10 @@ RUN adduser --system --uid 1001 worker
 
 COPY --from=builder --chown=worker:nodejs /app/packages/worker/dist ./packages/worker/dist
 COPY --from=builder --chown=worker:nodejs /app/packages/shared/dist ./packages/shared/dist
+# In a pnpm workspace, hoisted dependencies are stored in the root `node_modules`
+COPY --from=builder --chown=worker:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=worker:nodejs /app/packages/worker/node_modules ./packages/worker/node_modules
+COPY --from=builder --chown=worker:nodejs /app/packages/shared/node_modules ./packages/shared/node_modules
 COPY --from=builder --chown=worker:nodejs /app/packages/worker/package.json ./packages/worker/
 
 # Create logs directory

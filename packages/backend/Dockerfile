@@ -34,7 +34,10 @@ RUN adduser --system --uid 1001 apiuser
 
 COPY --from=builder --chown=apiuser:nodejs /app/packages/backend/dist ./packages/backend/dist
 COPY --from=builder --chown=apiuser:nodejs /app/packages/shared/dist ./packages/shared/dist
+# In a pnpm workspace, hoisted dependencies are stored in the root `node_modules`
+COPY --from=builder --chown=apiuser:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=apiuser:nodejs /app/packages/backend/node_modules ./packages/backend/node_modules
+COPY --from=builder --chown=apiuser:nodejs /app/packages/shared/node_modules ./packages/shared/node_modules
 COPY --from=builder --chown=apiuser:nodejs /app/packages/backend/package.json ./packages/backend/
 COPY --from=builder --chown=apiuser:nodejs /app/packages/backend/prisma ./packages/backend/prisma
 
