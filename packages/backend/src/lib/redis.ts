@@ -2,6 +2,7 @@ import Redis, { RedisOptions } from 'ioredis';
 import { logger } from '../utils/logger';
 
 const redisOptions: RedisOptions = {
+  family: 0, // Railway private networking uses IPv6
   retryStrategy: times => {
     const delay = Math.min(times * 50, 2000);
     return delay;

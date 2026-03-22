@@ -4,12 +4,17 @@ import { RedisOptions } from 'ioredis';
 const parseRedisUrl = (url: string): RedisOptions => {
   try {
     const parsed = new URL(url);
+    const dbPath = parsed.pathname.slice(1);
+    const dbNum = dbPath ? parseInt(dbPath, 10) : 0;
+
     return {
       host: parsed.hostname,
       port: parseInt(parsed.port || '6379'),
       password: parsed.password || undefined,
       username: parsed.username || undefined,
-      db: parsed.pathname ? parseInt(parsed.pathname.slice(1)) : undefined,
+      db: isNaN(dbNum) ? 0 : dbNum,
+      family: 0, // Railway private networking uses IPv6
+      ...(url.startsWith('rediss://') ? { tls: { rejectUnauthorized: false } } : {})
     };
   } catch (e) {
     return {};
@@ -18,6 +23,7 @@ const parseRedisUrl = (url: string): RedisOptions => {
 
 const options: RedisOptions = {
   maxRetriesPerRequest: null,
+  family: 0,
 };
 
 // Export configured IORedis options suitable for Bull
