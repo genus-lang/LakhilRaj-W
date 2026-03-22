@@ -5,7 +5,7 @@ import { useThemeLanguage, languageNames } from '../contexts/ThemeLanguageContex
 import { X } from 'lucide-react';
 
 export default function ThemeLanguagePopup() {
-  const { theme, toggleTheme, language, setLanguage, t } = useThemeLanguage();
+  const { theme, toggleTheme, language, setLanguage } = useThemeLanguage();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -28,6 +28,9 @@ export default function ThemeLanguagePopup() {
         clearTimeout(hideTimer);
       };
     }
+    
+    // Explicit return for TypeScript when condition is not met
+    return undefined;
   }, []);
 
   const closePopup = () => {
@@ -38,7 +41,7 @@ export default function ThemeLanguagePopup() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-5 w-80 md:w-96 animate-fade-in-up">
+    <div className="fixed bottom-4 right-4 z-[9999] bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-5 w-80 md:w-96 animate-fade-in-up">
       <button 
         onClick={closePopup}
         className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
