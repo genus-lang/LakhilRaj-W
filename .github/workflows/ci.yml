@@ -104,6 +104,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate Prisma client
+        if: needs.detect-changes.outputs.has_backend == 'true'
+        run: |
+          cd packages/backend
+          pnpm prisma generate
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/dummy_db?schema=public"
+
       - name: Lint frontend files
         if: needs.detect-changes.outputs.has_frontend == 'true'
         run: |
@@ -194,6 +202,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate Prisma client
+        if: needs.detect-changes.outputs.has_backend == 'true'
+        run: |
+          cd packages/backend
+          pnpm prisma generate
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/dummy_db?schema=public"
+
       - name: Type check shared (if affected)
         if: needs.detect-changes.outputs.has_shared == 'true'
         run: |
@@ -266,6 +282,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate Prisma client
+        if: needs.detect-changes.outputs.has_backend == 'true'
+        run: |
+          cd packages/backend
+          pnpm prisma generate
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/dummy_db?schema=public"
+
       - name: Build shared (if affected or needed)
         if: |
           needs.detect-changes.outputs.has_shared == 'true' ||
@@ -335,9 +359,13 @@ jobs:
           echo "Validating Prisma schema..."
           pnpm prisma validate
           pnpm prisma format --check
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/dummy_db?schema=public"
 
       - name: Generate Prisma client
         run: |
           cd packages/backend
           echo "Generating Prisma client..."
           pnpm prisma generate
+        env:
+          DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/dummy_db?schema=public"
