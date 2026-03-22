@@ -3,7 +3,7 @@ import { logger } from '../utils/logger';
 
 export default function reportWorker() {
   reportQueue.process('generate-sales-report', async job => {
-    const { startDate, endDate, userId } = job.data;
+    const { startDate, endDate } = job.data;
 
     logger.info(`Generating sales report: ${startDate} to ${endDate}`);
 
@@ -23,7 +23,7 @@ export default function reportWorker() {
   });
 
   reportQueue.process('generate-donation-report', async job => {
-    const { campaignId, userId } = job.data;
+    const { campaignId } = job.data;
 
     logger.info(`Generating donation report for campaign: ${campaignId}`);
 

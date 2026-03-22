@@ -263,7 +263,7 @@ export default function TrackOrder() {
                 <h2 className="text-[18px] font-bold text-[#1F1F1F] dark:text-[#FAF9F7] mb-4 font-['Playfair_Display',serif]">
                   Order Items
                 </h2>
-                {items.map(item => (
+                {items.map((item: any) => (
                   <div key={item.id} className="flex gap-4">
                     <div className="w-20 h-20 flex-shrink-0">
                       <ImageWithFallback

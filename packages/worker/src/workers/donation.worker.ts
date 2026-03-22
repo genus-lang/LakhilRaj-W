@@ -4,7 +4,7 @@ import { emailQueue } from '../queues/email.queue';
 
 export default function donationWorker() {
   donationQueue.process('process-donation', async job => {
-    const { donationId, campaignId, amount } = job.data;
+    const { donationId, amount } = job.data;
 
     logger.info(`Processing donation: ${donationId}`);
 

@@ -4,7 +4,7 @@ import { emailQueue } from '../queues/email.queue';
 
 export default function orderWorker() {
   orderQueue.process('process-order', async job => {
-    const { orderId, userId } = job.data;
+    const { orderId } = job.data;
 
     logger.info(`Processing order: ${orderId}`);
 
