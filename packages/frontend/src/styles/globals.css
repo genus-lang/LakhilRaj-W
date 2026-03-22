@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-size: 16px;
+  /* NGO Light Theme Colors */
+  --ngo-bg: #f9fafb;
+  --ngo-surface: #ffffff;
+  --ngo-primary: #1e7a6e;
+  --ngo-primary-hover: #176b60;
+  --ngo-primary-light: #4fd1c5;
+  --ngo-text-primary: #111827;
+  --ngo-text-muted: #6b7280;
+  --ngo-border: #e5e7eb;
+  --ngo-accent: #f4b400;
+
+  /* Default theme tokens (light) */
+  --background: #f9fafb;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #1e7a6e;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #111827;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #f4b400;
+  --accent-foreground: #111827;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: transparent;
+  --input-background: #f9fafb;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #1e7a6e;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111827;
+  --sidebar-primary: #1e7a6e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f9fafb;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #1e7a6e;
+}
+
+.dark {
+  /* NGO Dark Theme Colors */
+  --ngo-bg: #0b1f1d;
+  --ngo-surface: #112f2b;
+  --ngo-primary: #4fd1c5;
+  --ngo-primary-hover: #3db9ad;
+  --ngo-text-primary: #e5e7eb;
+  --ngo-text-muted: #9ca3af;
+  --ngo-border: #1f4d47;
+  --ngo-accent: #f4b400;
+
+  /* Dark theme tokens */
+  --background: #0b1f1d;
+  --foreground: #e5e7eb;
+  --card: #112f2b;
+  --card-foreground: #e5e7eb;
+  --popover: #112f2b;
+  --popover-foreground: #e5e7eb;
+  --primary: #4fd1c5;
+  --primary-foreground: #0b1f1d;
+  --secondary: #1f4d47;
+  --secondary-foreground: #e5e7eb;
+  --muted: #1f4d47;
+  --muted-foreground: #9ca3af;
+  --accent: #f4b400;
+  --accent-foreground: #0b1f1d;
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: #1f4d47;
+  --input: #1f4d47;
+  --ring: #4fd1c5;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: #112f2b;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #4fd1c5;
+  --sidebar-primary-foreground: #0b1f1d;
+  --sidebar-accent: #1f4d47;
+  --sidebar-accent-foreground: #e5e7eb;
+  --sidebar-border: #1f4d47;
+  --sidebar-ring: #4fd1c5;
+}
+
+/* Tailwind token colors are configured in tailwind.config.cjs */
+
+@layer base {
+  * {
+    @apply border-border;
+    outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 200ms ease-in-out,
+      color 200ms ease-in-out;
+  }
+
+  /* Smooth theme transitions */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: ease-in-out;
+    transition-duration: 200ms;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+    h1 {
+      font-size: 1.5rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: 1.125rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: 1rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: 1rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: 1rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Font support for multiple languages is imported at the top of this file */
+
+body {
+  font-family:
+    'Inter',
+    'Noto Sans',
+    'Noto Sans Devanagari',
+    'Noto Sans SC',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Roboto',
+    'Oxygen',
+    'Ubuntu',
+    'Cantarell',
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+}

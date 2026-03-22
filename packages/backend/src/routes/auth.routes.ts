@@ -1,0 +1,31 @@
+﻿import { Router } from 'express';
+import passport from 'passport';
+import { authController } from '../controllers/auth.controller';
+import { validateRequest } from '../middleware/validate.middleware';
+import { loginSchema, registerSchema } from '../validators/auth.validator';
+import { authenticate } from '../middleware/auth.middleware';
+
+const router: import('express').Router = Router();
+
+// Local auth
+router.post('/register', validateRequest(registerSchema), authController.register);
+router.post('/login', validateRequest(loginSchema), authController.login);
+router.post('/refresh', authController.refreshToken);
+router.post('/logout', authController.logout);
+router.get('/me', authenticate, authController.me);
+
+// Google OAuth
+router.get(
+  '/google',
+  passport.authenticate('google', { scope: ['profile', 'email'], session: false })
+);
+router.get(
+  '/google/callback',
+  passport.authenticate('google', {
+    session: false,
+    failureRedirect: `${process.env.FRONTEND_URL || 'http://localhost:3000'}/login?error=google_failed`,
+  }),
+  authController.googleCallback
+);
+
+export default router;

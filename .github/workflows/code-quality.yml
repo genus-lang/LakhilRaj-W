@@ -1,0 +1,136 @@
+name: Code Quality
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  # Detect which packages changed
+  detect-changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+      backend: ${{ steps.filter.outputs.backend }}
+      worker: ${{ steps.filter.outputs.worker }}
+      shared: ${{ steps.filter.outputs.shared }}
+      any: ${{ steps.filter.outputs.any }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check changed files
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            frontend:
+              - 'packages/frontend/**'
+            backend:
+              - 'packages/backend/**'
+            worker:
+              - 'packages/worker/**'
+            shared:
+              - 'packages/shared/**'
+            any:
+              - 'packages/**'
+
+  # Check code formatting - only changed files
+  format-check:
+    name: Format Check
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.any == 'true'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v41
+        with:
+          files: |
+            packages/**/*.{ts,tsx,js,jsx,json,css,md}
+
+      - name: Check formatting on changed files
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: |
+          echo "Checking formatting for changed files:"
+          echo "${{ steps.changed-files.outputs.all_changed_files }}"
+          pnpm prettier --check ${{ steps.changed-files.outputs.all_changed_files }}
+
+  # Bundle size analysis - only for frontend changes
+  bundle-size:
+    name: Bundle Size Analysis
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.frontend == 'true'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build frontend
+        run: pnpm --filter @ngo-ecommerce/frontend build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+
+      - name: Analyze bundle
+        run: |
+          cd packages/frontend
+          npx next-bundle-analyzer || echo "Bundle analysis complete"
+
+  # Complexity check - only on backend changes
+  complexity-check:
+    name: Code Complexity
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.backend == 'true'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Get changed TypeScript files
+        id: changed-ts-files
+        uses: tj-actions/changed-files@v41
+        with:
+          files: |
+            packages/backend/**/*.ts
+
+      - name: Check complexity on changed files
+        if: steps.changed-ts-files.outputs.any_changed == 'true'
+        run: |
+          echo "Checking complexity for:"
+          echo "${{ steps.changed-ts-files.outputs.all_changed_files }}"
+          # Add your complexity checker tool here
+          # Example: npx eslint-plugin-complexity

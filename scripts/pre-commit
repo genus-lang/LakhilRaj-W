@@ -1,0 +1,17 @@
+#!/bin/bash
+# Pre-commit hook - Fast checks before commit
+
+set -e
+
+echo "🔍 Running pre-commit checks..."
+
+# Run local CI on staged files only
+if ! ./scripts/ci-local.sh --quick; then
+    echo ""
+    echo "❌ Pre-commit checks failed!"
+    echo "   Fix the issues above or use 'git commit --no-verify' to skip (not recommended)"
+    exit 1
+fi
+
+echo "✅ Pre-commit checks passed!"
+exit 0

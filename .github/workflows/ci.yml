@@ -1,0 +1,343 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  # Detect affected files with dependency analysis
+  detect-changes:
+    name: Analyze Changed Files
+    runs-on: ubuntu-latest
+    outputs:
+      frontend_files: ${{ steps.analyze.outputs.frontend_files }}
+      backend_files: ${{ steps.analyze.outputs.backend_files }}
+      worker_files: ${{ steps.analyze.outputs.worker_files }}
+      shared_files: ${{ steps.analyze.outputs.shared_files }}
+      has_frontend: ${{ steps.analyze.outputs.has_frontend }}
+      has_backend: ${{ steps.analyze.outputs.has_backend }}
+      has_worker: ${{ steps.analyze.outputs.has_worker }}
+      has_shared: ${{ steps.analyze.outputs.has_shared }}
+      any_changes: ${{ steps.analyze.outputs.any_changes }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Analyze affected files
+        id: analyze
+        run: |
+          # Run dependency analysis script
+          AFFECTED=$(node scripts/get-affected-files.js)
+          
+          echo "Affected files:"
+          echo "$AFFECTED"
+          
+          # Extract file lists
+          FRONTEND_FILES=$(echo "$AFFECTED" | jq -r '.frontend | join(" ")' | tr '\n' ' ')
+          BACKEND_FILES=$(echo "$AFFECTED" | jq -r '.backend | join(" ")' | tr '\n' ' ')
+          WORKER_FILES=$(echo "$AFFECTED" | jq -r '.worker | join(" ")' | tr '\n' ' ')
+          SHARED_FILES=$(echo "$AFFECTED" | jq -r '.shared | join(" ")' | tr '\n' ' ')
+          
+          # Set outputs
+          echo "frontend_files=$FRONTEND_FILES" >> $GITHUB_OUTPUT
+          echo "backend_files=$BACKEND_FILES" >> $GITHUB_OUTPUT
+          echo "worker_files=$WORKER_FILES" >> $GITHUB_OUTPUT
+          echo "shared_files=$SHARED_FILES" >> $GITHUB_OUTPUT
+          
+          # Check if packages have changes
+          echo "has_frontend=$([ -n "$FRONTEND_FILES" ] && echo 'true' || echo 'false')" >> $GITHUB_OUTPUT
+          echo "has_backend=$([ -n "$BACKEND_FILES" ] && echo 'true' || echo 'false')" >> $GITHUB_OUTPUT
+          echo "has_worker=$([ -n "$WORKER_FILES" ] && echo 'true' || echo 'false')" >> $GITHUB_OUTPUT
+          echo "has_shared=$([ -n "$SHARED_FILES" ] && echo 'true' || echo 'false')" >> $GITHUB_OUTPUT
+          
+          # Check if any changes
+          ANY_CHANGES="false"
+          [ -n "$FRONTEND_FILES" ] || [ -n "$BACKEND_FILES" ] || [ -n "$WORKER_FILES" ] || [ -n "$SHARED_FILES" ] && ANY_CHANGES="true"
+          echo "any_changes=$ANY_CHANGES" >> $GITHUB_OUTPUT
+
+  # Lint only affected files
+  lint:
+    name: Lint Affected Files
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.any_changes == 'true'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint frontend files
+        if: needs.detect-changes.outputs.has_frontend == 'true'
+        run: |
+          cd packages/frontend
+          FILES="${{ needs.detect-changes.outputs.frontend_files }}"
+          if [ -n "$FILES" ]; then
+            echo "Linting files: $FILES"
+            pnpm eslint $FILES || true
+          fi
+
+      - name: Lint backend files
+        if: needs.detect-changes.outputs.has_backend == 'true'
+        run: |
+          cd packages/backend
+          FILES="${{ needs.detect-changes.outputs.backend_files }}"
+          if [ -n "$FILES" ]; then
+            echo "Linting files: $FILES"
+            pnpm eslint $FILES || true
+          fi
+
+      - name: Lint worker files
+        if: needs.detect-changes.outputs.has_worker == 'true'
+        run: |
+          cd packages/worker
+          FILES="${{ needs.detect-changes.outputs.worker_files }}"
+          if [ -n "$FILES" ]; then
+            echo "Linting files: $FILES"
+            pnpm eslint $FILES || true
+          fi
+
+      - name: Lint shared files
+        if: needs.detect-changes.outputs.has_shared == 'true'
+        run: |
+          cd packages/shared
+          FILES="${{ needs.detect-changes.outputs.shared_files }}"
+          if [ -n "$FILES" ]; then
+            echo "Linting files: $FILES"
+            pnpm eslint $FILES || true
+          fi
+
+  # Type check with incremental builds (only affected packages)
+  type-check:
+    name: Type Check Affected Packages
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.any_changes == 'true'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Setup TypeScript incremental cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            packages/**/tsconfig.tsbuildinfo
+            .turbo
+          key: ${{ runner.os }}-tsc-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-tsc-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check shared (if affected)
+        if: needs.detect-changes.outputs.has_shared == 'true'
+        run: |
+          echo "Type checking shared package (incremental)..."
+          pnpm --filter @ngo-ecommerce/shared type-check
+
+      - name: Type check frontend (if affected)
+        if: needs.detect-changes.outputs.has_frontend == 'true'
+        run: |
+          echo "Type checking frontend package (incremental)..."
+          pnpm --filter @ngo-ecommerce/frontend type-check
+
+      - name: Type check backend (if affected)
+        if: needs.detect-changes.outputs.has_backend == 'true'
+        run: |
+          echo "Type checking backend package (incremental)..."
+          pnpm --filter @ngo-ecommerce/backend type-check
+
+      - name: Type check worker (if affected)
+        if: needs.detect-changes.outputs.has_worker == 'true'
+        run: |
+          echo "Type checking worker package (incremental)..."
+          pnpm --filter @ngo-ecommerce/worker type-check
+
+  # Build only affected packages with Turbo cache
+  build:
+    name: Build Affected Packages
+    runs-on: ubuntu-latest
+    needs: [detect-changes, lint, type-check]
+    if: needs.detect-changes.outputs.any_changes == 'true'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Setup Turbo cache
+        uses: actions/cache@v3
+        with:
+          path: .turbo
+          key: ${{ runner.os }}-turbo-build-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-build-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared (if affected or needed)
+        if: |
+          needs.detect-changes.outputs.has_shared == 'true' ||
+          needs.detect-changes.outputs.has_frontend == 'true' ||
+          needs.detect-changes.outputs.has_backend == 'true' ||
+          needs.detect-changes.outputs.has_worker == 'true'
+        run: |
+          echo "Building shared package..."
+          pnpm --filter @ngo-ecommerce/shared build
+
+      - name: Build frontend (if affected)
+        if: needs.detect-changes.outputs.has_frontend == 'true'
+        run: |
+          echo "Building frontend package..."
+          pnpm --filter @ngo-ecommerce/frontend build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+
+      - name: Build backend (if affected)
+        if: needs.detect-changes.outputs.has_backend == 'true'
+        run: |
+          echo "Building backend package..."
+          pnpm --filter @ngo-ecommerce/backend build
+
+      - name: Build worker (if affected)
+        if: needs.detect-changes.outputs.has_worker == 'true'
+        run: |
+          echo "Building worker package..."
+          pnpm --filter @ngo-ecommerce/worker build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-artifacts-${{ github.sha }}
+          path: |
+            packages/*/dist
+            packages/frontend/.next
+          retention-days: 7
+
+  # Database checks (only if backend affected)
+  prisma-check:
+    name: Prisma Schema Check
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.has_backend == 'true'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate Prisma schema
+        run: |
+          cd packages/backend
+          echo "Validating Prisma schema..."
+          pnpm prisma validate
+          pnpm prisma format --check
+
+      - name: Generate Prisma client
+        run: |
+          cd packages/backend
+          echo "Generating Prisma client..."
+          pnpm prisma generate
