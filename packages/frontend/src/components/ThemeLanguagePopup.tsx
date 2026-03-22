@@ -9,28 +9,29 @@ export default function ThemeLanguagePopup() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    let showTimer: NodeJS.Timeout;
+    let hideTimer: NodeJS.Timeout;
+
     // Check if we've already shown the popup in this session
     const hasSeenPopup = sessionStorage.getItem('hasSeenThemeLanguagePopup');
     
     if (!hasSeenPopup) {
       // Show popup after a short delay
-      const showTimer = setTimeout(() => {
+      showTimer = setTimeout(() => {
         setIsVisible(true);
       }, 1000);
 
       // Hide popup automatically after 15 seconds
-      const hideTimer = setTimeout(() => {
+      hideTimer = setTimeout(() => {
         closePopup();
       }, 16000);
-
-      return () => {
-        clearTimeout(showTimer);
-        clearTimeout(hideTimer);
-      };
     }
     
-    // Explicit return for TypeScript when condition is not met
-    return undefined;
+    // Always return a cleanup function to satisfy TypeScript strict mode
+    return () => {
+      if (showTimer) clearTimeout(showTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
   }, []);
 
   const closePopup = () => {
