@@ -807,14 +807,11 @@ export function ThemeLanguageProvider({ children }: { children: ReactNode }) {
       'LAKHIL RAJ WELFARE FOUNDATION-language'
     ) as Language | null;
 
-    // Detect system preference for theme
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
     // Detect browser language
     const browserLanguage = detectBrowserLanguage();
 
-    // Apply theme (priority: saved > system > light)
-    const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+    // Apply theme (priority: saved > light)
+    const initialTheme = savedTheme || 'light';
     setTheme(initialTheme);
     document.documentElement.classList.toggle('dark', initialTheme === 'dark');
 
