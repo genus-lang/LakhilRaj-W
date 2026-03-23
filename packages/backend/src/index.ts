@@ -35,6 +35,10 @@ app.use(
 );
 
 // Health check
+app.get('/', (_req, res) => {
+  res.status(200).json({ message: 'Lakhilraj Welfare Foundation API is running', timestamp: new Date().toISOString() });
+});
+
 app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
 });
@@ -47,7 +51,7 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 // Start server
-app.listen(PORT, () => {
+app.listen(Number(PORT), '0.0.0.0', () => {
   logger.info(`Server running on port ${PORT}`);
   logger.info(`Environment: ${process.env.NODE_ENV}`);
 });
