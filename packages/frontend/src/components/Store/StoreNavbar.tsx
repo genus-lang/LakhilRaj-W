@@ -73,7 +73,7 @@ export function StoreNavbar({ cartCount = 0 }: StoreNavbarProps) {
             {/* Login/Account Button - Desktop */}
             {isAuthenticated ? (
               <a
-                href="/my-account"
+                href={user?.isAdmin ? '/admin/dashboard' : '/my-account'}
                 className="hidden md:flex items-center gap-2 px-4 py-2 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg text-[13px] font-semibold hover:shadow-lg transition-all font-['Inter',sans-serif]"
               >
                 <User className="w-4 h-4" />
@@ -131,7 +131,7 @@ export function StoreNavbar({ cartCount = 0 }: StoreNavbarProps) {
               ))}
               {isAuthenticated ? (
                 <a
-                  href="/my-account"
+                  href={user?.isAdmin ? '/admin/dashboard' : '/my-account'}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="mt-2 px-4 py-2.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg text-[14px] font-semibold text-center font-['Inter',sans-serif]"
                 >

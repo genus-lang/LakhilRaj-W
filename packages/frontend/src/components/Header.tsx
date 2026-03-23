@@ -1,9 +1,10 @@
 'use client';
 
-import { Menu, X, ChevronDown, LogIn } from 'lucide-react';
+import { Menu, X, ChevronDown, LogIn, User } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { Logo } from './Logo';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
+import { useAuth } from '../contexts/AuthContext';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -11,6 +12,7 @@ export function Header() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
   const { t } = useThemeLanguage();
+  const { isAuthenticated, user } = useAuth();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -586,13 +588,22 @@ export function Header() {
         <div className="flex items-center gap-3">
           {/* Login Link - Desktop */}
           <div className="hidden lg:block">
-            <a
-              href="/login"
-              className="flex items-center gap-1.5 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors px-3 py-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47]"
-            >
-              <LogIn size={16} />
-              {t('Login')}
-            </a>
+            {isAuthenticated ? (
+              <a
+                href={user?.isAdmin ? '/admin/dashboard' : '/my-account'}
+                className="flex items-center gap-1.5 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors px-3 py-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47]"
+              >
+                <User size={16} />
+                {t('Account') || 'Account'}
+              </a>
+            ) : (
+              <a
+                href="/login"
+                className="flex items-center gap-1.5 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors px-3 py-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47]"
+              >
+                {t('Login')}
+              </a>
+            )}
           </div>
 
           {/* Shop Button - Desktop */}
@@ -1156,14 +1167,24 @@ export function Header() {
 
           {/* Login - Mobile Link */}
           <div className="border-b border-[#F3F4F6] dark:border-[#1F4D47]">
-            <a
-              href="/login"
-              onClick={closeMobileMenu}
-              className="w-full flex items-center gap-2 text-[14px] font-semibold text-[#6B7280] dark:text-[#9CA3AF] py-3 hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
-            >
-              <LogIn size={16} />
-              {t('Login')}
-            </a>
+            {isAuthenticated ? (
+              <a
+                href={user?.isAdmin ? '/admin/dashboard' : '/my-account'}
+                onClick={closeMobileMenu}
+                className="w-full flex items-center gap-2 text-[14px] font-semibold text-[#6B7280] dark:text-[#9CA3AF] py-3 hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
+              >
+                <User size={16} />
+                {t('Account') || 'Account'}
+              </a>
+            ) : (
+              <a
+                href="/login"
+                onClick={closeMobileMenu}
+                className="w-full flex items-center gap-2 text-[14px] font-semibold text-[#6B7280] dark:text-[#9CA3AF] py-3 hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
+              >
+                {t('Login')}
+              </a>
+            )}
           </div>
         </nav>
       </div>

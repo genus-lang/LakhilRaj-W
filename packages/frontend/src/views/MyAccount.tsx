@@ -10,7 +10,7 @@ import { User, Package, Heart, MapPin, Bell, CreditCard, LogOut, Shield } from '
 
 export default function MyAccount() {
   const { language } = useThemeLanguage();
-  const { isAuthenticated, isLoading, user } = useAuth();
+  const { isAuthenticated, isLoading, user, logout } = useAuth();
   const t = (key: string) => accountTranslations[key]?.[language] || key;
 
   const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
@@ -145,8 +145,9 @@ export default function MyAccount() {
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (confirm('Are you sure you want to logout?')) {
+      await logout();
       window.location.href = '/login';
     }
   };

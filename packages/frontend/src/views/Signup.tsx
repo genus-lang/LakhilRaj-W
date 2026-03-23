@@ -10,7 +10,7 @@ import { Eye, EyeOff, Check } from 'lucide-react';
 
 export default function Signup() {
   const { language } = useThemeLanguage();
-  const { register, googleLogin } = useAuth();
+  const { register, googleLogin, isAuthenticated, isLoading, user } = useAuth();
   const t = (key: any) => supportTranslations[key]?.[language] || key;
 
   const [showPassword, setShowPassword] = useState(false);
@@ -22,6 +22,17 @@ export default function Signup() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => {
+    if (!isLoading && isAuthenticated) {
+      const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+      const sessionReturnTo = sessionStorage.getItem('returnTo');
+      if (sessionReturnTo) sessionStorage.removeItem('returnTo');
+      
+      window.location.href = user?.isAdmin ? '/admin' : (returnTo || sessionReturnTo || '/');
+    }
+  }, [isAuthenticated, isLoading, user]);
+
   useEffect(() => {
     setPasswordValid(formData.password.length >= 8);
   }, [formData.password]);
@@ -49,6 +60,14 @@ export default function Signup() {
       setSubmitting(false);
     }
   };
+
+  if (isLoading || isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-[#7A4A2E] dark:border-[#4F7C6A] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <>

@@ -56,6 +56,14 @@ export default function Login() {
     window.location.href = returnTo || '/';
   };
 
+  if (isLoading || isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-[#7A4A2E] dark:border-[#4F7C6A] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   return (
     <>
       <StoreNavbar cartCount={0} />
