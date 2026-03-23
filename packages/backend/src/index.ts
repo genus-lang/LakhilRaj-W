@@ -65,8 +65,8 @@ const gracefulShutdown = () => {
     const { prisma } = await import('./lib/prisma');
     await prisma.$disconnect();
     // Close redis connection
-    const { redis } = await import('./lib/redis');
-    redis.quit();
+    const { default: redisClient } = await import('./lib/redis');
+    redisClient.quit();
     process.exit(0);
   });
 
