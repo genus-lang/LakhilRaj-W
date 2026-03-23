@@ -51,9 +51,33 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 // Start server
-app.listen(Number(PORT), '0.0.0.0', () => {
+const server = app.listen(Number(PORT), '0.0.0.0', () => {
   logger.info(`Server running on port ${PORT}`);
   logger.info(`Environment: ${process.env.NODE_ENV}`);
 });
+
+// Graceful shutdown
+const gracefulShutdown = () => {
+  logger.info('Received shutdown signal, shutting down gracefully...');
+  server.close(async () => {
+    logger.info('Closed out remaining connections.');
+    // Close database connection
+    const { prisma } = await import('./lib/prisma');
+    await prisma.$disconnect();
+    // Close redis connection
+    const { redis } = await import('./lib/redis');
+    redis.quit();
+    process.exit(0);
+  });
+
+  // Force close after 10s
+  setTimeout(() => {
+    logger.error('Could not close connections in time, forcefully shutting down');
+    process.exit(1);
+  }, 10000);
+};
+
+process.on('SIGTERM', gracefulShutdown);
+process.on('SIGINT', gracefulShutdown);
 
 export default app;
