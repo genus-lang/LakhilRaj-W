@@ -40,8 +40,6 @@ export default function StoreHome() {
     if (!isLoading && isAuthenticated) {
       if (user?.isAdmin) {
         window.location.href = '/admin';
-      } else {
-        window.location.href = '/home-logged-in';
       }
     }
   }, [isAuthenticated, user, isLoading]);

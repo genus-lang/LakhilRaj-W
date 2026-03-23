@@ -36,9 +36,15 @@ export default function Signup() {
     setSubmitting(true);
     try {
       await register(formData.name, formData.email, formData.password);
-      window.location.href = '/home-logged-in';
+      const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+      const sessionReturnTo = sessionStorage.getItem('returnTo');
+      if (sessionReturnTo) sessionStorage.removeItem('returnTo');
+      
+      window.location.href = returnTo || sessionReturnTo || '/';
     } catch (err: any) {
-      setError(err?.response?.data?.message || 'Registration failed. Please try again.');
+      const data = err?.response?.data;
+      const msg = data?.errors?.[0]?.message || data?.message || 'Registration failed. Please try again.';
+      setError(msg);
     } finally {
       setSubmitting(false);
     }

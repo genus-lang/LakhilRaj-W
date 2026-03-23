@@ -42,7 +42,7 @@ export function StoreNavbar({ cartCount = 0 }: StoreNavbarProps) {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <a
-            href={user?.isAdmin ? '/admin' : isAuthenticated ? '/home-logged-in' : '/store'}
+            href={user?.isAdmin ? '/admin' : isAuthenticated ? '/' : '/store'}
             className="flex items-center gap-2 group"
           >
             <div className="w-8 h-8 bg-[#7A4A2E] dark:bg-[#4F7C6A] rounded-md flex items-center justify-center">

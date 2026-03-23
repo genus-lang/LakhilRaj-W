@@ -15,6 +15,9 @@ const nextConfig = {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   },
 
+  // Ensure source maps are disabled for production
+  productionBrowserSourceMaps: false,
+
   // Webpack config for monorepo
   webpack: config => {
     config.resolve.fallback = {

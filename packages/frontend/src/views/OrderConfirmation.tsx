@@ -213,7 +213,7 @@ export default function OrderConfirmation() {
               {t('order.trackOrder')}
             </a>
             <a
-              href="/home-logged-in"
+              href="/"
               className="flex-1 px-6 py-3.5 bg-white dark:bg-[#1A1A1A] text-[#7A4A2E] dark:text-[#4F7C6A] border-2 border-[#7A4A2E] dark:border-[#4F7C6A] rounded-lg font-semibold text-[15px] text-center hover:bg-[#7A4A2E] hover:text-white dark:hover:bg-[#4F7C6A] dark:hover:text-white transition-all font-['Inter',sans-serif]"
             >
               {t('cart.continueShopping')}

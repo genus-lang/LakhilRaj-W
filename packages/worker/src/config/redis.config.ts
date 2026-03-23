@@ -16,7 +16,7 @@ const parseRedisUrl = (url: string): RedisOptions => {
       family: 0, // Railway private networking uses IPv6
       ...(url.startsWith('rediss://') ? { tls: { rejectUnauthorized: false } } : {})
     };
-  } catch (e) {
+  } catch {
     return {};
   }
 };

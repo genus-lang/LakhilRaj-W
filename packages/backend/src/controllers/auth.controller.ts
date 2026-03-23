@@ -14,7 +14,7 @@ import {
 const COOKIE_OPTS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax' as const,
+  sameSite: (process.env.NODE_ENV === 'production' ? 'none' : 'lax') as 'none' | 'lax',
   maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
 };
 
@@ -91,7 +91,7 @@ class AuthController {
 
     res.clearCookie('refreshToken', {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: (process.env.NODE_ENV === 'production' ? 'none' : 'lax') as 'none' | 'lax',
       secure: process.env.NODE_ENV === 'production',
     });
     res.status(200).json({ message: 'Logged out successfully' });

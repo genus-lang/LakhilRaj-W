@@ -25,7 +25,11 @@ export default function Login() {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      window.location.href = user?.isAdmin ? '/admin' : '/home-logged-in';
+      const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+      const sessionReturnTo = sessionStorage.getItem('returnTo');
+      if (sessionReturnTo) sessionStorage.removeItem('returnTo');
+      
+      window.location.href = user?.isAdmin ? '/admin' : (returnTo || sessionReturnTo || '/');
     }
   }, [isAuthenticated, isLoading, user]);
 
@@ -37,7 +41,8 @@ export default function Login() {
       await login(formData.email, formData.password);
       // redirect handled by useEffect above after user state updates
     } catch (err: any) {
-      const msg = err?.response?.data?.message || 'Invalid credentials';
+      const data = err?.response?.data;
+      const msg = data?.errors?.[0]?.message || data?.message || 'Invalid credentials';
       setError(msg);
     } finally {
       setSubmitting(false);
@@ -47,7 +52,8 @@ export default function Login() {
   const handleOtpLogin = (e: React.FormEvent) => {
     e.preventDefault();
     // OTP flow — placeholder, wire up when OTP backend is ready
-    window.location.href = '/home-logged-in';
+    const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+    window.location.href = returnTo || '/';
   };
 
   return (

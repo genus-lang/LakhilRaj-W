@@ -23,9 +23,14 @@ export default function AuthCallback() {
 
     setTokenAndFetch(token)
       .then(() => {
-        window.location.href = '/home-logged-in';
+        const returnUrl = searchParams.get('returnTo');
+        const sessionReturnTo = typeof window !== 'undefined' ? sessionStorage.getItem('returnTo') : null;
+        if (sessionReturnTo) {
+          sessionStorage.removeItem('returnTo');
+        }
+        window.location.href = returnUrl ? decodeURIComponent(returnUrl) : (sessionReturnTo || '/');
       })
-      .catch(() => {
+      .catch((e) => {
         setStatus('error');
         setTimeout(() => {
           window.location.href = '/login?error=google_failed';

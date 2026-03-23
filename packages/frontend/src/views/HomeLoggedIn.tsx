@@ -324,7 +324,7 @@ export default function HomeLoggedIn() {
         {/* Mobile Bottom Navigation */}
         <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-[#1A1A1A] border-t border-[#E5E5E5] dark:border-[#3A3A3A] z-50">
           <div className="flex justify-around items-center py-3">
-            <a href="/home-logged-in" className="flex flex-col items-center gap-1">
+            <a href="/" className="flex flex-col items-center gap-1">
               <HomeIcon className="w-5 h-5 text-[#7A4A2E] dark:text-[#4F7C6A]" />
               <span className="text-[11px] text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold">
                 Home

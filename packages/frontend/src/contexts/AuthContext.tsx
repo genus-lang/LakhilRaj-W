@@ -133,6 +133,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const googleLogin = () => {
+    if (typeof window !== 'undefined') {
+      const currentPath = window.location.pathname + window.location.search;
+      // Do not store '/login' or '/signup' as the return path, fallback to '/'
+      if (!currentPath.includes('/login') && !currentPath.includes('/signup')) {
+        sessionStorage.setItem('returnTo', currentPath);
+      }
+    }
     window.location.href = `${BASE_URL}/auth/google`;
   };
 
