@@ -12,7 +12,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Mon Compte',
     de: 'Mein Konto',
     pt: 'Minha Conta',
-    zh: '我的账户',
+    zh: '我的账户'
   },
   'account.hello': {
     en: 'Hello',
@@ -21,7 +21,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Bonjour',
     de: 'Hallo',
     pt: 'Olá',
-    zh: '你好',
+    zh: '你好'
   },
   'account.viewOrders': {
     en: 'View Orders',
@@ -30,7 +30,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Voir les Commandes',
     de: 'Bestellungen Ansehen',
     pt: 'Ver Pedidos',
-    zh: '查看订单',
+    zh: '查看订单'
   },
   'account.editProfile': {
     en: 'Edit Profile',
@@ -39,7 +39,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Modifier le Profil',
     de: 'Profil Bearbeiten',
     pt: 'Editar Perfil',
-    zh: '编辑资料',
+    zh: '编辑资料'
   },
   'account.profile': {
     en: 'Profile',
@@ -48,7 +48,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Profil',
     de: 'Profil',
     pt: 'Perfil',
-    zh: '个人资料',
+    zh: '个人资料'
   },
   'account.orders': {
     en: 'Orders',
@@ -57,7 +57,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Commandes',
     de: 'Bestellungen',
     pt: 'Pedidos',
-    zh: '订单',
+    zh: '订单'
   },
   'account.wishlist': {
     en: 'Wishlist',
@@ -66,7 +66,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Liste de Souhaits',
     de: 'Wunschliste',
     pt: 'Lista de Desejos',
-    zh: '心愿单',
+    zh: '心愿单'
   },
   'account.addresses': {
     en: 'Addresses',
@@ -75,7 +75,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Adresses',
     de: 'Adressen',
     pt: 'Endereços',
-    zh: '地址',
+    zh: '地址'
   },
   'account.notifications': {
     en: 'Notifications',
@@ -84,7 +84,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Notifications',
     de: 'Benachrichtigungen',
     pt: 'Notificações',
-    zh: '通知',
+    zh: '通知'
   },
   'account.payments': {
     en: 'Payments',
@@ -93,7 +93,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Paiements',
     de: 'Zahlungen',
     pt: 'Pagamentos',
-    zh: '支付',
+    zh: '支付'
   },
   'account.logout': {
     en: 'Logout',
@@ -102,7 +102,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Se Déconnecter',
     de: 'Abmelden',
     pt: 'Sair',
-    zh: '退出登录',
+    zh: '退出登录'
   },
   'account.fullName': {
     en: 'Full Name',
@@ -111,7 +111,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Nom Complet',
     de: 'Vollständiger Name',
     pt: 'Nome Completo',
-    zh: '全名',
+    zh: '全名'
   },
   'account.email': {
     en: 'Email',
@@ -120,7 +120,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Email',
     de: 'E-Mail',
     pt: 'Email',
-    zh: '电子邮箱',
+    zh: '电子邮箱'
   },
   'account.phone': {
     en: 'Phone Number',
@@ -129,7 +129,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Numéro de Téléphone',
     de: 'Telefonnummer',
     pt: 'Número de Telefone',
-    zh: '电话号码',
+    zh: '电话号码'
   },
   'account.saveChanges': {
     en: 'Save Changes',
@@ -138,7 +138,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Enregistrer les Modifications',
     de: 'Änderungen Speichern',
     pt: 'Salvar Alterações',
-    zh: '保存更改',
+    zh: '保存更改'
   },
   'account.security': {
     en: 'Security',
@@ -147,7 +147,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Sécurité',
     de: 'Sicherheit',
     pt: 'Segurança',
-    zh: '安全',
+    zh: '安全'
   },
   'account.changePassword': {
     en: 'Change Password',
@@ -156,7 +156,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Changer le Mot de Passe',
     de: 'Passwort Ändern',
     pt: 'Alterar Senha',
-    zh: '更改密码',
+    zh: '更改密码'
   },
   'account.manageLogin': {
     en: 'Manage Login Methods',
@@ -165,7 +165,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Gérer les Méthodes de Connexion',
     de: 'Anmeldemethoden Verwalten',
     pt: 'Gerenciar Métodos de Login',
-    zh: '管理登录方式',
+    zh: '管理登录方式'
   },
 
   // Wishlist
@@ -176,7 +176,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Ma Liste de Souhaits',
     de: 'Meine Wunschliste',
     pt: 'Minha Lista de Desejos',
-    zh: '我的心愿单',
+    zh: '我的心愿单'
   },
   'wishlist.items': {
     en: 'items',
@@ -185,7 +185,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'articles',
     de: 'Artikel',
     pt: 'itens',
-    zh: '件商品',
+    zh: '件商品'
   },
   'wishlist.addToCart': {
     en: 'Add to Cart',
@@ -194,7 +194,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Ajouter au Panier',
     de: 'In den Warenkorb',
     pt: 'Adicionar ao Carrinho',
-    zh: '加入购物车',
+    zh: '加入购物车'
   },
   'wishlist.remove': {
     en: 'Remove',
@@ -203,7 +203,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Supprimer',
     de: 'Entfernen',
     pt: 'Remover',
-    zh: '移除',
+    zh: '移除'
   },
   'wishlist.empty': {
     en: 'Your wishlist is empty',
@@ -212,7 +212,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Votre liste de souhaits est vide',
     de: 'Ihre Wunschliste ist leer',
     pt: 'Sua lista de desejos está vazia',
-    zh: '您的心愿单是空的',
+    zh: '您的心愿单是空的'
   },
   'wishlist.emptySubtext': {
     en: 'Start saving products you love',
@@ -221,7 +221,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Commencez à enregistrer les produits que vous aimez',
     de: 'Beginnen Sie, Produkte zu speichern, die Sie lieben',
     pt: 'Comece a salvar produtos que você ama',
-    zh: '开始保存您喜欢的产品',
+    zh: '开始保存您喜欢的产品'
   },
   'wishlist.continueShopping': {
     en: 'Continue Shopping',
@@ -230,7 +230,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Continuer les Achats',
     de: 'Weiter Einkaufen',
     pt: 'Continuar Comprando',
-    zh: '继续购物',
+    zh: '继续购物'
   },
 
   // Track Order
@@ -241,7 +241,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Suivre la Commande',
     de: 'Bestellung Verfolgen',
     pt: 'Rastrear Pedido',
-    zh: '追踪订单',
+    zh: '追踪订单'
   },
   'track.orderId': {
     en: 'Order',
@@ -250,7 +250,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Commande',
     de: 'Bestellung',
     pt: 'Pedido',
-    zh: '订单',
+    zh: '订单'
   },
   'track.placedOn': {
     en: 'Placed on',
@@ -259,7 +259,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Passé le',
     de: 'Aufgegeben am',
     pt: 'Feito em',
-    zh: '下单于',
+    zh: '下单于'
   },
   'track.orderPlaced': {
     en: 'Order Placed',
@@ -268,7 +268,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Commande Passée',
     de: 'Bestellung Aufgegeben',
     pt: 'Pedido Feito',
-    zh: '订单已下',
+    zh: '订单已下'
   },
   'track.shipped': {
     en: 'Shipped',
@@ -277,7 +277,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Expédié',
     de: 'Versendet',
     pt: 'Enviado',
-    zh: '已发货',
+    zh: '已发货'
   },
   'track.outForDelivery': {
     en: 'Out for Delivery',
@@ -286,7 +286,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'En Livraison',
     de: 'Unterwegs',
     pt: 'Saiu para Entrega',
-    zh: '派送中',
+    zh: '派送中'
   },
   'track.delivered': {
     en: 'Delivered',
@@ -295,7 +295,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livré',
     de: 'Zugestellt',
     pt: 'Entregue',
-    zh: '已送达',
+    zh: '已送达'
   },
   'track.expectedDelivery': {
     en: 'Expected Delivery',
@@ -304,7 +304,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livraison Prévue',
     de: 'Voraussichtliche Lieferung',
     pt: 'Entrega Esperada',
-    zh: '预计送达',
+    zh: '预计送达'
   },
   'track.courier': {
     en: 'Courier',
@@ -313,7 +313,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Coursier',
     de: 'Kurier',
     pt: 'Transportadora',
-    zh: '快递',
+    zh: '快递'
   },
   'track.trackingId': {
     en: 'Tracking ID',
@@ -322,7 +322,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'ID de Suivi',
     de: 'Sendungsnummer',
     pt: 'ID de Rastreamento',
-    zh: '追踪号',
+    zh: '追踪号'
   },
   'track.trackOnCourier': {
     en: 'Track on Courier Site',
@@ -331,7 +331,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Suivre sur le Site du Coursier',
     de: 'Auf Kurier-Website Verfolgen',
     pt: 'Rastrear no Site da Transportadora',
-    zh: '在快递网站追踪',
+    zh: '在快递网站追踪'
   },
   'track.downloadInvoice': {
     en: 'Download Invoice',
@@ -340,16 +340,16 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Télécharger la Facture',
     de: 'Rechnung Herunterladen',
     pt: 'Baixar Fatura',
-    zh: '下载发票',
+    zh: '下载发票'
   },
   'track.needHelp': {
     en: 'Need Help?',
     hi: 'मदद चाहिए?',
     es: '¿Necesitas Ayuda?',
-    fr: "Besoin d'Aide?",
+    fr: 'Besoin d\'Aide?',
     de: 'Brauchen Sie Hilfe?',
     pt: 'Precisa de Ajuda?',
-    zh: '需要帮助？',
+    zh: '需要帮助？'
   },
 
   // Notifications
@@ -360,7 +360,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Notifications',
     de: 'Benachrichtigungen',
     pt: 'Notificações',
-    zh: '通知',
+    zh: '通知'
   },
   'notif.all': {
     en: 'All',
@@ -369,7 +369,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Toutes',
     de: 'Alle',
     pt: 'Todas',
-    zh: '全部',
+    zh: '全部'
   },
   'notif.orders': {
     en: 'Orders',
@@ -378,7 +378,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Commandes',
     de: 'Bestellungen',
     pt: 'Pedidos',
-    zh: '订单',
+    zh: '订单'
   },
   'notif.offers': {
     en: 'Offers',
@@ -387,7 +387,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Offres',
     de: 'Angebote',
     pt: 'Ofertas',
-    zh: '优惠',
+    zh: '优惠'
   },
   'notif.account': {
     en: 'Account',
@@ -396,7 +396,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Compte',
     de: 'Konto',
     pt: 'Conta',
-    zh: '账户',
+    zh: '账户'
   },
   'notif.empty': {
     en: 'No new notifications',
@@ -405,7 +405,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Aucune nouvelle notification',
     de: 'Keine neuen Benachrichtigungen',
     pt: 'Sem novas notificações',
-    zh: '没有新通知',
+    zh: '没有新通知'
   },
 
   // Bulk Orders
@@ -413,10 +413,10 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     en: 'Bulk & Corporate Orders',
     hi: 'थोक और कॉर्पोरेट ऑर्डर',
     es: 'Pedidos al Por Mayor y Corporativos',
-    fr: "Commandes en Gros et d'Entreprise",
+    fr: 'Commandes en Gros et d\'Entreprise',
     de: 'Großhandels- und Firmenbestellungen',
     pt: 'Pedidos em Massa e Corporativos',
-    zh: '批量和企业订单',
+    zh: '批量和企业订单'
   },
   'bulk.subtitle': {
     en: 'Special pricing and support for large quantity orders.',
@@ -425,16 +425,16 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Tarifs spéciaux et assistance pour les commandes en grande quantité.',
     de: 'Sonderpreise und Support für Großbestellungen.',
     pt: 'Preços especiais e suporte para pedidos de grande quantidade.',
-    zh: '为大批量订单提供特别定价和支持。',
+    zh: '为大批量订单提供特别定价和支持。'
   },
   'bulk.companyName': {
     en: 'Company Name',
     hi: 'कंपनी का नाम',
     es: 'Nombre de la Empresa',
-    fr: "Nom de l'Entreprise",
+    fr: 'Nom de l\'Entreprise',
     de: 'Firmenname',
     pt: 'Nome da Empresa',
-    zh: '公司名称',
+    zh: '公司名称'
   },
   'bulk.contactPerson': {
     en: 'Contact Person',
@@ -443,7 +443,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Personne de Contact',
     de: 'Kontaktperson',
     pt: 'Pessoa de Contato',
-    zh: '联系人',
+    zh: '联系人'
   },
   'bulk.productName': {
     en: 'Product Name / Link',
@@ -452,7 +452,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Nom du Produit / Lien',
     de: 'Produktname / Link',
     pt: 'Nome do Produto / Link',
-    zh: '产品名称/链接',
+    zh: '产品名称/链接'
   },
   'bulk.quantity': {
     en: 'Estimated Quantity',
@@ -461,7 +461,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Quantité Estimée',
     de: 'Geschätzte Menge',
     pt: 'Quantidade Estimada',
-    zh: '预估数量',
+    zh: '预估数量'
   },
   'bulk.message': {
     en: 'Message (optional)',
@@ -470,7 +470,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Message (facultatif)',
     de: 'Nachricht (optional)',
     pt: 'Mensagem (opcional)',
-    zh: '留言（可选）',
+    zh: '留言（可选）'
   },
   'bulk.submit': {
     en: 'Submit Request',
@@ -479,7 +479,7 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Soumettre la Demande',
     de: 'Anfrage Senden',
     pt: 'Enviar Solicitação',
-    zh: '提交请求',
+    zh: '提交请求'
   },
   'bulk.responseTime': {
     en: 'Our team will contact you within 24 hours.',
@@ -488,6 +488,6 @@ export const accountTranslations: Record<string, Record<Language, string>> = {
     fr: 'Notre équipe vous contactera dans les 24 heures.',
     de: 'Unser Team wird Sie innerhalb von 24 Stunden kontaktieren.',
     pt: 'Nossa equipe entrará em contato em 24 horas.',
-    zh: '我们的团队将在24小时内与您联系。',
-  },
+    zh: '我们的团队将在24小时内与您联系。'
+  }
 };
