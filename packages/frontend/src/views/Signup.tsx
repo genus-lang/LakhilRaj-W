@@ -37,6 +37,16 @@ export default function Signup() {
     setPasswordValid(formData.password.length >= 8);
   }, [formData.password]);
 
+const [verificationSent, setVerificationSent] = useState(false);
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const returnTo = urlParams.get('returnTo');
+    if (returnTo) {
+      sessionStorage.setItem('returnTo', returnTo);
+    }
+  }, []);
+
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!passwordValid) {
@@ -47,11 +57,7 @@ export default function Signup() {
     setSubmitting(true);
     try {
       await register(formData.name, formData.email, formData.password);
-      const returnTo = new URLSearchParams(window.location.search).get('returnTo');
-      const sessionReturnTo = sessionStorage.getItem('returnTo');
-      if (sessionReturnTo) sessionStorage.removeItem('returnTo');
-      
-      window.location.href = returnTo || sessionReturnTo || '/';
+      setVerificationSent(true);
     } catch (err: any) {
       const data = err?.response?.data;
       const msg = data?.errors?.[0]?.message || data?.message || 'Registration failed. Please try again.';
@@ -66,6 +72,25 @@ export default function Signup() {
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-[#7A4A2E] dark:border-[#4F7C6A] border-t-transparent rounded-full animate-spin" />
       </div>
+    );
+  }
+
+  if (verificationSent) {
+    return (
+      <>
+        <StoreNavbar cartCount={0} />
+        <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] py-12 px-4 flex items-center justify-center">
+          <div className="w-full max-w-[420px] text-center bg-white dark:bg-[#1A1A1A] p-8 rounded-xl shadow-sm">
+            <h2 className="text-2xl font-bold text-[#1F1F1F] dark:text-[#FAF9F7] mb-4">Check Your Email</h2>
+            <p className="text-[#6B6B6B] dark:text-[#9CA3AF] mb-6">
+              We've sent a verification link to <strong>{formData.email}</strong>. Please check your inbox and confirm your email to sign in.
+            </p>
+            <a href="/login" className="inline-block py-2 px-6 bg-[#7A4A2E] text-white rounded-lg text-sm font-medium hover:bg-[#633a23] transition-colors">
+              Go to Login
+            </a>
+          </div>
+        </div>
+      </>
     );
   }
 
