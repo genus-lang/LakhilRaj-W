@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Handshake, ArrowRight, Mail, Phone } from 'lucide-react';
 
@@ -14,8 +12,8 @@ export function PartnerCTA({ title, description, button }: PartnerCTAProps) {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -33,16 +31,11 @@ export function PartnerCTA({ title, description, button }: PartnerCTAProps) {
   }, []);
 
   return (
-    <section
-      id="partner-cta"
-      className="bg-white dark:bg-[#0B1F1D] py-16 md:py-24 transition-colors duration-200"
-    >
+    <section id="partner-cta" className="bg-white dark:bg-[#0B1F1D] py-16 md:py-24 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div
-          className={`transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div className={`transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}>
           <div className="bg-gradient-to-br from-[#1E7A6E] to-[#0F5C52] dark:from-[#164D46] dark:to-[#0B3A33] rounded-3xl p-10 md:p-14 relative overflow-hidden shadow-2xl">
             {/* Decorative Elements */}
             <div className="absolute inset-0 opacity-10">
@@ -74,12 +67,9 @@ export function PartnerCTA({ title, description, button }: PartnerCTAProps) {
                 <button className="group inline-flex items-center gap-3 bg-white text-[#1E7A6E] px-8 py-4 rounded-full font-semibold text-[16px] font-['Inter',sans-serif] hover:bg-[#F4B400] hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 w-full sm:w-auto justify-center">
                   <Mail size={20} />
                   <span>{button}</span>
-                  <ArrowRight
-                    size={20}
-                    className="group-hover:translate-x-1 transition-transform duration-300"
-                  />
+                  <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
                 </button>
-
+                
                 <button className="group inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 px-8 py-4 rounded-full font-semibold text-[16px] font-['Inter',sans-serif] hover:bg-white/20 hover:border-white/50 transition-all duration-300 w-full sm:w-auto justify-center">
                   <Phone size={20} />
                   <span>Schedule a Call</span>
@@ -91,26 +81,18 @@ export function PartnerCTA({ title, description, button }: PartnerCTAProps) {
                 <p className="text-[14px] text-white/80 font-['Inter',sans-serif] mb-2">
                   Or reach us directly at
                 </p>
-                <a
-                  href="mailto:info.lakhilraj@gmail.com"
-                  className="text-[16px] text-white font-semibold hover:text-[#F4B400] transition-colors duration-200 font-['Inter',sans-serif]"
-                >
-                  info.lakhilraj@gmail.com
+                <a href="mailto:partnerships@sambhavngo.org" className="text-[16px] text-white font-semibold hover:text-[#F4B400] transition-colors duration-200 font-['Inter',sans-serif]">
+                  partnerships@sambhavngo.org
                 </a>
-                <p className="text-[14px] text-white/80 font-['Inter',sans-serif] mt-2">
-                  📞 +91 95865 37038
-                </p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Additional Note */}
-        <div
-          className={`text-center mt-8 transition-all duration-700 delay-200 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mt-8 transition-all duration-700 delay-200 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <p className="text-[14px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif]">
             We typically respond to partnership inquiries within 2-3 business days.
           </p>
