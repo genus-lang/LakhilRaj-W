@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { useState, useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '../../contexts/AuthContext';
 import {
   LayoutDashboard,
@@ -41,9 +41,33 @@ const pageTitles: Record<string, string> = {
 };
 
 export default function AdminSharedLayout({ children }: { children: React.ReactNode }) {
-  const { user, logout } = useAuth();
+  const { user, logout, isAuthenticated, isLoading } = useAuth();
   const pathname = usePathname();
+  const router = useRouter();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    // Prevent unauthenticated flashes for all admin routes within this layout
+    if (pathname !== '/admin/login' && !isLoading && (!isAuthenticated || !user?.isAdmin)) {
+      router.push('/login');
+    }
+  }, [isLoading, isAuthenticated, user, pathname, router]);
+
+    // Login page gets no shell
+  if (pathname === '/admin/login') return <>{children}</>;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0B1F1D] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#7A4A2E]"></div>
+      </div>
+    );
+  }
+
+  // Prevent flash content rendering while redirecting
+  if (!isAuthenticated || !user?.isAdmin) {
+    return null;
+  }
 
   const activeId =
     menuItems.find(item => item.href === pathname)?.id ??
@@ -52,7 +76,7 @@ export default function AdminSharedLayout({ children }: { children: React.ReactN
 
   const pageTitle = pageTitles[pathname] ?? 'Admin';
 
-  // Login page gets no shell
+    // Login page gets no shell
   if (pathname === '/admin/login') return <>{children}</>;
 
   const handleLogout = async () => {
