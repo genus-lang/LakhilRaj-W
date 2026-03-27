@@ -1,5 +1,4 @@
 'use client';
-
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ChatBot } from '../components/ChatBot';
@@ -12,14 +11,14 @@ import { contactTranslations } from '../translations/contactTranslations';
 
 export default function Contact() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => {
+  const t = (key: string) => {
     const keys = key.split('.');
     let value: any = contactTranslations[language as keyof typeof contactTranslations];
-
+    
     for (const k of keys) {
       value = value?.[k];
     }
-
+    
     return value || key;
   };
 
@@ -45,7 +44,10 @@ export default function Contact() {
         />
 
         {/* 3. Map Section */}
-        <ContactMap title={t('map.title')} address={t('map.address')} />
+        <ContactMap
+          title={t('map.title')}
+          address={t('map.address')}
+        />
       </main>
 
       {/* Footer */}
