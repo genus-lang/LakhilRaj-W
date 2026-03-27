@@ -11,6 +11,9 @@ import {
   revokeRefreshToken,
 } from '../utils/jwt';
 
+import crypto from 'crypto';
+import { emailQueue } from '../lib/queues';
+
 const COOKIE_OPTS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
@@ -50,11 +53,32 @@ class AuthController {
       select: { id: true, name: true, email: true, role: true, avatar: true, emailVerified: true },
     });
 
-    const accessToken = signAccessToken({ userId: user.id, role: user.role });
-    const refreshToken = await issueRefreshToken(user.id);
+    const token = crypto.randomBytes(32).toString('hex');
+    await prisma.verificationToken.create({
+      data: {
+        token,
+        userId: user.id,
+        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // 24 hours
+      },
+    });
 
-    res.cookie('refreshToken', refreshToken, COOKIE_OPTS);
-    res.status(201).json({ accessToken, user: sanitizeUser(user) });
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const verificationUrl = `${frontendUrl}/auth/verify-email?token=${token}`;
+
+    await emailQueue.add('send-email', {
+      to: user.email,
+      subject: 'Verify your email for NGO Platform',
+      template: 'verify-email',
+      data: {
+        name: user.name,
+        verificationUrl,
+      },
+    });
+
+    res.status(201).json({ 
+      message: 'Registration successful. Please check your email to verify your account.',
+      user: sanitizeUser(user) 
+    });
   });
 
   login = asyncHandler(
@@ -117,6 +141,31 @@ class AuthController {
 
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
     res.redirect(`${frontendUrl}/auth/callback?token=${accessToken}`);
+  });
+
+  verifyEmail = asyncHandler(async (req: Request, res: Response) => {
+    const { token } = req.body;
+    if (!token) throw new ApiError(400, 'Verification token is required');
+
+    const verificationToken = await prisma.verificationToken.findUnique({
+      where: { token },
+    });
+
+    if (!verificationToken) throw new ApiError(400, 'Invalid or expired verification token');
+    
+    if (verificationToken.expiresAt < new Date()) {
+      await prisma.verificationToken.delete({ where: { id: verificationToken.id } });
+      throw new ApiError(400, 'Verification token has expired');
+    }
+
+    await prisma.user.update({
+      where: { id: verificationToken.userId },
+      data: { emailVerified: true },
+    });
+
+    await prisma.verificationToken.delete({ where: { id: verificationToken.id } });
+
+    res.status(200).json({ message: 'Email verified successfully' });
   });
 }
 
