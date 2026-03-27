@@ -1,5 +1,3 @@
-'use client';
-
 import { Monitor, Compass, Shield } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
@@ -13,8 +11,8 @@ export function ProblemSection() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -52,17 +50,12 @@ export function ProblemSection() {
   ];
 
   return (
-    <section
-      id="problem-section"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="problem-section" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Heading */}
-        <div
-          className={`text-center mb-10 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-10 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[32px] md:text-[38px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif] leading-tight">
             {t('problem.heading')}
           </h2>
@@ -78,7 +71,9 @@ export function ProblemSection() {
               }`}
               style={{ transitionDelay: `${index * 150}ms` }}
             >
-              <div className="text-[#1E7A6E] dark:text-[#4FD1C5] mb-4">{problem.icon}</div>
+              <div className="text-[#1E7A6E] dark:text-[#4FD1C5] mb-4">
+                {problem.icon}
+              </div>
               <h3 className="text-[18px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-3 font-['Poppins',sans-serif]">
                 {t(problem.titleKey)}
               </h3>
