@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Handshake } from 'lucide-react';
 
@@ -19,11 +17,9 @@ export function PartnersHero({ eyebrow, heading, subtext }: PartnersHeroProps) {
   return (
     <section className="bg-[#F9FAFB] dark:bg-[#0B1F1D] py-4 md:py-5 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div
-          className={`bg-gradient-to-br from-[#1E7A6E] to-[#0F5C52] dark:from-[#164D46] dark:to-[#0B3A33] rounded-xl px-6 py-6 md:py-7 relative overflow-hidden shadow-lg transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div className={`bg-gradient-to-br from-[#1E7A6E] to-[#0F5C52] dark:from-[#164D46] dark:to-[#0B3A33] rounded-xl px-6 py-6 md:py-7 relative overflow-hidden shadow-lg transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}>
           <div className="text-center max-w-[700px] mx-auto relative z-10">
             {/* Icon + Eyebrow inline */}
             <div className="flex items-center justify-center gap-2 mb-2">
