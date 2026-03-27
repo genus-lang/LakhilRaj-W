@@ -1,5 +1,4 @@
 'use client';
-
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ChatBot } from '../components/ChatBot';
@@ -15,14 +14,14 @@ import { visionMissionTranslations } from '../translations/visionMissionTranslat
 
 export default function VisionMission() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => {
+  const t = (key: string) => {
     const keys = key.split('.');
     let value: any = visionMissionTranslations[language as keyof typeof visionMissionTranslations];
-
+    
     for (const k of keys) {
       value = value?.[k];
     }
-
+    
     return value || key;
   };
 
@@ -97,7 +96,10 @@ export default function VisionMission() {
         />
 
         {/* 6. CTA Section */}
-        <VMCTA text={t('cta.text')} button={t('cta.button')} />
+        <VMCTA
+          text={t('cta.text')}
+          button={t('cta.button')}
+        />
       </main>
 
       {/* Footer - Same as Home */}
