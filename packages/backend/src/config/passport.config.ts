@@ -19,6 +19,9 @@ passport.use(
         if (!isMatch) {
           return done(null, false, { message: 'Invalid email or password' });
         }
+        if (!user.emailVerified) {
+          return done(null, false, { message: 'Please verify your email before logging in' });
+        }
         return done(null, user);
       } catch (err) {
         logger.error('Local strategy error', err);
