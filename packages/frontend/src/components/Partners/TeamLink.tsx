@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Users, ArrowRight } from 'lucide-react';
 
@@ -8,8 +6,8 @@ export function TeamLink() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -27,16 +25,11 @@ export function TeamLink() {
   }, []);
 
   return (
-    <section
-      id="team-link"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="team-link" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div
-          className={`transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div className={`transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}>
           <a
             href="/team"
             className="group block bg-white dark:bg-[#0B1F1D] rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-[#E5E7EB] dark:border-[#374151]"
@@ -60,10 +53,7 @@ export function TeamLink() {
 
               {/* Arrow Button */}
               <div className="flex items-center justify-center w-12 h-12 bg-[#F9FAFB] dark:bg-[#112F2B] text-[#1E7A6E] dark:text-[#4FD1C5] rounded-full group-hover:bg-[#1E7A6E] dark:group-hover:bg-[#4FD1C5] group-hover:text-white dark:group-hover:text-[#0B1F1D] transition-all duration-300 flex-shrink-0 group-hover:scale-110 border border-[#E5E7EB] dark:border-[#374151]">
-                <ArrowRight
-                  size={24}
-                  className="group-hover:translate-x-1 transition-transform duration-300"
-                />
+                <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform duration-300" />
               </div>
             </div>
           </a>
