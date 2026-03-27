@@ -3,10 +3,10 @@ export const whatWeDoTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Our Focus Areas',
-      heading: 'What We Do at LAKHIL RAJ WELFARE FOUNDATION',
+      heading: 'What We Do at Sambhav',
       subtext: 'Empowering children and communities through education, awareness, and skills.',
     },
-
+    
     // What We Do Cards
     whatWeDo: {
       sectionTitle: 'Our Core Work',
@@ -29,7 +29,7 @@ export const whatWeDoTranslations = {
         },
       },
     },
-
+    
     // Impact Preview
     impact: {
       studentsEducated: 'Students Educated',
@@ -37,7 +37,7 @@ export const whatWeDoTranslations = {
       schoolsReached: 'Schools Reached',
       volunteers: 'Volunteers',
     },
-
+    
     // Programs Preview
     programs: {
       sectionTitle: 'Our Programs',
@@ -47,7 +47,7 @@ export const whatWeDoTranslations = {
       cyberSafety: 'Cyber Safety Program',
       environmental: 'Environmental Awareness Program',
     },
-
+    
     // How Our Work Helps
     howWeHelp: {
       sectionTitle: 'How Our Work Helps',
@@ -64,21 +64,21 @@ export const whatWeDoTranslations = {
         description: 'Building confidence and practical skills.',
       },
     },
-
+    
     // Trust Strip
     trust: {
       registered: 'Registered NGO',
       activeSince: 'Active since 2020',
       communityDriven: 'Community-driven',
     },
-
+    
     // CTA Banner
     cta: {
       text: 'Your support can make change possible.',
-      button: 'Join LAKHIL RAJ WELFARE FOUNDATION',
+      button: 'Join Sambhav',
     },
   },
-
+  
   hi: {
     // Page Hero
     hero: {
@@ -86,7 +86,7 @@ export const whatWeDoTranslations = {
       heading: 'संभव में हम क्या करते हैं',
       subtext: 'शिक्षा, जागरूकता और कौशल के माध्यम से बच्चों और समुदायों को सशक्त बनाना।',
     },
-
+    
     // What We Do Cards
     whatWeDo: {
       sectionTitle: 'हमारा मुख्य कार्य',
@@ -109,7 +109,7 @@ export const whatWeDoTranslations = {
         },
       },
     },
-
+    
     // Impact Preview
     impact: {
       studentsEducated: 'शिक्षित छात्र',
@@ -117,7 +117,7 @@ export const whatWeDoTranslations = {
       schoolsReached: 'पहुंचे स्कूल',
       volunteers: 'स्वयंसेवक',
     },
-
+    
     // Programs Preview
     programs: {
       sectionTitle: 'हमारे कार्यक्रम',
@@ -127,7 +127,7 @@ export const whatWeDoTranslations = {
       cyberSafety: 'साइबर सुरक्षा कार्यक्रम',
       environmental: 'पर्यावरण जागरूकता कार्यक्रम',
     },
-
+    
     // How Our Work Helps
     howWeHelp: {
       sectionTitle: 'हमारा कार्य कैसे मदद करता है',
@@ -144,30 +144,29 @@ export const whatWeDoTranslations = {
         description: 'आत्मविश्वास और व्यावहारिक कौशल का निर्माण करना।',
       },
     },
-
+    
     // Trust Strip
     trust: {
       registered: 'पंजीकृत एनजीओ',
       activeSince: '2020 से सक्रिय',
       communityDriven: 'समुदाय-संचालित',
     },
-
+    
     // CTA Banner
     cta: {
       text: 'आपका समर्थन बदलाव को संभव बना सकता है।',
       button: 'संभव में शामिल हों',
     },
   },
-
+  
   es: {
     // Page Hero
     hero: {
       eyebrow: 'Nuestras Áreas de Enfoque',
-      heading: 'Lo Que Hacemos en LAKHIL RAJ WELFARE FOUNDATION',
-      subtext:
-        'Empoderando a niños y comunidades a través de la educación, conciencia y habilidades.',
+      heading: 'Lo Que Hacemos en Sambhav',
+      subtext: 'Empoderando a niños y comunidades a través de la educación, conciencia y habilidades.',
     },
-
+    
     // What We Do Cards
     whatWeDo: {
       sectionTitle: 'Nuestro Trabajo Principal',
@@ -190,7 +189,7 @@ export const whatWeDoTranslations = {
         },
       },
     },
-
+    
     // Impact Preview
     impact: {
       studentsEducated: 'Estudiantes Educados',
@@ -198,7 +197,7 @@ export const whatWeDoTranslations = {
       schoolsReached: 'Escuelas Alcanzadas',
       volunteers: 'Voluntarios',
     },
-
+    
     // Programs Preview
     programs: {
       sectionTitle: 'Nuestros Programas',
@@ -208,7 +207,7 @@ export const whatWeDoTranslations = {
       cyberSafety: 'Programa de Seguridad Cibernética',
       environmental: 'Programa de Conciencia Ambiental',
     },
-
+    
     // How Our Work Helps
     howWeHelp: {
       sectionTitle: 'Cómo Ayuda Nuestro Trabajo',
@@ -225,30 +224,29 @@ export const whatWeDoTranslations = {
         description: 'Construyendo confianza y habilidades prácticas.',
       },
     },
-
+    
     // Trust Strip
     trust: {
       registered: 'ONG Registrada',
       activeSince: 'Activa desde 2020',
       communityDriven: 'Impulsada por la Comunidad',
     },
-
+    
     // CTA Banner
     cta: {
       text: 'Tu apoyo puede hacer posible el cambio.',
-      button: 'Únete a LAKHIL RAJ WELFARE FOUNDATION',
+      button: 'Únete a Sambhav',
     },
   },
-
+  
   fr: {
     // Page Hero
     hero: {
-      eyebrow: "Nos Domaines d'Intervention",
-      heading: 'Ce Que Nous Faisons chez LAKHIL RAJ WELFARE FOUNDATION',
-      subtext:
-        "Autonomiser les enfants et les communautés par l'éducation, la sensibilisation et les compétences.",
+      eyebrow: 'Nos Domaines d\'Intervention',
+      heading: 'Ce Que Nous Faisons chez Sambhav',
+      subtext: 'Autonomiser les enfants et les communautés par l\'éducation, la sensibilisation et les compétences.',
     },
-
+    
     // What We Do Cards
     whatWeDo: {
       sectionTitle: 'Notre Travail Principal',
@@ -263,7 +261,7 @@ export const whatWeDoTranslations = {
         },
         cyberSafety: {
           title: 'Sécurité Numérique',
-          description: "Promouvoir une utilisation sûre et responsable d'internet.",
+          description: 'Promouvoir une utilisation sûre et responsable d\'internet.',
         },
         environmental: {
           title: 'Sensibilisation Environnementale',
@@ -271,7 +269,7 @@ export const whatWeDoTranslations = {
         },
       },
     },
-
+    
     // Impact Preview
     impact: {
       studentsEducated: 'Étudiants Éduqués',
@@ -279,56 +277,56 @@ export const whatWeDoTranslations = {
       schoolsReached: 'Écoles Atteintes',
       volunteers: 'Bénévoles',
     },
-
+    
     // Programs Preview
     programs: {
       sectionTitle: 'Nos Programmes',
       learnMore: 'En Savoir Plus',
-      digitalEducation: "Programme d'Éducation Numérique",
+      digitalEducation: 'Programme d\'Éducation Numérique',
       careerAwareness: 'Programme de Sensibilisation aux Carrières',
       cyberSafety: 'Programme de Sécurité Numérique',
       environmental: 'Programme de Sensibilisation Environnementale',
     },
-
+    
     // How Our Work Helps
     howWeHelp: {
       sectionTitle: 'Comment Notre Travail Aide',
       access: {
         title: 'Accès',
-        description: "Atteindre les étudiants qui manquent d'opportunités.",
+        description: 'Atteindre les étudiants qui manquent d\'opportunités.',
       },
       awareness: {
         title: 'Sensibilisation',
-        description: "Informer les communautés sur l'éducation et la sécurité.",
+        description: 'Informer les communautés sur l\'éducation et la sécurité.',
       },
       empowerment: {
         title: 'Autonomisation',
         description: 'Construire la confiance et les compétences pratiques.',
       },
     },
-
+    
     // Trust Strip
     trust: {
       registered: 'ONG Enregistrée',
       activeSince: 'Active depuis 2020',
       communityDriven: 'Orientée Communauté',
     },
-
+    
     // CTA Banner
     cta: {
       text: 'Votre soutien peut rendre le changement possible.',
-      button: 'Rejoindre LAKHIL RAJ WELFARE FOUNDATION',
+      button: 'Rejoindre Sambhav',
     },
   },
-
+  
   de: {
     // Page Hero
     hero: {
       eyebrow: 'Unsere Schwerpunktbereiche',
-      heading: 'Was Wir bei LAKHIL RAJ WELFARE FOUNDATION Tun',
+      heading: 'Was Wir bei Sambhav Tun',
       subtext: 'Kinder und Gemeinden durch Bildung, Bewusstsein und Fähigkeiten stärken.',
     },
-
+    
     // What We Do Cards
     whatWeDo: {
       sectionTitle: 'Unsere Kernarbeit',
@@ -351,7 +349,7 @@ export const whatWeDoTranslations = {
         },
       },
     },
-
+    
     // Impact Preview
     impact: {
       studentsEducated: 'Ausgebildete Schüler',
@@ -359,7 +357,7 @@ export const whatWeDoTranslations = {
       schoolsReached: 'Erreichte Schulen',
       volunteers: 'Freiwillige',
     },
-
+    
     // Programs Preview
     programs: {
       sectionTitle: 'Unsere Programme',
@@ -369,7 +367,7 @@ export const whatWeDoTranslations = {
       cyberSafety: 'Cybersicherheitsprogramm',
       environmental: 'Umweltbewusstseinsprogramm',
     },
-
+    
     // How Our Work Helps
     howWeHelp: {
       sectionTitle: 'Wie Unsere Arbeit Hilft',
@@ -386,30 +384,29 @@ export const whatWeDoTranslations = {
         description: 'Aufbau von Vertrauen und praktischen Fähigkeiten.',
       },
     },
-
+    
     // Trust Strip
     trust: {
       registered: 'Registrierte NGO',
       activeSince: 'Aktiv seit 2020',
       communityDriven: 'Gemeinschaftsorientiert',
     },
-
+    
     // CTA Banner
     cta: {
       text: 'Ihre Unterstützung kann Veränderung möglich machen.',
-      button: 'LAKHIL RAJ WELFARE FOUNDATION Beitreten',
+      button: 'Sambhav Beitreten',
     },
   },
-
+  
   pt: {
     // Page Hero
     hero: {
       eyebrow: 'Nossas Áreas de Foco',
-      heading: 'O Que Fazemos na LAKHIL RAJ WELFARE FOUNDATION',
-      subtext:
-        'Capacitando crianças e comunidades através de educação, conscientização e habilidades.',
+      heading: 'O Que Fazemos na Sambhav',
+      subtext: 'Capacitando crianças e comunidades através de educação, conscientização e habilidades.',
     },
-
+    
     // What We Do Cards
     whatWeDo: {
       sectionTitle: 'Nosso Trabalho Principal',
@@ -432,7 +429,7 @@ export const whatWeDoTranslations = {
         },
       },
     },
-
+    
     // Impact Preview
     impact: {
       studentsEducated: 'Estudantes Educados',
@@ -440,7 +437,7 @@ export const whatWeDoTranslations = {
       schoolsReached: 'Escolas Alcançadas',
       volunteers: 'Voluntários',
     },
-
+    
     // Programs Preview
     programs: {
       sectionTitle: 'Nossos Programas',
@@ -450,7 +447,7 @@ export const whatWeDoTranslations = {
       cyberSafety: 'Programa de Segurança Cibernética',
       environmental: 'Programa de Consciência Ambiental',
     },
-
+    
     // How Our Work Helps
     howWeHelp: {
       sectionTitle: 'Como Nosso Trabalho Ajuda',
@@ -467,29 +464,29 @@ export const whatWeDoTranslations = {
         description: 'Construindo confiança e habilidades práticas.',
       },
     },
-
+    
     // Trust Strip
     trust: {
       registered: 'ONG Registrada',
       activeSince: 'Ativa desde 2020',
       communityDriven: 'Orientada pela Comunidade',
     },
-
+    
     // CTA Banner
     cta: {
       text: 'Seu apoio pode tornar a mudança possível.',
-      button: 'Junte-se à LAKHIL RAJ WELFARE FOUNDATION',
+      button: 'Junte-se à Sambhav',
     },
   },
-
+  
   zh: {
     // Page Hero
     hero: {
       eyebrow: '我们的重点领域',
-      heading: 'LAKHIL RAJ WELFARE FOUNDATION的工作内容',
+      heading: 'Sambhav的工作内容',
       subtext: '通过教育、意识和技能赋能儿童和社区。',
     },
-
+    
     // What We Do Cards
     whatWeDo: {
       sectionTitle: '我们的核心工作',
@@ -512,7 +509,7 @@ export const whatWeDoTranslations = {
         },
       },
     },
-
+    
     // Impact Preview
     impact: {
       studentsEducated: '受教育学生',
@@ -520,7 +517,7 @@ export const whatWeDoTranslations = {
       schoolsReached: '覆盖的学校',
       volunteers: '志愿者',
     },
-
+    
     // Programs Preview
     programs: {
       sectionTitle: '我们的项目',
@@ -530,7 +527,7 @@ export const whatWeDoTranslations = {
       cyberSafety: '网络安全项目',
       environmental: '环境意识项目',
     },
-
+    
     // How Our Work Helps
     howWeHelp: {
       sectionTitle: '我们的工作如何帮助',
@@ -547,18 +544,18 @@ export const whatWeDoTranslations = {
         description: '建立信心和实用技能。',
       },
     },
-
+    
     // Trust Strip
     trust: {
       registered: '注册非政府组织',
       activeSince: '自2020年起活跃',
       communityDriven: '社区驱动',
     },
-
+    
     // CTA Banner
     cta: {
       text: '您的支持可以使改变成为可能。',
-      button: '加入LAKHIL RAJ WELFARE FOUNDATION',
+      button: '加入Sambhav',
     },
   },
 };
