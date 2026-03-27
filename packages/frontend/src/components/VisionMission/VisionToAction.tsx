@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { GraduationCap, Lightbulb, TrendingUp } from 'lucide-react';
 
@@ -10,18 +8,13 @@ interface VisionToActionProps {
   empowerment: { title: string; text: string };
 }
 
-export function VisionToAction({
-  sectionTitle,
-  education,
-  awareness,
-  empowerment,
-}: VisionToActionProps) {
+export function VisionToAction({ sectionTitle, education, awareness, empowerment }: VisionToActionProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -60,17 +53,12 @@ export function VisionToAction({
   ];
 
   return (
-    <section
-      id="vision-to-action"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="vision-to-action" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Title */}
-        <div
-          className={`text-center mb-10 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-10 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[28px] md:text-[34px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif] leading-tight">
             {sectionTitle}
           </h2>
@@ -87,10 +75,10 @@ export function VisionToAction({
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               {/* Icon */}
-              <div
-                className={`w-12 h-12 bg-gradient-to-br ${action.color} rounded-lg flex items-center justify-center mb-4 shadow-md`}
-              >
-                <div className="text-white">{action.icon}</div>
+              <div className={`w-12 h-12 bg-gradient-to-br ${action.color} rounded-lg flex items-center justify-center mb-4 shadow-md`}>
+                <div className="text-white">
+                  {action.icon}
+                </div>
               </div>
 
               {/* Title */}
