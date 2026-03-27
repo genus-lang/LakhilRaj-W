@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { LucideIcon } from 'lucide-react';
 
@@ -15,17 +13,13 @@ interface PartnershipBenefitsProps {
   benefits: Benefit[];
 }
 
-export function PartnershipBenefits({
-  sectionTitle,
-  subtitle,
-  benefits,
-}: PartnershipBenefitsProps) {
+export function PartnershipBenefits({ sectionTitle, subtitle, benefits }: PartnershipBenefitsProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -43,17 +37,12 @@ export function PartnershipBenefits({
   }, []);
 
   return (
-    <section
-      id="partnership-benefits"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-16 md:py-24 transition-colors duration-200"
-    >
+    <section id="partnership-benefits" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-16 md:py-24 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
-        <div
-          className={`text-center mb-14 max-w-[700px] mx-auto transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-14 max-w-[700px] mx-auto transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[32px] md:text-[40px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-4 font-['Poppins',sans-serif]">
             {sectionTitle}
           </h2>
