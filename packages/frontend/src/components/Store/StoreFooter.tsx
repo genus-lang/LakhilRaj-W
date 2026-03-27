@@ -1,11 +1,9 @@
-'use client';
-
 import { useThemeLanguage } from '../../contexts/ThemeLanguageContext';
 import { storeTranslations } from '../../translations/storeTranslations';
 
 export function StoreFooter() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => storeTranslations[key]?.[language] || key;
+  const t = (key: string) => storeTranslations[key]?.[language] || key;
 
   const footerSections = [
     {
@@ -13,16 +11,16 @@ export function StoreFooter() {
       links: [
         { label: t('store.footer.allProducts'), href: '#products' },
         { label: t('store.nav.categories'), href: '#categories' },
-        { label: t('store.nav.cart'), href: '#cart' },
-      ],
+        { label: t('store.nav.cart'), href: '#cart' }
+      ]
     },
     {
       title: t('store.footer.about'),
       links: [
         { label: t('store.footer.ourStory'), href: '#story' },
         { label: t('store.footer.meetArtisans'), href: '#artisans' },
-        { label: t('store.footer.ourImpact'), href: '#impact' },
-      ],
+        { label: t('store.footer.ourImpact'), href: '#impact' }
+      ]
     },
     {
       title: t('store.footer.support'),
@@ -30,15 +28,17 @@ export function StoreFooter() {
         { label: t('store.footer.faqs'), href: '/faq' },
         { label: t('store.footer.shipping'), href: '/shipping-returns' },
         { label: t('store.footer.contact'), href: '/contact-support' },
-      ],
+        { label: 'Privacy Policy', href: '/privacy-policy' },
+        { label: 'Terms & Conditions', href: '/terms-conditions' }
+      ]
     },
     {
       title: t('store.footer.trust'),
       links: [
         { label: t('store.footer.linkedNGO'), href: '/' },
-        { label: t('store.footer.policies'), href: '#policies' },
-      ],
-    },
+        { label: t('store.footer.policies'), href: '#policies' }
+      ]
+    }
   ];
 
   return (
