@@ -1,5 +1,4 @@
 'use client';
-
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ChatBot } from '../components/ChatBot';
@@ -7,7 +6,7 @@ import { BackToTop } from '../components/BackToTop';
 import { AboutPageHero } from '../components/About/AboutPageHero';
 import { OurStory } from '../components/About/OurStory';
 import { OurJourney } from '../components/About/OurJourney';
-import { WhyLakhilRajWelfareFoundationExists } from '../components/About/WhyLakhilRajWelfareFoundationExists';
+import { WhySambhavExists } from '../components/About/WhySambhavExists';
 import { OurValues } from '../components/About/OurValues';
 import { HowWeAreDifferent } from '../components/About/HowWeAreDifferent';
 import { TeamSnapshot } from '../components/About/TeamSnapshot';
@@ -17,14 +16,14 @@ import { aboutTranslations } from '../translations/aboutTranslations';
 
 export default function About() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => {
+  const t = (key: string) => {
     const keys = key.split('.');
     let value: any = aboutTranslations[language as keyof typeof aboutTranslations];
-
+    
     for (const k of keys) {
       value = value?.[k];
     }
-
+    
     return value || key;
   };
 
@@ -43,13 +42,18 @@ export default function About() {
         />
 
         {/* 2. Our Story (Intro Paragraph) */}
-        <OurStory paragraph={t('story.paragraph')} />
+        <OurStory
+          paragraph={t('story.paragraph')}
+        />
 
         {/* 3. Our Journey (Timeline) */}
-        <OurJourney sectionTitle={t('journey.sectionTitle')} milestones={t('journey.milestones')} />
+        <OurJourney
+          sectionTitle={t('journey.sectionTitle')}
+          milestones={t('journey.milestones')}
+        />
 
-        {/* 4. Why LAKHIL RAJ WELFARE FOUNDATION Exists (Problem → Solution → Vision) */}
-        <WhyLakhilRajWelfareFoundationExists
+        {/* 4. Why Sambhav Exists (Problem → Solution → Vision) */}
+        <WhySambhavExists
           sectionTitle={t('whyExists.sectionTitle')}
           problem={{
             title: t('whyExists.problem.title'),
@@ -93,7 +97,10 @@ export default function About() {
         />
 
         {/* 7. Team & Community Snapshot */}
-        <TeamSnapshot sectionTitle={t('team.sectionTitle')} roles={t('team.roles')} />
+        <TeamSnapshot
+          sectionTitle={t('team.sectionTitle')}
+          roles={t('team.roles')}
+        />
 
         {/* 8. CTA Section */}
         <AboutCTA
