@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Quote } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
@@ -11,18 +9,13 @@ interface FoundersMessageProps {
   message: string;
 }
 
-export function FoundersMessage({
-  sectionTitle,
-  founderName,
-  founderTitle,
-  message,
-}: FoundersMessageProps) {
+export function FoundersMessage({ sectionTitle, founderName, founderTitle, message }: FoundersMessageProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -40,17 +33,12 @@ export function FoundersMessage({
   }, []);
 
   return (
-    <section
-      id="founders-message"
-      className="bg-white dark:bg-[#0B1F1D] py-14 md:py-18 transition-colors duration-200"
-    >
+    <section id="founders-message" className="bg-white dark:bg-[#0B1F1D] py-14 md:py-18 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Title */}
-        <div
-          className={`text-center mb-12 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-12 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[30px] md:text-[36px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif]">
             {sectionTitle}
           </h2>
@@ -59,11 +47,9 @@ export function FoundersMessage({
         {/* Content Container */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           {/* Left: Founder Photo */}
-          <div
-            className={`lg:col-span-1 transition-all duration-700 delay-100 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
-            }`}
-          >
+          <div className={`lg:col-span-1 transition-all duration-700 delay-100 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
+          }`}>
             <div className="bg-gradient-to-br from-[#F9FAFB] to-[#E5E7EB] dark:from-[#112F2B] dark:to-[#1F4D47] rounded-2xl p-6 text-center">
               {/* Photo */}
               <div className="w-40 h-40 mx-auto mb-5 rounded-full overflow-hidden ring-4 ring-[#1E7A6E] dark:ring-[#4FD1C5] shadow-xl">
@@ -85,11 +71,9 @@ export function FoundersMessage({
           </div>
 
           {/* Right: Message Card */}
-          <div
-            className={`lg:col-span-2 transition-all duration-700 delay-200 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
-            }`}
-          >
+          <div className={`lg:col-span-2 transition-all duration-700 delay-200 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
+          }`}>
             <div className="bg-gradient-to-br from-[#F9FAFB] to-white dark:from-[#112F2B] dark:to-[#0B1F1D] rounded-2xl p-8 md:p-10 shadow-lg relative">
               {/* Quote Icon */}
               <div className="absolute top-6 right-6 opacity-10 dark:opacity-5">
@@ -100,8 +84,8 @@ export function FoundersMessage({
               <div className="relative z-10">
                 <div className="prose prose-lg dark:prose-invert max-w-none">
                   {message.split('\n\n').map((paragraph, index) => (
-                    <p
-                      key={index}
+                    <p 
+                      key={index} 
                       className="text-[15px] md:text-[16px] text-[#374151] dark:text-[#D1D5DB] font-['Inter',sans-serif] leading-relaxed mb-4 last:mb-0"
                     >
                       {paragraph}
