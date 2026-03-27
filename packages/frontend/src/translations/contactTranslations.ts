@@ -3,13 +3,13 @@ export const contactTranslations = {
     hero: {
       eyebrow: 'Get in Touch',
       heading: 'Contact Us',
-      subtext: "Have questions or want to get involved? We'd love to hear from you.",
+      subtext: 'Have questions or want to get involved? We\'d love to hear from you.',
     },
 
     contactInfo: {
       title: 'Get in Touch',
-      email: 'info.lakhilraj@gmail.com',
-      phone: '+91 95865 37038',
+      email: 'info@sambhavngo.org',
+      phone: '+91 123 456 7890',
       address: '123 Community Street, Connaught Place, New Delhi - 110001, India',
       hours: 'Monday - Friday: 9:00 AM - 6:00 PM\nSaturday: 10:00 AM - 4:00 PM\nSunday: Closed',
     },
@@ -21,7 +21,7 @@ export const contactTranslations = {
       message: 'Your Message',
       submit: 'Send Message',
       sending: 'Sending...',
-      success: "Thank you! We'll get back to you soon.",
+      success: 'Thank you! We\'ll get back to you soon.',
     },
 
     socialMedia: {
@@ -43,8 +43,8 @@ export const contactTranslations = {
 
     contactInfo: {
       title: 'संपर्क करें',
-      email: 'info.lakhilraj@gmail.com',
-      phone: '+91 95865 37038',
+      email: 'info@sambhavngo.org',
+      phone: '+91 123 456 7890',
       address: '123 कम्युनिटी स्ट्रीट, कनॉट प्लेस, नई दिल्ली - 110001, भारत',
       hours: 'सोमवार - शुक्रवार: सुबह 9:00 - शाम 6:00\nशनिवार: सुबह 10:00 - शाम 4:00\nरविवार: बंद',
     },
@@ -78,8 +78,8 @@ export const contactTranslations = {
 
     contactInfo: {
       title: 'Ponte en Contacto',
-      email: 'info.lakhilraj@gmail.com',
-      phone: '+91 95865 37038',
+      email: 'info@sambhavngo.org',
+      phone: '+91 123 456 7890',
       address: '123 Community Street, Connaught Place, Nueva Delhi - 110001, India',
       hours: 'Lunes - Viernes: 9:00 AM - 6:00 PM\nSábado: 10:00 AM - 4:00 PM\nDomingo: Cerrado',
     },
@@ -113,8 +113,8 @@ export const contactTranslations = {
 
     contactInfo: {
       title: 'Nous Contacter',
-      email: 'info.lakhilraj@gmail.com',
-      phone: '+91 95865 37038',
+      email: 'info@sambhavngo.org',
+      phone: '+91 123 456 7890',
       address: '123 Community Street, Connaught Place, New Delhi - 110001, Inde',
       hours: 'Lundi - Vendredi: 9h00 - 18h00\nSamedi: 10h00 - 16h00\nDimanche: Fermé',
     },
@@ -143,14 +143,13 @@ export const contactTranslations = {
     hero: {
       eyebrow: 'Kontakt Aufnehmen',
       heading: 'Kontaktieren Sie Uns',
-      subtext:
-        'Haben Sie Fragen oder möchten Sie sich engagieren? Wir würden gerne von Ihnen hören.',
+      subtext: 'Haben Sie Fragen oder möchten Sie sich engagieren? Wir würden gerne von Ihnen hören.',
     },
 
     contactInfo: {
       title: 'Kontakt Aufnehmen',
-      email: 'info.lakhilraj@gmail.com',
-      phone: '+91 95865 37038',
+      email: 'info@sambhavngo.org',
+      phone: '+91 123 456 7890',
       address: '123 Community Street, Connaught Place, Neu-Delhi - 110001, Indien',
       hours: 'Montag - Freitag: 9:00 - 18:00 Uhr\nSamstag: 10:00 - 16:00 Uhr\nSonntag: Geschlossen',
     },
@@ -184,8 +183,8 @@ export const contactTranslations = {
 
     contactInfo: {
       title: 'Entre em Contato',
-      email: 'info.lakhilraj@gmail.com',
-      phone: '+91 95865 37038',
+      email: 'info@sambhavngo.org',
+      phone: '+91 123 456 7890',
       address: '123 Community Street, Connaught Place, Nova Delhi - 110001, Índia',
       hours: 'Segunda - Sexta: 9:00 - 18:00\nSábado: 10:00 - 16:00\nDomingo: Fechado',
     },
@@ -219,8 +218,8 @@ export const contactTranslations = {
 
     contactInfo: {
       title: '联系我们',
-      email: 'info.lakhilraj@gmail.com',
-      phone: '+91 95865 37038',
+      email: 'info@sambhavngo.org',
+      phone: '+91 123 456 7890',
       address: '123 Community Street, Connaught Place, 新德里 - 110001, 印度',
       hours: '周一至周五：上午9:00 - 下午6:00\n周六：上午10:00 - 下午4:00\n周日：关闭',
     },
