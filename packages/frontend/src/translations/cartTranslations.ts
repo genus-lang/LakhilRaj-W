@@ -12,7 +12,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Panier',
     de: 'Warenkorb',
     pt: 'Carrinho',
-    zh: '购物车',
+    zh: '购物车'
   },
   'cart.items': {
     en: 'items',
@@ -21,7 +21,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'articles',
     de: 'Artikel',
     pt: 'itens',
-    zh: '件商品',
+    zh: '件商品'
   },
   'cart.empty': {
     en: 'Your cart is empty',
@@ -30,7 +30,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Votre panier est vide',
     de: 'Ihr Warenkorb ist leer',
     pt: 'Seu carrinho está vazio',
-    zh: '您的购物车是空的',
+    zh: '您的购物车是空的'
   },
   'cart.continueShopping': {
     en: 'Continue Shopping',
@@ -39,7 +39,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Continuer les Achats',
     de: 'Weiter Einkaufen',
     pt: 'Continuar Comprando',
-    zh: '继续购物',
+    zh: '继续购物'
   },
   'cart.soldBy': {
     en: 'Sold by',
@@ -48,7 +48,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Vendu par',
     de: 'Verkauft von',
     pt: 'Vendido por',
-    zh: '销售方',
+    zh: '销售方'
   },
   'cart.saveForLater': {
     en: 'Save for later',
@@ -57,7 +57,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Enregistrer pour plus tard',
     de: 'Für später speichern',
     pt: 'Salvar para depois',
-    zh: '稍后保存',
+    zh: '稍后保存'
   },
   'cart.remove': {
     en: 'Remove',
@@ -66,7 +66,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Supprimer',
     de: 'Entfernen',
     pt: 'Remover',
-    zh: '移除',
+    zh: '移除'
   },
   'cart.qty': {
     en: 'Qty',
@@ -75,7 +75,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Qté',
     de: 'Anz',
     pt: 'Qtd',
-    zh: '数量',
+    zh: '数量'
   },
 
   // Price Details
@@ -86,7 +86,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Détails du Prix',
     de: 'Preisdetails',
     pt: 'Detalhes do Preço',
-    zh: '价格详情',
+    zh: '价格详情'
   },
   'cart.subtotal': {
     en: 'Subtotal',
@@ -95,7 +95,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Sous-total',
     de: 'Zwischensumme',
     pt: 'Subtotal',
-    zh: '小计',
+    zh: '小计'
   },
   'cart.discount': {
     en: 'Discount',
@@ -104,7 +104,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Réduction',
     de: 'Rabatt',
     pt: 'Desconto',
-    zh: '折扣',
+    zh: '折扣'
   },
   'cart.delivery': {
     en: 'Delivery',
@@ -113,7 +113,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livraison',
     de: 'Lieferung',
     pt: 'Entrega',
-    zh: '配送',
+    zh: '配送'
   },
   'cart.free': {
     en: 'Free',
@@ -122,7 +122,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Gratuit',
     de: 'Kostenlos',
     pt: 'Grátis',
-    zh: '免费',
+    zh: '免费'
   },
   'cart.taxes': {
     en: 'Taxes',
@@ -131,7 +131,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Taxes',
     de: 'Steuern',
     pt: 'Impostos',
-    zh: '税费',
+    zh: '税费'
   },
   'cart.included': {
     en: 'Included',
@@ -140,7 +140,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Inclus',
     de: 'Inbegriffen',
     pt: 'Incluído',
-    zh: '包含',
+    zh: '包含'
   },
   'cart.total': {
     en: 'Total',
@@ -149,7 +149,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Total',
     de: 'Gesamt',
     pt: 'Total',
-    zh: '总计',
+    zh: '总计'
   },
   'cart.proceedToCheckout': {
     en: 'Proceed to Checkout',
@@ -158,7 +158,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Passer à la Caisse',
     de: 'Zur Kasse Gehen',
     pt: 'Prosseguir para Checkout',
-    zh: '前往结账',
+    zh: '前往结账'
   },
   'cart.securePayments': {
     en: 'Secure payments',
@@ -167,7 +167,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Paiements sécurisés',
     de: 'Sichere Zahlungen',
     pt: 'Pagamentos seguros',
-    zh: '安全支付',
+    zh: '安全支付'
   },
   'cart.easyReturns': {
     en: 'Easy returns',
@@ -176,7 +176,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Retours faciles',
     de: 'Einfache Rücksendungen',
     pt: 'Devoluções fáceis',
-    zh: '轻松退货',
+    zh: '轻松退货'
   },
 
   // Checkout Page
@@ -187,7 +187,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Paiement',
     de: 'Kasse',
     pt: 'Finalizar Compra',
-    zh: '结账',
+    zh: '结账'
   },
   'checkout.step1': {
     en: 'Address',
@@ -196,7 +196,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Adresse',
     de: 'Adresse',
     pt: 'Endereço',
-    zh: '地址',
+    zh: '地址'
   },
   'checkout.step2': {
     en: 'Payment',
@@ -205,7 +205,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Paiement',
     de: 'Zahlung',
     pt: 'Pagamento',
-    zh: '支付',
+    zh: '支付'
   },
   'checkout.step3': {
     en: 'Review',
@@ -214,7 +214,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Réviser',
     de: 'Überprüfen',
     pt: 'Revisar',
-    zh: '审核',
+    zh: '审核'
   },
   'checkout.deliverHere': {
     en: 'Deliver Here',
@@ -223,7 +223,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livrer Ici',
     de: 'Hier Liefern',
     pt: 'Entregar Aqui',
-    zh: '送到这里',
+    zh: '送到这里'
   },
   'checkout.addNewAddress': {
     en: 'Add New Address',
@@ -232,7 +232,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Ajouter une Nouvelle Adresse',
     de: 'Neue Adresse Hinzufügen',
     pt: 'Adicionar Novo Endereço',
-    zh: '添加新地址',
+    zh: '添加新地址'
   },
   'checkout.fullName': {
     en: 'Full Name',
@@ -241,7 +241,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Nom Complet',
     de: 'Vollständiger Name',
     pt: 'Nome Completo',
-    zh: '全名',
+    zh: '全名'
   },
   'checkout.phone': {
     en: 'Phone Number',
@@ -250,7 +250,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Numéro de Téléphone',
     de: 'Telefonnummer',
     pt: 'Número de Telefone',
-    zh: '电话号码',
+    zh: '电话号码'
   },
   'checkout.pincode': {
     en: 'Pincode',
@@ -259,7 +259,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Code Postal',
     de: 'Postleitzahl',
     pt: 'CEP',
-    zh: '邮编',
+    zh: '邮编'
   },
   'checkout.address': {
     en: 'Address',
@@ -268,7 +268,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Adresse',
     de: 'Adresse',
     pt: 'Endereço',
-    zh: '地址',
+    zh: '地址'
   },
   'checkout.city': {
     en: 'City',
@@ -277,7 +277,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Ville',
     de: 'Stadt',
     pt: 'Cidade',
-    zh: '城市',
+    zh: '城市'
   },
   'checkout.state': {
     en: 'State',
@@ -286,16 +286,16 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'État',
     de: 'Bundesland',
     pt: 'Estado',
-    zh: '州/省',
+    zh: '州/省'
   },
   'checkout.addressType': {
     en: 'Address Type',
     hi: 'पता प्रकार',
     es: 'Tipo de Dirección',
-    fr: "Type d'Adresse",
+    fr: 'Type d\'Adresse',
     de: 'Adresstyp',
     pt: 'Tipo de Endereço',
-    zh: '地址类型',
+    zh: '地址类型'
   },
   'checkout.home': {
     en: 'Home',
@@ -304,7 +304,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Domicile',
     de: 'Zuhause',
     pt: 'Casa',
-    zh: '家',
+    zh: '家'
   },
   'checkout.work': {
     en: 'Work',
@@ -313,16 +313,16 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Travail',
     de: 'Arbeit',
     pt: 'Trabalho',
-    zh: '工作',
+    zh: '工作'
   },
   'checkout.saveAddress': {
     en: 'Save Address',
     hi: 'पता सहेजें',
     es: 'Guardar Dirección',
-    fr: "Enregistrer l'Adresse",
+    fr: 'Enregistrer l\'Adresse',
     de: 'Adresse Speichern',
     pt: 'Salvar Endereço',
-    zh: '保存地址',
+    zh: '保存地址'
   },
   'checkout.cancel': {
     en: 'Cancel',
@@ -331,7 +331,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Annuler',
     de: 'Abbrechen',
     pt: 'Cancelar',
-    zh: '取消',
+    zh: '取消'
   },
   'checkout.standardDelivery': {
     en: 'Standard Delivery - Free (3-5 days)',
@@ -340,7 +340,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livraison Standard - Gratuite (3-5 jours)',
     de: 'Standardlieferung - Kostenlos (3-5 Tage)',
     pt: 'Entrega Padrão - Grátis (3-5 dias)',
-    zh: '标准配送 - 免费（3-5天）',
+    zh: '标准配送 - 免费（3-5天）'
   },
   'checkout.paymentMethod': {
     en: 'Payment Method',
@@ -349,7 +349,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Mode de Paiement',
     de: 'Zahlungsmethode',
     pt: 'Método de Pagamento',
-    zh: '支付方式',
+    zh: '支付方式'
   },
   'checkout.upi': {
     en: 'UPI',
@@ -358,7 +358,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'UPI',
     de: 'UPI',
     pt: 'UPI',
-    zh: 'UPI',
+    zh: 'UPI'
   },
   'checkout.card': {
     en: 'Credit / Debit Card',
@@ -367,7 +367,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Carte de Crédit / Débit',
     de: 'Kredit- / Debitkarte',
     pt: 'Cartão de Crédito / Débito',
-    zh: '信用卡/借记卡',
+    zh: '信用卡/借记卡'
   },
   'checkout.netBanking': {
     en: 'Net Banking',
@@ -376,7 +376,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Services Bancaires en Ligne',
     de: 'Online-Banking',
     pt: 'Internet Banking',
-    zh: '网上银行',
+    zh: '网上银行'
   },
   'checkout.cod': {
     en: 'Cash on Delivery',
@@ -385,7 +385,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Paiement à la Livraison',
     de: 'Nachnahme',
     pt: 'Pagamento na Entrega',
-    zh: '货到付款',
+    zh: '货到付款'
   },
   'checkout.upiId': {
     en: 'UPI ID',
@@ -394,7 +394,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'ID UPI',
     de: 'UPI-ID',
     pt: 'ID UPI',
-    zh: 'UPI ID',
+    zh: 'UPI ID'
   },
   'checkout.verifyAndPay': {
     en: 'Verify & Pay',
@@ -403,7 +403,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Vérifier et Payer',
     de: 'Verifizieren und Bezahlen',
     pt: 'Verificar e Pagar',
-    zh: '验证并支付',
+    zh: '验证并支付'
   },
   'checkout.cardNumber': {
     en: 'Card Number',
@@ -412,7 +412,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Numéro de Carte',
     de: 'Kartennummer',
     pt: 'Número do Cartão',
-    zh: '卡号',
+    zh: '卡号'
   },
   'checkout.expiry': {
     en: 'Expiry (MM/YY)',
@@ -421,7 +421,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Expiration (MM/AA)',
     de: 'Ablauf (MM/JJ)',
     pt: 'Validade (MM/AA)',
-    zh: '有效期（MM/YY）',
+    zh: '有效期（MM/YY）'
   },
   'checkout.cvv': {
     en: 'CVV',
@@ -430,7 +430,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'CVV',
     de: 'CVV',
     pt: 'CVV',
-    zh: 'CVV',
+    zh: 'CVV'
   },
   'checkout.pciCompliant': {
     en: 'PCI compliant',
@@ -439,7 +439,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Conforme PCI',
     de: 'PCI-konform',
     pt: 'Compatível com PCI',
-    zh: 'PCI合规',
+    zh: 'PCI合规'
   },
   'checkout.noCardStored': {
     en: 'No card data stored',
@@ -448,7 +448,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Aucune donnée de carte stockée',
     de: 'Keine Kartendaten gespeichert',
     pt: 'Nenhum dado de cartão armazenado',
-    zh: '不存储卡数据',
+    zh: '不存储卡数据'
   },
   'checkout.orderSummary': {
     en: 'Order Summary',
@@ -457,7 +457,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Résumé de la Commande',
     de: 'Bestellübersicht',
     pt: 'Resumo do Pedido',
-    zh: '订单摘要',
+    zh: '订单摘要'
   },
   'checkout.deliveryAddress': {
     en: 'Delivery Address',
@@ -466,7 +466,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Adresse de Livraison',
     de: 'Lieferadresse',
     pt: 'Endereço de Entrega',
-    zh: '送货地址',
+    zh: '送货地址'
   },
   'checkout.edit': {
     en: 'Edit',
@@ -475,7 +475,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Modifier',
     de: 'Bearbeiten',
     pt: 'Editar',
-    zh: '编辑',
+    zh: '编辑'
   },
   'checkout.placeOrder': {
     en: 'Place Order',
@@ -484,7 +484,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Passer la Commande',
     de: 'Bestellung Aufgeben',
     pt: 'Fazer Pedido',
-    zh: '下订单',
+    zh: '下订单'
   },
 
   // Order Confirmation
@@ -495,7 +495,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Commande Confirmée!',
     de: 'Bestellung Bestätigt!',
     pt: 'Pedido Confirmado!',
-    zh: '订单已确认！',
+    zh: '订单已确认！'
   },
   'order.thankYou': {
     en: 'Thank you for your purchase',
@@ -504,7 +504,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Merci pour votre achat',
     de: 'Vielen Dank für Ihren Einkauf',
     pt: 'Obrigado pela sua compra',
-    zh: '感谢您的购买',
+    zh: '感谢您的购买'
   },
   'order.orderId': {
     en: 'Order ID',
@@ -513,7 +513,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'ID de Commande',
     de: 'Bestellnummer',
     pt: 'ID do Pedido',
-    zh: '订单号',
+    zh: '订单号'
   },
   'order.details': {
     en: 'Order Details',
@@ -522,7 +522,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Détails de la Commande',
     de: 'Bestelldetails',
     pt: 'Detalhes do Pedido',
-    zh: '订单详情',
+    zh: '订单详情'
   },
   'order.deliveryInfo': {
     en: 'Delivery Information',
@@ -531,7 +531,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Informations de Livraison',
     de: 'Lieferinformationen',
     pt: 'Informações de Entrega',
-    zh: '配送信息',
+    zh: '配送信息'
   },
   'order.expectedDelivery': {
     en: 'Expected Delivery',
@@ -540,7 +540,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livraison Prévue',
     de: 'Voraussichtliche Lieferung',
     pt: 'Entrega Esperada',
-    zh: '预计送达',
+    zh: '预计送达'
   },
   'order.deliveredTo': {
     en: 'Delivered to',
@@ -549,7 +549,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livré à',
     de: 'Geliefert an',
     pt: 'Entregue para',
-    zh: '送达至',
+    zh: '送达至'
   },
   'order.paymentSummary': {
     en: 'Payment Summary',
@@ -558,7 +558,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Résumé du Paiement',
     de: 'Zahlungsübersicht',
     pt: 'Resumo do Pagamento',
-    zh: '支付摘要',
+    zh: '支付摘要'
   },
   'order.amountPaid': {
     en: 'Amount Paid',
@@ -567,7 +567,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Montant Payé',
     de: 'Bezahlter Betrag',
     pt: 'Valor Pago',
-    zh: '支付金额',
+    zh: '支付金额'
   },
   'order.trackOrder': {
     en: 'Track Order',
@@ -576,7 +576,7 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Suivre la Commande',
     de: 'Bestellung Verfolgen',
     pt: 'Rastrear Pedido',
-    zh: '跟踪订单',
+    zh: '跟踪订单'
   },
   'order.emailConfirmation': {
     en: 'A confirmation has been sent to your email & phone',
@@ -585,6 +585,6 @@ export const cartTranslations: Record<string, Record<Language, string>> = {
     fr: 'Une confirmation a été envoyée à votre email et téléphone',
     de: 'Eine Bestätigung wurde an Ihre E-Mail und Telefon gesendet',
     pt: 'Uma confirmação foi enviada para seu email e telefone',
-    zh: '确认信息已发送至您的电子邮件和手机',
-  },
+    zh: '确认信息已发送至您的电子邮件和手机'
+  }
 };
