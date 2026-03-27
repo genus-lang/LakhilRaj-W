@@ -1,8 +1,6 @@
 'use client';
-
 import { useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
-import { useAuth } from '../contexts/AuthContext';
 import { cartTranslations } from '../translations/cartTranslations';
 import { StoreNavbar } from '../components/Store/StoreNavbar';
 import { StoreFooter } from '../components/Store/StoreFooter';
@@ -20,18 +18,7 @@ interface OrderItem {
 
 export default function OrderConfirmation() {
   const { language } = useThemeLanguage();
-  const { isAuthenticated, isLoading, user } = useAuth();
   const t = (key: string) => cartTranslations[key]?.[language] || key;
-
-  useEffect(() => {
-    if (!isLoading) {
-      if (!isAuthenticated) {
-        window.location.href = '/login';
-      } else if (user?.isAdmin) {
-        window.location.href = '/admin';
-      }
-    }
-  }, [isAuthenticated, isLoading, user]);
 
   const orderId = '#ORD' + Math.random().toString(36).substr(2, 6).toUpperCase();
   const expectedDelivery = '15 Feb 2026';
@@ -43,8 +30,7 @@ export default function OrderConfirmation() {
       variant: 'Medium | Natural',
       price: 450,
       quantity: 1,
-      image:
-        'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
       id: '2',
@@ -52,9 +38,8 @@ export default function OrderConfirmation() {
       variant: 'Small | Brown',
       price: 550,
       quantity: 1,
-      image:
-        'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    },
+      image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080'
+    }
   ];
 
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -64,7 +49,7 @@ export default function OrderConfirmation() {
     address: 'IIIT Bhagalpur',
     city: 'Bhagalpur',
     state: 'Bihar',
-    pincode: '813210',
+    pincode: '813210'
   };
 
   useEffect(() => {
@@ -74,7 +59,7 @@ export default function OrderConfirmation() {
   return (
     <>
       <StoreNavbar cartCount={0} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] py-12 px-4">
         <div className="max-w-[900px] mx-auto">
           {/* Success Hero */}
@@ -109,11 +94,8 @@ export default function OrderConfirmation() {
               </h2>
             </div>
             <div className="space-y-4">
-              {items.map(item => (
-                <div
-                  key={item.id}
-                  className="flex gap-4 pb-4 border-b border-[#E5E5E5] dark:border-[#3A3A3A] last:border-0"
-                >
+              {items.map((item) => (
+                <div key={item.id} className="flex gap-4 pb-4 border-b border-[#E5E5E5] dark:border-[#3A3A3A] last:border-0">
                   <div className="w-20 h-20 flex-shrink-0">
                     <ImageWithFallback
                       src={item.image}
@@ -160,12 +142,9 @@ export default function OrderConfirmation() {
                     {t('order.deliveredTo')}
                   </p>
                   <p className="text-[13px] text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif]">
-                    {deliveryAddress.name}
-                    <br />
-                    {deliveryAddress.address}
-                    <br />
-                    {deliveryAddress.city}, {deliveryAddress.state}
-                    <br />
+                    {deliveryAddress.name}<br />
+                    {deliveryAddress.address}<br />
+                    {deliveryAddress.city}, {deliveryAddress.state}<br />
                     {deliveryAddress.pincode}
                   </p>
                 </div>
@@ -213,7 +192,7 @@ export default function OrderConfirmation() {
               {t('order.trackOrder')}
             </a>
             <a
-              href="/"
+              href="/home-logged-in"
               className="flex-1 px-6 py-3.5 bg-white dark:bg-[#1A1A1A] text-[#7A4A2E] dark:text-[#4F7C6A] border-2 border-[#7A4A2E] dark:border-[#4F7C6A] rounded-lg font-semibold text-[15px] text-center hover:bg-[#7A4A2E] hover:text-white dark:hover:bg-[#4F7C6A] dark:hover:text-white transition-all font-['Inter',sans-serif]"
             >
               {t('cart.continueShopping')}
