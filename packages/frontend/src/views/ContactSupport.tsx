@@ -1,5 +1,4 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { supportTranslations } from '../translations/supportTranslations';
@@ -9,14 +8,14 @@ import { Package, RotateCcw, CreditCard, FileText, Mail, Phone, Clock } from 'lu
 
 export default function ContactSupport() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => supportTranslations[key]?.[language] || key;
+  const t = (key: string) => supportTranslations[key]?.[language] || key;
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     orderId: '',
     issueType: '',
-    message: '',
+    message: ''
   });
 
   useEffect(() => {
@@ -27,23 +26,23 @@ export default function ContactSupport() {
     {
       icon: Package,
       title: t('contact.trackOrder'),
-      link: '#track',
+      link: '#track'
     },
     {
       icon: RotateCcw,
       title: t('contact.returnItem'),
-      link: '/shipping-returns',
+      link: '/shipping-returns'
     },
     {
       icon: CreditCard,
       title: t('contact.paymentIssue'),
-      link: '#payment',
+      link: '#payment'
     },
     {
       icon: FileText,
       title: t('contact.shippingReturns'),
-      link: '/shipping-returns',
-    },
+      link: '/shipping-returns'
+    }
   ];
 
   const issueTypes = [
@@ -51,7 +50,7 @@ export default function ContactSupport() {
     { value: 'payment', label: t('issue.payment') },
     { value: 'returns', label: t('issue.returns') },
     { value: 'account', label: t('issue.account') },
-    { value: 'other', label: t('issue.other') },
+    { value: 'other', label: t('issue.other') }
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -64,14 +63,14 @@ export default function ContactSupport() {
       email: '',
       orderId: '',
       issueType: '',
-      message: '',
+      message: ''
     });
   };
 
   return (
     <>
       <StoreNavbar cartCount={0} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] py-12 px-4">
         <div className="max-w-[1200px] mx-auto">
           {/* Header */}
@@ -114,7 +113,7 @@ export default function ContactSupport() {
                   <input
                     type="text"
                     value={formData.name}
-                    onChange={e => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
                     className="w-full px-3 py-2.5 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                   />
@@ -127,7 +126,7 @@ export default function ContactSupport() {
                   <input
                     type="email"
                     value={formData.email}
-                    onChange={e => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
                     className="w-full px-3 py-2.5 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                   />
@@ -140,7 +139,7 @@ export default function ContactSupport() {
                   <input
                     type="text"
                     value={formData.orderId}
-                    onChange={e => setFormData({ ...formData, orderId: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, orderId: e.target.value })}
                     placeholder="#ORD123456"
                     className="w-full px-3 py-2.5 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                   />
@@ -152,12 +151,12 @@ export default function ContactSupport() {
                   </label>
                   <select
                     value={formData.issueType}
-                    onChange={e => setFormData({ ...formData, issueType: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, issueType: e.target.value })}
                     required
                     className="w-full px-3 py-2.5 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                   >
                     <option value="">Select an issue type</option>
-                    {issueTypes.map(type => (
+                    {issueTypes.map((type) => (
                       <option key={type.value} value={type.value}>
                         {type.label}
                       </option>
@@ -171,7 +170,7 @@ export default function ContactSupport() {
                   </label>
                   <textarea
                     value={formData.message}
-                    onChange={e => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     required
                     rows={5}
                     className="w-full px-3 py-2.5 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A] resize-none"
@@ -204,10 +203,7 @@ export default function ContactSupport() {
                       <p className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-1 font-['Inter',sans-serif]">
                         {t('contact.supportEmail')}
                       </p>
-                      <a
-                        href="mailto:support@lakhilrajfoundation.org"
-                        className="text-[14px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]"
-                      >
+                      <a href="mailto:support@lakhilrajfoundation.org" className="text-[14px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]">
                         support@lakhilrajfoundation.org
                       </a>
                     </div>
@@ -219,10 +215,7 @@ export default function ContactSupport() {
                       <p className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-1 font-['Inter',sans-serif]">
                         {t('contact.supportPhone')}
                       </p>
-                      <a
-                        href="tel:+919XXXXXXXXX"
-                        className="text-[14px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]"
-                      >
+                      <a href="tel:+919XXXXXXXXX" className="text-[14px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]">
                         +91 9XXXXXXXXX
                       </a>
                     </div>
@@ -248,22 +241,13 @@ export default function ContactSupport() {
                   Quick Links
                 </h3>
                 <div className="space-y-2">
-                  <a
-                    href="/shipping-returns"
-                    className="block text-[13px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]"
-                  >
+                  <a href="/shipping-returns" className="block text-[13px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]">
                     → Shipping & Returns Policy
                   </a>
-                  <a
-                    href="/faq"
-                    className="block text-[13px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]"
-                  >
+                  <a href="/faq" className="block text-[13px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]">
                     → Frequently Asked Questions
                   </a>
-                  <a
-                    href="/login"
-                    className="block text-[13px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]"
-                  >
+                  <a href="/login" className="block text-[13px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]">
                     → Track Your Order (Login)
                   </a>
                 </div>
