@@ -1,5 +1,3 @@
-'use client';
-
 import { Search, Users, MessageCircle, BarChart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
@@ -13,8 +11,8 @@ export function HowWeWork() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -41,17 +39,12 @@ export function HowWeWork() {
   ];
 
   return (
-    <section
-      id="how-we-work-section"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="how-we-work-section" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Heading */}
-        <div
-          className={`text-center mb-12 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-12 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[32px] md:text-[38px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif] leading-tight">
             {t('howWeWork.heading')}
           </h2>
