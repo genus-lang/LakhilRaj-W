@@ -72,7 +72,7 @@ export default function AdminAddProduct() {
     if (!isLoading && (!isAuthenticated || !user?.isAdmin)) {
       window.location.href = '/login';
     }
-  }, [isAuthenticated, user, isLoading]);
+  }, [isAuthenticated, user]);
 
   // Auto-generate SKU
   useEffect(() => {
