@@ -1,20 +1,7 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import {
-  Search,
-  Filter,
-  Package,
-  AlertTriangle,
-  XCircle,
-  CheckCircle,
-  MoreVertical,
-  Edit,
-  Eye,
-  Move,
-  Power,
-} from 'lucide-react';
+import { Search, Filter, Package, AlertTriangle, XCircle, CheckCircle, MoreVertical, Edit, Eye, Move, Power } from 'lucide-react';
 
 interface InventoryItem {
   id: string;
@@ -34,124 +21,83 @@ interface StockAdjustment {
   reason: string;
 }
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-
 export default function AdminInventory() {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [adjustDrawerOpen, setAdjustDrawerOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<InventoryItem | null>(null);
-  const [loadingData, setLoadingData] = useState(true);
-
-  useEffect(() => {
-    if (!isLoading && (!isAuthenticated || !user?.isAdmin)) {
-      window.location.href = '/login';
-    }
-  }, [isAuthenticated, user, isLoading]);
-
   const [adjustment, setAdjustment] = useState<StockAdjustment>({
     productId: '',
     currentStock: 0,
     adjustment: 0,
-    reason: '',
+    reason: ''
   });
 
-  const [inventory, setInventory] = useState<InventoryItem[]>([]);
+  const [inventory, setInventory] = useState<InventoryItem[]>([
+    {
+      id: '1',
+      name: 'Natural Jute Tote Bag',
+      sku: 'NJTB-001',
+      stock: 24,
+      threshold: 10,
+      warehouse: 'BLR',
+      status: 'ok',
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?w=100'
+    },
+    {
+      id: '2',
+      name: 'Artisan Leather Pouch',
+      sku: 'ALP-002',
+      stock: 8,
+      threshold: 10,
+      warehouse: 'DEL',
+      status: 'low',
+      image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?w=100'
+    },
+    {
+      id: '3',
+      name: 'Handwoven Cotton Scarf',
+      sku: 'HCS-003',
+      stock: 0,
+      threshold: 5,
+      warehouse: 'MUM',
+      status: 'out',
+      image: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=100'
+    },
+    {
+      id: '4',
+      name: 'Eco-Friendly Canvas Bag',
+      sku: 'EFCB-004',
+      stock: 45,
+      threshold: 15,
+      warehouse: 'BLR',
+      status: 'ok',
+      image: 'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?w=100'
+    }
+  ]);
 
   useEffect(() => {
-    if (isAuthenticated && user?.isAdmin) {
-      fetchInventory();
+    if (!isAuthenticated || !user?.isAdmin) {
+      window.location.href = '/login';
     }
   }, [isAuthenticated, user]);
 
-  const fetchInventory = async () => {
-    try {
-      setLoadingData(true);
-      const token = localStorage.getItem('accessToken');
-      const res = await fetch(`${API}/admin/inventory?limit=100`, {
-        headers: { Authorization: `Bearer ${token}` },
-        credentials: 'include',
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const mapped = (data.products ?? []).map((p: any) => ({
-          id: p.id,
-          name: p.name,
-          sku: p.id.slice(0, 8).toUpperCase(),
-          stock: p.stock,
-          threshold: 10,
-          warehouse: 'Main',
-          status: p.stock === 0 ? 'out' : p.stock <= 10 ? 'low' : 'ok',
-          image: '',
-        }));
-        setInventory(mapped);
-      }
-    } catch (err) {
-      console.error('Failed to fetch inventory:', err);
-    } finally {
-      setLoadingData(false);
-    }
-  };
-
-  useEffect(() => {
-    if (!isLoading && (!isAuthenticated || !user?.isAdmin)) {
-      window.location.href = '/login';
-    }
-  }, [isAuthenticated, user, isLoading]);
-
   const kpis = [
     { label: 'Total SKUs', value: inventory.length.toLocaleString(), color: 'text-blue-600' },
-    {
-      label: 'In Stock',
-      value: inventory.filter(i => i.stock > 0).length.toLocaleString(),
-      color: 'text-green-600',
-    },
-    {
-      label: 'Low Stock',
-      value: inventory.filter(i => i.status === 'low').length.toLocaleString(),
-      color: 'text-orange-600',
-    },
-    {
-      label: 'Out of Stock',
-      value: inventory.filter(i => i.status === 'out').length.toLocaleString(),
-      color: 'text-red-600',
-    },
+    { label: 'In Stock', value: inventory.filter(i => i.stock > 0).length.toLocaleString(), color: 'text-green-600' },
+    { label: 'Low Stock', value: inventory.filter(i => i.status === 'low').length.toLocaleString(), color: 'text-orange-600' },
+    { label: 'Out of Stock', value: inventory.filter(i => i.status === 'out').length.toLocaleString(), color: 'text-red-600' }
   ];
-
-  const filteredInventory = inventory.filter(item => {
-    if (!searchQuery.trim()) return true;
-    const q = searchQuery.toLowerCase();
-    return (
-      item.name.toLowerCase().includes(q) ||
-      item.sku.toLowerCase().includes(q) ||
-      item.warehouse.toLowerCase().includes(q)
-    );
-  });
 
   const getStatusBadge = (item: InventoryItem) => {
     if (item.stock === 0) {
-      return (
-        <span className="flex items-center gap-1 text-[11px] font-semibold text-red-600 dark:text-red-400">
-          <XCircle className="w-3 h-3" />
-          Out
-        </span>
-      );
+      return <span className="flex items-center gap-1 text-[11px] font-semibold text-red-600 dark:text-red-400"><XCircle className="w-3 h-3" />Out</span>;
     }
     if (item.stock < item.threshold) {
-      return (
-        <span className="flex items-center gap-1 text-[11px] font-semibold text-orange-600 dark:text-orange-400">
-          <AlertTriangle className="w-3 h-3" />
-          Low
-        </span>
-      );
+      return <span className="flex items-center gap-1 text-[11px] font-semibold text-orange-600 dark:text-orange-400"><AlertTriangle className="w-3 h-3" />Low</span>;
     }
-    return (
-      <span className="flex items-center gap-1 text-[11px] font-semibold text-green-600 dark:text-green-400">
-        <CheckCircle className="w-3 h-3" />
-        OK
-      </span>
-    );
+    return <span className="flex items-center gap-1 text-[11px] font-semibold text-green-600 dark:text-green-400"><CheckCircle className="w-3 h-3" />OK</span>;
   };
 
   const openAdjustDrawer = (item: InventoryItem) => {
@@ -160,69 +106,63 @@ export default function AdminInventory() {
       productId: item.id,
       currentStock: item.stock,
       adjustment: 0,
-      reason: '',
+      reason: ''
     });
     setAdjustDrawerOpen(true);
   };
 
-  const handleUpdateStock = async () => {
+  const handleUpdateStock = () => {
     if (!adjustment.reason) {
       alert('Please select a reason');
       return;
     }
 
     const newStock = adjustment.currentStock + adjustment.adjustment;
+    
+    setInventory(prev =>
+      prev.map(item => {
+        if (item.id === adjustment.productId) {
+          const updated = { ...item, stock: newStock };
+          if (newStock === 0) updated.status = 'out';
+          else if (newStock < item.threshold) updated.status = 'low';
+          else updated.status = 'ok';
+          return updated;
+        }
+        return item;
+      })
+    );
 
-    try {
-      const token = localStorage.getItem('accessToken');
-      const res = await fetch(`${API}/admin/inventory/${adjustment.productId}/stock`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        credentials: 'include',
-        body: JSON.stringify({ stock: newStock }),
-      });
-      if (!res.ok) throw new Error('Failed to update stock');
-
-      setInventory(prev =>
-        prev.map(item => {
-          if (item.id === adjustment.productId) {
-            const updated = { ...item, stock: newStock };
-            if (newStock === 0) updated.status = 'out';
-            else if (newStock < item.threshold) updated.status = 'low';
-            else updated.status = 'ok';
-            return updated;
-          }
-          return item;
-        })
-      );
-
-      alert(`Stock updated! New stock: ${newStock}`);
-      setAdjustDrawerOpen(false);
-    } catch (err) {
-      console.error('Stock update failed:', err);
-      alert('Failed to update stock. Please try again.');
-    }
+    alert(`Stock updated! New stock: ${newStock}`);
+    setAdjustDrawerOpen(false);
   };
 
-  if (isLoading) return null;
-
   return (
-    <div>
-      {/* Search Bar */}
-      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
-        <div className="flex items-center justify-end px-4 md:px-6 py-3">
+    <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0F0F0F]">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-50 bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
+        <div className="flex items-center justify-between px-4 md:px-6 py-4">
+          <div className="flex items-center gap-4">
+            <a href="/admin" className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E]">
+              ← Dashboard
+            </a>
+            <h1 className="text-[20px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
+              Inventory
+            </h1>
+          </div>
+
+          {/* Search */}
           <div className="flex items-center gap-2 px-3 py-2 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg">
             <Search className="w-4 h-4 text-[#6B7280] dark:text-[#9CA3AF]" />
             <input
               type="text"
               value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
+              onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search SKU / Product"
               className="bg-transparent border-none outline-none text-[13px] w-[200px]"
             />
           </div>
         </div>
-      </div>
+      </header>
 
       {/* KPI Strip */}
       <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
@@ -304,21 +244,14 @@ export default function AdminInventory() {
                 </tr>
               </thead>
               <tbody>
-                {filteredInventory.map(item => (
-                  <tr
-                    key={item.id}
-                    className="border-t border-[#E5E7EB] dark:border-[#374151] hover:bg-[#F9FAFB] dark:hover:bg-[#0F0F0F]"
-                  >
+                {inventory.map((item) => (
+                  <tr key={item.id} className="border-t border-[#E5E7EB] dark:border-[#374151] hover:bg-[#F9FAFB] dark:hover:bg-[#0F0F0F]">
                     <td className="px-4 py-3">
                       <input type="checkbox" className="rounded" />
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                          className="w-10 h-10 rounded object-cover"
-                        />
+                        <img src={item.image} alt={item.name} className="w-10 h-10 rounded object-cover" />
                         <span className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
                           {item.name}
                         </span>
@@ -328,9 +261,7 @@ export default function AdminInventory() {
                       {item.sku}
                     </td>
                     <td className="px-4 py-3">
-                      <span
-                        className={`text-[13px] font-semibold ${item.stock === 0 ? 'text-red-600' : item.stock < item.threshold ? 'text-orange-600' : 'text-[#1F1F1F] dark:text-[#FFFFFF]'}`}
-                      >
+                      <span className={`text-[13px] font-semibold ${item.stock === 0 ? 'text-red-600' : item.stock < item.threshold ? 'text-orange-600' : 'text-[#1F1F1F] dark:text-[#FFFFFF]'}`}>
                         {item.stock}
                       </span>
                     </td>
@@ -340,7 +271,9 @@ export default function AdminInventory() {
                     <td className="px-4 py-3 text-[13px] text-[#6B7280] dark:text-[#9CA3AF]">
                       {item.warehouse}
                     </td>
-                    <td className="px-4 py-3">{getStatusBadge(item)}</td>
+                    <td className="px-4 py-3">
+                      {getStatusBadge(item)}
+                    </td>
                     <td className="px-4 py-3">
                       <div className="relative group">
                         <button className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
@@ -380,32 +313,22 @@ export default function AdminInventory() {
       {/* Adjust Stock Drawer */}
       {adjustDrawerOpen && selectedProduct && (
         <>
-          <div
-            className="fixed inset-0 bg-black/50 z-50"
-            onClick={() => setAdjustDrawerOpen(false)}
-          ></div>
+          <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setAdjustDrawerOpen(false)}></div>
           <div className="fixed right-0 top-0 bottom-0 w-full md:w-[400px] bg-white dark:bg-[#1A1A1A] shadow-2xl z-50 overflow-y-auto">
             <div className="p-6 space-y-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-[18px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
                   Adjust Stock
                 </h2>
-                <button
-                  onClick={() => setAdjustDrawerOpen(false)}
-                  className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded"
-                >
+                <button onClick={() => setAdjustDrawerOpen(false)} className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded">
                   <Package className="w-5 h-5" />
                 </button>
               </div>
 
               <div className="p-4 bg-[#F9FAFB] dark:bg-[#0F0F0F] rounded-lg">
                 <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-1">Product</p>
-                <p className="text-[15px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                  {selectedProduct.name}
-                </p>
-                <p className="text-[12px] text-[#6B7280] dark:text-[#9CA3AF]">
-                  SKU: {selectedProduct.sku}
-                </p>
+                <p className="text-[15px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">{selectedProduct.name}</p>
+                <p className="text-[12px] text-[#6B7280] dark:text-[#9CA3AF]">SKU: {selectedProduct.sku}</p>
               </div>
 
               <div>
@@ -427,9 +350,7 @@ export default function AdminInventory() {
                 <input
                   type="number"
                   value={adjustment.adjustment}
-                  onChange={e =>
-                    setAdjustment({ ...adjustment, adjustment: parseInt(e.target.value) || 0 })
-                  }
+                  onChange={(e) => setAdjustment({ ...adjustment, adjustment: parseInt(e.target.value) || 0 })}
                   placeholder="e.g., +10 or -5"
                   className="w-full px-4 py-3 bg-white dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                 />
@@ -441,7 +362,7 @@ export default function AdminInventory() {
                 </label>
                 <select
                   value={adjustment.reason}
-                  onChange={e => setAdjustment({ ...adjustment, reason: e.target.value })}
+                  onChange={(e) => setAdjustment({ ...adjustment, reason: e.target.value })}
                   className="w-full px-4 py-3 bg-white dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                 >
                   <option value="">Select reason</option>
