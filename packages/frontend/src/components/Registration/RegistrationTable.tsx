@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { FileText, Download, CheckCircle, Building, Calendar, MapPin } from 'lucide-react';
 
@@ -30,8 +28,8 @@ export function RegistrationTable({ data, sectionTitle, subtitle }: Registration
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -59,22 +57,15 @@ export function RegistrationTable({ data, sectionTitle, subtitle }: Registration
   };
 
   return (
-    <section
-      id="registration-table"
-      className="bg-white dark:bg-[#0B1F1D] py-6 md:py-8 transition-colors duration-200"
-    >
+    <section id="registration-table" className="bg-white dark:bg-[#0B1F1D] py-6 md:py-8 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
-        <div
-          className={`text-center mb-6 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-6 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <div className="inline-flex items-center gap-2 bg-[#1E7A6E] text-white px-4 py-1.5 rounded-full mb-2">
             <FileText size={14} />
-            <span className="text-[11px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">
-              Official Information
-            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">Official Information</span>
           </div>
           <h2 className="text-[22px] md:text-[26px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-2 font-['Poppins',sans-serif]">
             {sectionTitle}
@@ -85,11 +76,9 @@ export function RegistrationTable({ data, sectionTitle, subtitle }: Registration
         </div>
 
         {/* Registration Details Cards - Mobile Friendly */}
-        <div
-          className={`transition-all duration-700 delay-200 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div className={`transition-all duration-700 delay-200 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             {/* NGO Name Card */}
             <div className="bg-[#F9FAFB] dark:bg-[#112F2B] rounded-lg p-4 border border-[#E5E7EB] dark:border-[#374151] hover:shadow-md transition-all duration-300">
@@ -184,10 +173,7 @@ export function RegistrationTable({ data, sectionTitle, subtitle }: Registration
                   <tr className="bg-white dark:bg-[#0B1F1D] hover:bg-[#F9FAFB] dark:hover:bg-[#112F2B] transition-colors duration-200">
                     <td className="px-5 py-4 border-b border-[#E5E7EB] dark:border-[#374151]">
                       <div className="flex items-center gap-2">
-                        <CheckCircle
-                          size={16}
-                          className="text-[#1E7A6E] dark:text-[#4FD1C5] flex-shrink-0"
-                        />
+                        <CheckCircle size={16} className="text-[#1E7A6E] dark:text-[#4FD1C5] flex-shrink-0" />
                         <span className="text-[14px] font-semibold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif]">
                           {data.ngoName}
                         </span>
