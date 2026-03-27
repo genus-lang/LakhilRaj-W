@@ -1,5 +1,4 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { useStoreData } from '../contexts/StoreDataContext';
@@ -20,7 +19,7 @@ export default function Shop() {
   const [filters, setFilters] = useState<FilterState>({
     category: 'all',
     priceRange: 'all',
-    sortBy: 'newest',
+    sortBy: 'newest'
   });
 
   useEffect(() => {
@@ -74,12 +73,10 @@ export default function Shop() {
   return (
     <>
       <StoreNavbar cartCount={0} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F]">
         {/* SECTION 1: SHOP PAGE INTRO */}
-        <section
-          className={`py-12 px-4 bg-[#F0EDE9] dark:bg-[#1A1A1A] transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-        >
+        <section className={`py-12 px-4 bg-[#F0EDE9] dark:bg-[#1A1A1A] transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
           <div className="max-w-[1400px] mx-auto text-center">
             <h1 className="text-[36px] md:text-[48px] font-bold text-[#1F1F1F] dark:text-[#FAF9F7] mb-3 font-['Playfair_Display',serif]">
               {t('shop.heading')}
@@ -110,7 +107,7 @@ export default function Shop() {
 
             {/* Product grid */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {visibleProducts.map(product => (
+              {visibleProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   id={product.id}
