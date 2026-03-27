@@ -30,7 +30,7 @@ export default function AuthCallback() {
         }
         window.location.href = returnUrl ? decodeURIComponent(returnUrl) : (sessionReturnTo || '/');
       })
-      .catch((e) => {
+      .catch((e: any) => {
         setStatus('error');
         setTimeout(() => {
           window.location.href = '/login?error=google_failed';
