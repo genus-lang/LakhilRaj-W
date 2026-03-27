@@ -1,20 +1,8 @@
-'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../../contexts/ThemeLanguageContext';
 import { donateTranslations } from '../../translations/donateTranslations';
-import { CreditCard, Smartphone, ShieldCheck, CheckCircle, Loader2 } from 'lucide-react';
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-const RAZORPAY_KEY = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '';
-
-interface Campaign {
-  id: string;
-  title: string;
-  description: string;
-  goalAmount: number;
-  currentAmount: number;
-}
+import { CreditCard, Smartphone, ShieldCheck } from 'lucide-react';
+import { DonationCertificate } from '../DonationCertificate';
 
 interface FormData {
   fullName: string;
@@ -33,48 +21,15 @@ interface FormErrors {
   [key: string]: string;
 }
 
-// Load Razorpay script dynamically
-function loadRazorpayScript(): Promise<boolean> {
-  return new Promise(resolve => {
-    if ((window as any).Razorpay) return resolve(true);
-    const script = document.createElement('script');
-    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
-}
-
 export function DonationCard() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => donateTranslations[key]?.[language] || key;
+  const t = (key: string) => donateTranslations[key]?.[language] || key;
 
   const [donationType, setDonationType] = useState<'monthly' | 'onetime'>('monthly');
   const [selectedAmount, setSelectedAmount] = useState<number>(500);
   const [customAmount, setCustomAmount] = useState<string>('');
   const [isCustom, setIsCustom] = useState(false);
   const [agreed, setAgreed] = useState(false);
-
-  // Campaign state
-  const [campaigns, setCampaigns] = useState<Campaign[]>([]);
-  const [selectedCampaign, setSelectedCampaign] = useState<string>('');
-
-  // Payment state
-  const [paying, setPaying] = useState(false);
-  const [paymentSuccess, setPaymentSuccess] = useState(false);
-  const [paymentError, setPaymentError] = useState('');
-
-  // Fetch campaigns on mount
-  useEffect(() => {
-    fetch(`${API}/donations/campaigns`)
-      .then(res => res.json())
-      .then(data => {
-        const list = Array.isArray(data) ? data : (data.campaigns ?? []);
-        setCampaigns(list);
-        if (list.length > 0) setSelectedCampaign(list[0].id);
-      })
-      .catch(() => {});
-  }, []);
 
   const [formData, setFormData] = useState<FormData>({
     fullName: '',
@@ -86,13 +41,25 @@ export function DonationCard() {
     city: '',
     state: '',
     country: 'India',
-    pan: '',
+    pan: ''
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Set<string>>(new Set());
+  
+  // Certificate modal state
+  const [showCertificate, setShowCertificate] = useState(false);
+  const [donationData, setDonationData] = useState<any>(null);
 
   const presetAmounts = [100, 500, 1000, 2000, 5000];
+  
+  // Generate unique certificate ID
+  const generateCertificateId = () => {
+    const prefix = "LRWF";
+    const year = new Date().getFullYear();
+    const random = Math.random().toString(36).substring(2, 8).toUpperCase();
+    return `${prefix}-${year}-${random}`;
+  };
 
   // Validation functions
   const validateEmail = (email: string): boolean => {
@@ -137,7 +104,7 @@ export function DonationCard() {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-
+    
     // Validate on change if field was touched
     if (touched.has(name)) {
       const error = validateField(name, value);
@@ -169,156 +136,36 @@ export function DonationCard() {
 
   const isFormValid = (): boolean => {
     const requiredFields: (keyof FormData)[] = [
-      'fullName',
-      'dob',
-      'email',
-      'mobile',
-      'address',
-      'pincode',
-      'city',
-      'state',
-      'country',
+      'fullName', 'dob', 'email', 'mobile', 'address', 
+      'pincode', 'city', 'state', 'country'
     ];
 
     const allFieldsFilled = requiredFields.every(field => formData[field].trim() !== '');
     const noErrors = Object.values(errors).every(error => !error);
-    const amountValid = isCustom ? parseInt(customAmount) >= 100 : selectedAmount >= 100;
-
+    const amountValid = (isCustom ? parseInt(customAmount) >= 100 : selectedAmount >= 100);
+    
     return allFieldsFilled && noErrors && agreed && amountValid;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isFormValid()) return;
-    if (!selectedCampaign) {
-      setPaymentError('No campaign selected');
-      return;
-    }
-
-    setPaying(true);
-    setPaymentError('');
-    setPaymentSuccess(false);
-
-    try {
-      // 1. Load Razorpay script
-      const loaded = await loadRazorpayScript();
-      if (!loaded)
-        throw new Error('Failed to load Razorpay SDK. Please check your internet connection.');
-
-      const finalAmount = isCustom ? parseInt(customAmount) : selectedAmount;
-      const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
-
-      // 2. Create order on backend
-      const orderRes = await fetch(`${API}/payments/create-order`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        credentials: 'include',
-        body: JSON.stringify({
-          campaignId: selectedCampaign,
-          amount: finalAmount,
-          donorName: formData.fullName,
-          donorEmail: formData.email,
-          donorPhone: formData.mobile,
-          donorPan: formData.pan || undefined,
-          donorAddress: `${formData.address}, ${formData.city}, ${formData.state} ${formData.pincode}, ${formData.country}`,
-          message: '',
-          isAnonymous: false,
-        }),
-      });
-
-      if (!orderRes.ok) {
-        const err = await orderRes.json().catch(() => ({}));
-        throw new Error(err.message || 'Failed to create payment order');
-      }
-
-      const orderData = await orderRes.json();
-
-      // 3. Open Razorpay checkout
-      const options = {
-        key: RAZORPAY_KEY || orderData.keyId,
-        amount: orderData.amount,
-        currency: orderData.currency || 'INR',
-        name: 'Lakhil Raj Welfare Foundation',
-        description: `Donation - ${donationType === 'monthly' ? 'Monthly' : 'One-time'}`,
-        order_id: orderData.orderId,
-        handler: async (response: any) => {
-          // 4. Verify payment
-          try {
-            const verifyRes = await fetch(`${API}/payments/verify`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-              }),
-            });
-
-            if (!verifyRes.ok) throw new Error('Verification failed');
-            const result = await verifyRes.json();
-
-            if (result.success) {
-              setPaymentSuccess(true);
-              setFormData({
-                fullName: '',
-                dob: '',
-                email: '',
-                mobile: '',
-                address: '',
-                pincode: '',
-                city: '',
-                state: '',
-                country: 'India',
-                pan: '',
-              });
-              setAgreed(false);
-              setSelectedAmount(500);
-              setIsCustom(false);
-              setCustomAmount('');
-            } else {
-              throw new Error('Payment could not be verified');
-            }
-          } catch (verifyErr: any) {
-            setPaymentError(
-              verifyErr.message ||
-                'Payment verification failed. If you were charged, contact support.'
-            );
-          } finally {
-            setPaying(false);
-          }
-        },
-        prefill: {
-          name: formData.fullName,
-          email: formData.email,
-          contact: formData.mobile,
-        },
-        notes: {
-          donationType,
-          address: `${formData.city}, ${formData.state}`,
-        },
-        theme: {
-          color: '#1E7A6E',
-        },
-        modal: {
-          ondismiss: () => {
-            setPaying(false);
-          },
-        },
+    
+    if (isFormValid()) {
+      // Here you would integrate with payment gateway
+      const donationId = generateCertificateId();
+      const donationAmount = isCustom ? parseInt(customAmount) : selectedAmount;
+      const donationData = {
+        type: donationType,
+        amount: donationAmount,
+        formData,
+        donationId
       };
-
-      const rzp = new (window as any).Razorpay(options);
-      rzp.on('payment.failed', (resp: any) => {
-        setPaymentError(resp.error?.description || 'Payment failed. Please try again.');
-        setPaying(false);
-      });
-      rzp.open();
-    } catch (err: any) {
-      console.error('Payment error:', err);
-      setPaymentError(err.message || 'Something went wrong. Please try again.');
-      setPaying(false);
+      console.log('Processing donation:', donationData);
+      alert('Payment gateway integration would happen here. Form is valid!');
+      
+      // Show certificate modal
+      setDonationData(donationData);
+      setShowCertificate(true);
     }
   };
 
@@ -387,43 +234,6 @@ export function DonationCard() {
             </p>
           )}
         </div>
-
-        {/* Campaign Selector */}
-        {campaigns.length > 0 && (
-          <div className="space-y-1">
-            <label className="text-[12px] font-medium text-[#6B7280] dark:text-[#9CA3AF]">
-              Select Campaign
-            </label>
-            <select
-              value={selectedCampaign}
-              onChange={e => setSelectedCampaign(e.target.value)}
-              className="w-full py-2.5 px-3 rounded-lg border-2 text-[13px] bg-white dark:bg-[#0F2E2A] border-[#E5E7EB] dark:border-[#1F4D47] text-[#1F2937] dark:text-[#F9FAFB] focus:outline-none focus:border-[#1E7A6E] dark:focus:border-[#4FD1C5]"
-            >
-              {campaigns.map(c => (
-                <option key={c.id} value={c.id}>
-                  {c.title} (₹{c.currentAmount.toLocaleString()} / ₹{c.goalAmount.toLocaleString()})
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Payment Success */}
-        {paymentSuccess && (
-          <div className="flex items-center gap-2 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-            <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0" />
-            <p className="text-[13px] text-green-700 dark:text-green-300 font-medium">
-              Thank you! Your donation was successful. A receipt will be sent to your email.
-            </p>
-          </div>
-        )}
-
-        {/* Payment Error */}
-        {paymentError && (
-          <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-            <p className="text-[13px] text-red-600 dark:text-red-400">{paymentError}</p>
-          </div>
-        )}
 
         {/* Donor Details Form */}
         <div className="space-y-3 pt-2">
@@ -641,7 +451,7 @@ export function DonationCard() {
           <input
             type="checkbox"
             checked={agreed}
-            onChange={e => setAgreed(e.target.checked)}
+            onChange={(e) => setAgreed(e.target.checked)}
             className="mt-0.5 w-4 h-4 text-[#1E7A6E] border-[#D1D5DB] dark:border-[#1F4D47] rounded focus:ring-[#1E7A6E] dark:focus:ring-[#4FD1C5]"
           />
           <span className="text-[12px] text-[#374151] dark:text-[#D1D5DB] leading-relaxed">
@@ -664,30 +474,33 @@ export function DonationCard() {
         {/* Submit Button */}
         <button
           type="submit"
-          disabled={!isFormValid() || paying || paymentSuccess}
-          className={`w-full py-3 rounded-lg text-[14px] font-semibold transition-all flex items-center justify-center gap-2 ${
-            isFormValid() && !paying && !paymentSuccess
+          disabled={!isFormValid()}
+          className={`w-full py-3 rounded-lg text-[14px] font-semibold transition-all ${
+            isFormValid()
               ? 'bg-[#1E7A6E] dark:bg-[#4FD1C5] text-white dark:text-[#0F2E2A] hover:bg-[#176758] dark:hover:bg-[#3DB9AD] shadow-md'
               : 'bg-[#E5E7EB] dark:bg-[#1F4D47] text-[#9CA3AF] dark:text-[#6B7280] cursor-not-allowed'
           }`}
         >
-          {paying ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Processing...
-            </>
-          ) : paymentSuccess ? (
-            <>
-              <CheckCircle className="w-4 h-4" />
-              Donation Complete!
-            </>
-          ) : (
-            <>
-              Donate ₹{(isCustom ? parseInt(customAmount) || 0 : selectedAmount).toLocaleString()}
-            </>
-          )}
+          {t('donate.card.continue')}
         </button>
       </form>
+      
+      {/* Donation Certificate Modal */}
+      {showCertificate && donationData && (
+        <DonationCertificate
+          isOpen={showCertificate}
+          donationData={{
+            name: donationData.formData.fullName,
+            amount: donationData.amount,
+            transactionId: `TXN${Date.now()}`,
+            paymentMethod: 'UPI/Razorpay',
+            email: donationData.formData.email,
+            date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
+            certificateId: donationData.donationId
+          }}
+          onClose={() => setShowCertificate(false)}
+        />
+      )}
     </div>
   );
 }
