@@ -1,40 +1,4 @@
-﻿'use client';
-
-import { createContext, useContext, useState, ReactNode, useEffect, useCallback } from 'react';
-import axios from 'axios';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-
-// Shared axios instance with auth token injection
-const api = axios.create({ baseURL: API_URL, withCredentials: true });
-api.interceptors.request.use(config => {
-  const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
-});
-api.interceptors.response.use(
-  res => res,
-  async error => {
-    const original = error.config;
-    if (error.response?.status === 401 && !original._retry) {
-      original._retry = true;
-      try {
-        const { data } = await axios.post(`${API_URL}/auth/refresh`, {}, { withCredentials: true });
-        localStorage.setItem('accessToken', data.accessToken);
-        original.headers.Authorization = `Bearer ${data.accessToken}`;
-        return api(original);
-      } catch {
-        localStorage.removeItem('accessToken');
-      }
-    }
-    return Promise.reject(error);
-  }
-);
-
-// Export so other components can reuse
-export { api as storeApi };
-
-//  Types
+import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
 export interface Product {
   id: string;
@@ -42,14 +6,12 @@ export interface Product {
   price: number;
   mrp?: number;
   image: string;
-  images?: string[];
   category: string;
   rating?: number;
   reviews?: number;
   description?: string;
   stock?: number;
   badge?: string;
-  variants?: Record<string, string[]>;
 }
 
 export interface OrderItem {
@@ -88,208 +50,158 @@ export interface Order {
 interface StoreDataContextType {
   products: Product[];
   orders: Order[];
-  loading: boolean;
-  addProduct: (product: Omit<Product, 'id'>) => Promise<void>;
-  updateProduct: (id: string, updates: Partial<Product>) => Promise<void>;
-  deleteProduct: (id: string) => Promise<void>;
-  addOrder: (order: Order) => Promise<void>;
-  updateOrderStatus: (
-    orderId: string,
-    status: Order['status'],
-    trackingNumber?: string
-  ) => Promise<void>;
-  refreshProducts: () => Promise<void>;
-  refreshOrders: () => Promise<void>;
+  addProduct: (product: Product) => void;
+  updateProduct: (id: string, updates: Partial<Product>) => void;
+  deleteProduct: (id: string) => void;
+  addOrder: (order: Order) => void;
+  updateOrderStatus: (orderId: string, status: Order['status'], trackingNumber?: string) => void;
 }
-
-//  Helper: map API product  frontend Product
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapProduct(p: any): Product {
-  return {
-    id: p.id,
-    name: p.name,
-    price: p.price,
-    mrp: p.mrp ?? undefined,
-    image: Array.isArray(p.images) && p.images.length > 0 ? p.images[0] : (p.image ?? ''),
-    images: Array.isArray(p.images) ? p.images : [],
-    category: p.category ?? '',
-    rating: p.avgRating ?? p.rating ?? 0,
-    reviews: p.reviewCount ?? p.reviews ?? 0,
-    description: p.description ?? '',
-    stock: p.stock ?? 0,
-    badge: p.badge ?? undefined,
-    variants: p.variants ?? undefined,
-  };
-}
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapOrder(o: any): Order {
-  const addr = o.shippingAddress ?? {};
-  return {
-    id: o.id,
-    orderNumber: o.orderNumber ?? o.id,
-    customerId: o.userId ?? '',
-    customerName: o.customerName ?? '',
-    customerEmail: o.customerEmail ?? '',
-    items: (o.items ?? []).map((item: any) => ({
-      id: item.id,
-      name: item.name ?? item.product?.name ?? '',
-      variant: item.variant ?? '',
-      price: item.price,
-      quantity: item.quantity,
-      image: item.image ?? item.product?.images?.[0] ?? '',
-    })),
-    subtotal: o.subtotal ?? o.total ?? 0,
-    shipping: o.shippingFee ?? 0,
-    total: o.total ?? 0,
-    status: (o.status ?? 'pending').toLowerCase() as Order['status'],
-    paymentMethod: o.paymentMethod ?? 'Unknown',
-    shippingAddress: {
-      name: addr.name ?? '',
-      phone: addr.phone ?? '',
-      address: addr.address ?? addr.line1 ?? '',
-      city: addr.city ?? '',
-      state: addr.state ?? '',
-      pincode: addr.pincode ?? addr.zip ?? '',
-    },
-    createdAt: o.createdAt ?? new Date().toISOString(),
-    trackingNumber: o.trackingNumber ?? undefined,
-  };
-}
-
-//  Context
 
 const StoreDataContext = createContext<StoreDataContextType | undefined>(undefined);
+
+// Initial products
+const INITIAL_PRODUCTS: Product[] = [
+  {
+    id: '1',
+    name: 'Natural Jute Tote Bag',
+    price: 450,
+    mrp: 650,
+    image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    category: 'bags',
+    rating: 4.5,
+    reviews: 2348,
+    stock: 45,
+    badge: 'Handmade'
+  },
+  {
+    id: '2',
+    name: 'Eco-Friendly Canvas Bag',
+    price: 380,
+    mrp: 550,
+    image: 'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHRvdGUlMjBiYWclMjBlY28lMjBmcmllbmRseXxlbnwxfHx8fDE3NzA1ODY0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    category: 'bags',
+    rating: 4.3,
+    reviews: 1567,
+    stock: 32,
+    badge: 'Eco-Friendly'
+  },
+  {
+    id: '3',
+    name: 'Artisan Leather Pouch',
+    price: 550,
+    mrp: 750,
+    image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+    category: 'accessories',
+    rating: 4.8,
+    reviews: 1876,
+    stock: 18,
+    badge: 'Handmade'
+  },
+  {
+    id: '4',
+    name: 'Handwoven Cotton Scarf',
+    price: 380,
+    mrp: 500,
+    image: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kd292ZW4lMjBzY2FyZiUyMGFydGlzYW58ZW58MXx8fHwxNzM5MTcxMDkxfDA&ixlib=rb-4.1.0&q=80&w=1080',
+    category: 'fashion',
+    rating: 4.2,
+    reviews: 945,
+    stock: 56,
+    badge: 'Handwoven'
+  },
+  {
+    id: '5',
+    name: 'Bamboo Kitchen Set',
+    price: 680,
+    mrp: 900,
+    image: 'https://images.unsplash.com/photo-1556909212-d5b604d0c90d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYW1ib28lMjBraXRjaGVuJTIwdXRlbnNpbHN8ZW58MXx8fHwxNzM5MTcxMDkxfDA&ixlib=rb-4.1.0&q=80&w=1080',
+    category: 'home',
+    rating: 4.6,
+    reviews: 1234,
+    stock: 28,
+    badge: 'Sustainable'
+  },
+  {
+    id: '6',
+    name: 'Handcrafted Clay Pots',
+    price: 320,
+    mrp: 450,
+    image: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGF5JTIwcG90JTIwaGFuZGNyYWZ0ZWR8ZW58MXx8fHwxNzM5MTcxMDkxfDA&ixlib=rb-4.1.0&q=80&w=1080',
+    category: 'home',
+    rating: 4.4,
+    reviews: 892,
+    stock: 40,
+    badge: 'Traditional'
+  }
+];
 
 export function StoreDataProvider({ children }: { children: ReactNode }) {
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  //  Products
-
-  const refreshProducts = useCallback(async () => {
-    try {
-      const { data } = await api.get('/products', { params: { limit: 100 } });
-      const list = data.products ?? data.data ?? data ?? [];
-      setProducts(Array.isArray(list) ? list.map(mapProduct) : []);
-    } catch (err) {
-      console.error('[StoreDataContext] Failed to fetch products:', err);
-    }
-  }, []);
-
-  //  Orders
-
-  const refreshOrders = useCallback(async () => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
-    if (!token) return;
-    try {
-      const { data } = await api.get('/orders');
-      const list = data.orders ?? data.data ?? data ?? [];
-      setOrders(Array.isArray(list) ? list.map(mapOrder) : []);
-    } catch (err) {
-      console.error('[StoreDataContext] Failed to fetch orders:', err);
-    }
-  }, []);
-
-  //  Initial load
-
+  // Load from localStorage on mount
   useEffect(() => {
-    (async () => {
-      setLoading(true);
-      await refreshProducts();
-      await refreshOrders();
-      setLoading(false);
-    })();
-  }, [refreshProducts, refreshOrders]);
-
-  //  CRUD helpers
-
-  const addProduct = useCallback(async (product: Omit<Product, 'id'>) => {
-    const payload = {
-      name: product.name,
-      description: product.description,
-      price: product.price,
-      mrp: product.mrp,
-      category: product.category,
-      stock: product.stock ?? 0,
-      images: product.images?.length ? product.images : [product.image],
-      badge: product.badge,
-      variants: product.variants,
-    };
-    const { data } = await api.post('/products', payload);
-    setProducts(prev => [...prev, mapProduct(data.product ?? data)]);
-  }, []);
-
-  const updateProduct = useCallback(async (id: string, updates: Partial<Product>) => {
-    const payload: Record<string, unknown> = { ...updates };
-    if (updates.image && !updates.images?.length) {
-      payload.images = [updates.image];
+    const storedProducts = localStorage.getItem('storeProducts');
+    const storedOrders = localStorage.getItem('storeOrders');
+    
+    if (storedProducts) {
+      setProducts(JSON.parse(storedProducts));
+    } else {
+      setProducts(INITIAL_PRODUCTS);
+      localStorage.setItem('storeProducts', JSON.stringify(INITIAL_PRODUCTS));
     }
-    const { data } = await api.put(`/products/${id}`, payload);
-    const updated = mapProduct(data.product ?? data);
-    setProducts(prev => prev.map(p => (p.id === id ? updated : p)));
-  }, []);
-
-  const deleteProduct = useCallback(async (id: string) => {
-    await api.delete(`/products/${id}`);
-    setProducts(prev => prev.filter(p => p.id !== id));
-  }, []);
-
-  const addOrder = useCallback(async (order: Order) => {
-    try {
-      const payload = {
-        items: order.items.map(i => ({
-          productId: i.id,
-          quantity: i.quantity,
-          variant: i.variant,
-        })),
-        shippingAddress: order.shippingAddress,
-        paymentMethod: order.paymentMethod,
-      };
-      const { data } = await api.post('/orders', payload);
-      const created = mapOrder(data.order ?? data);
-      setOrders(prev => [created, ...prev]);
-      // Store order number for confirmation page
-      if (typeof window !== 'undefined') {
-        sessionStorage.setItem('latestOrderNumber', created.orderNumber);
-      }
-    } catch (err) {
-      console.error('[StoreDataContext] Failed to create order via API, using local:', err);
-      // Fallback: keep order locally so confirmation page doesn't break
-      setOrders(prev => [order, ...prev]);
-      if (typeof window !== 'undefined') {
-        sessionStorage.setItem('latestOrderNumber', order.orderNumber);
-      }
+    
+    if (storedOrders) {
+      setOrders(JSON.parse(storedOrders));
     }
   }, []);
 
-  const updateOrderStatus = useCallback(
-    async (orderId: string, status: Order['status'], trackingNumber?: string) => {
-      const { data } = await api.patch(`/orders/${orderId}/status`, {
-        status: status.toUpperCase(),
-        trackingNumber,
-      });
-      const updated = mapOrder(data.order ?? data);
-      setOrders(prev => prev.map(o => (o.id === orderId ? updated : o)));
-    },
-    []
-  );
+  const addProduct = (product: Product) => {
+    const newProducts = [...products, product];
+    setProducts(newProducts);
+    localStorage.setItem('storeProducts', JSON.stringify(newProducts));
+  };
+
+  const updateProduct = (id: string, updates: Partial<Product>) => {
+    const newProducts = products.map(p => 
+      p.id === id ? { ...p, ...updates } : p
+    );
+    setProducts(newProducts);
+    localStorage.setItem('storeProducts', JSON.stringify(newProducts));
+  };
+
+  const deleteProduct = (id: string) => {
+    const newProducts = products.filter(p => p.id !== id);
+    setProducts(newProducts);
+    localStorage.setItem('storeProducts', JSON.stringify(newProducts));
+  };
+
+  const addOrder = (order: Order) => {
+    const newOrders = [order, ...orders];
+    setOrders(newOrders);
+    localStorage.setItem('storeOrders', JSON.stringify(newOrders));
+  };
+
+  const updateOrderStatus = (orderId: string, status: Order['status'], trackingNumber?: string) => {
+    const newOrders = orders.map(o => 
+      o.id === orderId 
+        ? { ...o, status, trackingNumber: trackingNumber || o.trackingNumber }
+        : o
+    );
+    setOrders(newOrders);
+    localStorage.setItem('storeOrders', JSON.stringify(newOrders));
+  };
 
   return (
-    <StoreDataContext.Provider
-      value={{
-        products,
-        orders,
-        loading,
-        addProduct,
-        updateProduct,
-        deleteProduct,
+    <StoreDataContext.Provider 
+      value={{ 
+        products, 
+        orders, 
+        addProduct, 
+        updateProduct, 
+        deleteProduct, 
         addOrder,
-        updateOrderStatus,
-        refreshProducts,
-        refreshOrders,
+        updateOrderStatus 
       }}
     >
       {children}
