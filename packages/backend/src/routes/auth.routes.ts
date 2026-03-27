@@ -9,6 +9,7 @@ const router: import('express').Router = Router();
 
 // Local auth
 router.post('/register', validateRequest(registerSchema), authController.register);
+router.post('/verify-email', authController.verifyEmail);
 router.post('/login', validateRequest(loginSchema), authController.login);
 router.post('/refresh', authController.refreshToken);
 router.post('/logout', authController.logout);
