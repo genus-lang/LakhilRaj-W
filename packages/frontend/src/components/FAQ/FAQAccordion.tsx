@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 
@@ -20,8 +18,8 @@ export function FAQAccordion({ sectionTitle, subtitle, faqs }: FAQAccordionProps
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -43,22 +41,15 @@ export function FAQAccordion({ sectionTitle, subtitle, faqs }: FAQAccordionProps
   };
 
   return (
-    <section
-      id="faq-accordion"
-      className="bg-white dark:bg-[#0B1F1D] py-6 md:py-8 transition-colors duration-200"
-    >
+    <section id="faq-accordion" className="bg-white dark:bg-[#0B1F1D] py-6 md:py-8 transition-colors duration-200">
       <div className="max-w-[900px] mx-auto px-6">
         {/* Section Header */}
-        <div
-          className={`text-center mb-6 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-6 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <div className="inline-flex items-center gap-2 bg-[#F4B400] text-white px-4 py-1.5 rounded-full mb-2">
             <HelpCircle size={14} />
-            <span className="text-[11px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">
-              Common Questions
-            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">Common Questions</span>
           </div>
           <h2 className="text-[22px] md:text-[26px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-2 font-['Poppins',sans-serif]">
             {sectionTitle}
@@ -84,27 +75,23 @@ export function FAQAccordion({ sectionTitle, subtitle, faqs }: FAQAccordionProps
                   onClick={() => toggleAccordion(index)}
                   className="w-full px-4 md:px-5 py-3 md:py-3.5 flex items-center justify-between gap-3 text-left transition-colors duration-200 hover:bg-white dark:hover:bg-[#0B1F1D]"
                 >
-                  <span
-                    className={`text-[14px] md:text-[15px] font-semibold font-['Poppins',sans-serif] transition-colors duration-200 ${
-                      openIndex === index
-                        ? 'text-[#1E7A6E] dark:text-[#4FD1C5]'
-                        : 'text-[#111827] dark:text-[#E5E7EB]'
-                    }`}
-                  >
+                  <span className={`text-[14px] md:text-[15px] font-semibold font-['Poppins',sans-serif] transition-colors duration-200 ${
+                    openIndex === index 
+                      ? 'text-[#1E7A6E] dark:text-[#4FD1C5]' 
+                      : 'text-[#111827] dark:text-[#E5E7EB]'
+                  }`}>
                     {faq.question}
                   </span>
-                  <div
-                    className={`flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-full transition-all duration-300 ${
-                      openIndex === index
-                        ? 'bg-[#1E7A6E] dark:bg-[#4FD1C5] rotate-180'
-                        : 'bg-white dark:bg-[#0B1F1D] rotate-0'
-                    }`}
-                  >
-                    <ChevronDown
-                      size={16}
+                  <div className={`flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-full transition-all duration-300 ${
+                    openIndex === index 
+                      ? 'bg-[#1E7A6E] dark:bg-[#4FD1C5] rotate-180' 
+                      : 'bg-white dark:bg-[#0B1F1D] rotate-0'
+                  }`}>
+                    <ChevronDown 
+                      size={16} 
                       className={`transition-colors duration-300 ${
-                        openIndex === index
-                          ? 'text-white dark:text-[#0B1F1D]'
+                        openIndex === index 
+                          ? 'text-white dark:text-[#0B1F1D]' 
                           : 'text-[#6B7280] dark:text-[#9CA3AF]'
                       }`}
                     />
