@@ -1,10 +1,9 @@
 'use client';
-
 import { Header } from '../components/Header';
 import { HeroSection } from '../components/HeroSection';
 import { WomenEmpowermentSection } from '../components/Home/WomenEmpowermentSection';
 import { TrustRecognitionStrip } from '../components/TrustRecognitionStrip';
-import { AboutLakhilRajWelfareFoundation } from '../components/AboutLakhilRajWelfareFoundation';
+import { AboutSambhav } from '../components/AboutSambhav';
 import { ProblemSection } from '../components/ProblemSection';
 import { ProgramsDetailed } from '../components/ProgramsDetailed';
 import { HowWeWork } from '../components/HowWeWork';
@@ -36,7 +35,7 @@ export default function Home() {
         <TrustRecognitionStrip />
 
         {/* 4. About Us (Story Section) */}
-        <AboutLakhilRajWelfareFoundation />
+        <AboutSambhav />
 
         {/* 5. Problem We Are Solving */}
         <ProblemSection />
