@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Shield, CheckCircle, FileCheck, Award } from 'lucide-react';
 
@@ -20,8 +18,8 @@ export function VerificationBadges({ sectionTitle, badges }: VerificationBadgesP
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -68,17 +66,12 @@ export function VerificationBadges({ sectionTitle, badges }: VerificationBadgesP
   const badgesToDisplay = badges.length > 0 ? badges : defaultBadges;
 
   return (
-    <section
-      id="verification-badges"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-6 md:py-8 transition-colors duration-200"
-    >
+    <section id="verification-badges" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-6 md:py-8 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Title */}
-        <div
-          className={`text-center mb-5 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-5 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[20px] md:text-[24px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif]">
             {sectionTitle}
           </h2>
@@ -97,9 +90,7 @@ export function VerificationBadges({ sectionTitle, badges }: VerificationBadgesP
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 <div className="bg-white dark:bg-[#0B1F1D] rounded-lg p-4 border border-[#E5E7EB] dark:border-[#374151] hover:shadow-lg transition-all duration-300 hover:scale-105 text-center">
-                  <div
-                    className={`inline-flex items-center justify-center w-12 h-12 ${badge.color} rounded-lg mb-3`}
-                  >
+                  <div className={`inline-flex items-center justify-center w-12 h-12 ${badge.color} rounded-lg mb-3`}>
                     <Icon size={22} />
                   </div>
                   <h3 className="text-[14px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-1 font-['Poppins',sans-serif]">
