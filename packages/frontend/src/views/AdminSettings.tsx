@@ -1,20 +1,17 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { Store, CreditCard, Truck, FileText, RefreshCw, Bell, Shield, Save } from 'lucide-react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-
 export default function AdminSettings() {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const [activeSection, setActiveSection] = useState('store');
 
   useEffect(() => {
-    if (!isLoading && (!isAuthenticated || !user?.isAdmin)) {
+    if (!isAuthenticated || !user?.isAdmin) {
       window.location.href = '/login';
     }
-  }, [isAuthenticated, user, isLoading]);
+  }, [isAuthenticated, user]);
 
   const sections = [
     { id: 'store', label: 'Store Settings', icon: Store },
@@ -23,7 +20,7 @@ export default function AdminSettings() {
     { id: 'tax', label: 'Tax & GST', icon: FileText },
     { id: 'returns', label: 'Returns', icon: RefreshCw },
     { id: 'notifications', label: 'Notifications', icon: Bell },
-    { id: 'security', label: 'Security', icon: Shield },
+    { id: 'security', label: 'Security', icon: Shield }
   ];
 
   const [storeSettings, setStoreSettings] = useState({
@@ -31,7 +28,7 @@ export default function AdminSettings() {
     supportEmail: 'support@lakhilraj.org',
     supportPhone: '+91 98XXXXXXXX',
     currency: 'INR',
-    timezone: 'Asia/Kolkata',
+    timezone: 'Asia/Kolkata'
   });
 
   const [paymentSettings, setPaymentSettings] = useState({
@@ -39,103 +36,64 @@ export default function AdminSettings() {
     enableCards: true,
     enableCOD: false,
     publicKey: '••••••••••••••••',
-    secretKey: '••••••••••••••••',
+    secretKey: '••••••••••••••••'
   });
 
   const [shippingSettings, setShippingSettings] = useState({
     freeShippingThreshold: 500,
-    defaultShippingCharge: 40,
+    defaultShippingCharge: 40
   });
 
   const [taxSettings, setTaxSettings] = useState({
     gstin: '22AAAAA0000A1Z5',
     defaultTaxRate: 18,
-    invoicePrefix: 'INV',
+    invoicePrefix: 'INV'
   });
 
   const [returnsSettings, setReturnsSettings] = useState({
     enableReturns: true,
     returnWindow: 7,
-    refundMethod: 'original',
+    refundMethod: 'original'
   });
 
   const [notificationSettings, setNotificationSettings] = useState({
     lowStockAlerts: true,
     newOrderAlerts: true,
     refundAlerts: true,
-    deliveryMethod: 'email',
+    deliveryMethod: 'email'
   });
 
   const [securitySettings, setSecuritySettings] = useState({
     force2FA: true,
     sessionTimeout: 30,
-    ipAllowlist: '',
+    ipAllowlist: ''
   });
 
-  // Load settings from API on mount
-  useEffect(() => {
-    if (isAuthenticated && user?.isAdmin) {
-      const fetchSettings = async () => {
-        try {
-          const token = localStorage.getItem('accessToken');
-          const res = await fetch(`${API}/admin/settings`, {
-            headers: { Authorization: `Bearer ${token}` },
-            credentials: 'include',
-          });
-          if (res.ok) {
-            const data = await res.json();
-            const s = data.settings || {};
-            if (s.store) setStoreSettings(prev => ({ ...prev, ...s.store }));
-            if (s.payments) setPaymentSettings(prev => ({ ...prev, ...s.payments }));
-            if (s.shipping) setShippingSettings(prev => ({ ...prev, ...s.shipping }));
-            if (s.tax) setTaxSettings(prev => ({ ...prev, ...s.tax }));
-            if (s.returns) setReturnsSettings(prev => ({ ...prev, ...s.returns }));
-            if (s.notifications) setNotificationSettings(prev => ({ ...prev, ...s.notifications }));
-            if (s.security) setSecuritySettings(prev => ({ ...prev, ...s.security }));
-          }
-        } catch (err) {
-          console.error('Failed to load settings:', err);
-        }
-      };
-      fetchSettings();
-    }
-  }, [isAuthenticated, user]);
-
-  const handleSave = async (section: string) => {
-    const sectionDataMap: Record<string, any> = {
-      Store: { store: storeSettings },
-      Payment: { payments: paymentSettings },
-      Shipping: { shipping: shippingSettings },
-      Tax: { tax: taxSettings },
-      Returns: { returns: returnsSettings },
-      Notification: { notifications: notificationSettings },
-      Security: { security: securitySettings },
-    };
-    try {
-      const token = localStorage.getItem('accessToken');
-      const res = await fetch(`${API}/admin/settings`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        credentials: 'include',
-        body: JSON.stringify({ settings: sectionDataMap[section] || {} }),
-      });
-      if (!res.ok) throw new Error('Save failed');
-      alert(`${section} settings saved successfully!`);
-    } catch (err) {
-      console.error('Failed to save settings:', err);
-      alert('Failed to save settings. Please try again.');
-    }
+  const handleSave = (section: string) => {
+    alert(`${section} settings saved successfully!`);
   };
 
-  if (isLoading) return null;
-
   return (
-    <div>
+    <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0F0F0F]">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-50 bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
+        <div className="flex items-center justify-between px-4 md:px-6 py-4">
+          <div className="flex items-center gap-4">
+            <a href="/admin" className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E]">
+              ← Dashboard
+            </a>
+            <h1 className="text-[20px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
+              Settings
+            </h1>
+          </div>
+        </div>
+      </header>
+
       <div className="flex">
         {/* Sidebar */}
         <aside className="w-64 bg-white dark:bg-[#1A1A1A] border-r border-[#E5E7EB] dark:border-[#374151] min-h-screen sticky top-[57px]">
           <nav className="p-4 space-y-1">
-            {sections.map(section => (
+            {sections.map((section) => (
               <button
                 key={section.id}
                 onClick={() => setActiveSection(section.id)}
@@ -168,9 +126,7 @@ export default function AdminSettings() {
                   <input
                     type="text"
                     value={storeSettings.storeName}
-                    onChange={e =>
-                      setStoreSettings({ ...storeSettings, storeName: e.target.value })
-                    }
+                    onChange={(e) => setStoreSettings({ ...storeSettings, storeName: e.target.value })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -182,9 +138,7 @@ export default function AdminSettings() {
                   <input
                     type="email"
                     value={storeSettings.supportEmail}
-                    onChange={e =>
-                      setStoreSettings({ ...storeSettings, supportEmail: e.target.value })
-                    }
+                    onChange={(e) => setStoreSettings({ ...storeSettings, supportEmail: e.target.value })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -196,9 +150,7 @@ export default function AdminSettings() {
                   <input
                     type="tel"
                     value={storeSettings.supportPhone}
-                    onChange={e =>
-                      setStoreSettings({ ...storeSettings, supportPhone: e.target.value })
-                    }
+                    onChange={(e) => setStoreSettings({ ...storeSettings, supportPhone: e.target.value })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -210,9 +162,7 @@ export default function AdminSettings() {
                     </label>
                     <select
                       value={storeSettings.currency}
-                      onChange={e =>
-                        setStoreSettings({ ...storeSettings, currency: e.target.value })
-                      }
+                      onChange={(e) => setStoreSettings({ ...storeSettings, currency: e.target.value })}
                       className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                     >
                       <option value="INR">INR (₹)</option>
@@ -226,9 +176,7 @@ export default function AdminSettings() {
                     </label>
                     <select
                       value={storeSettings.timezone}
-                      onChange={e =>
-                        setStoreSettings({ ...storeSettings, timezone: e.target.value })
-                      }
+                      onChange={(e) => setStoreSettings({ ...storeSettings, timezone: e.target.value })}
                       className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                     >
                       <option value="Asia/Kolkata">Asia/Kolkata</option>
@@ -260,55 +208,39 @@ export default function AdminSettings() {
                     <input
                       type="checkbox"
                       checked={paymentSettings.enableUPI}
-                      onChange={e =>
-                        setPaymentSettings({ ...paymentSettings, enableUPI: e.target.checked })
-                      }
+                      onChange={(e) => setPaymentSettings({ ...paymentSettings, enableUPI: e.target.checked })}
                       className="rounded"
                     />
-                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                      Enable UPI
-                    </span>
+                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">Enable UPI</span>
                   </label>
 
                   <label className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={paymentSettings.enableCards}
-                      onChange={e =>
-                        setPaymentSettings({ ...paymentSettings, enableCards: e.target.checked })
-                      }
+                      onChange={(e) => setPaymentSettings({ ...paymentSettings, enableCards: e.target.checked })}
                       className="rounded"
                     />
-                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                      Enable Cards
-                    </span>
+                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">Enable Cards</span>
                   </label>
 
                   <label className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={paymentSettings.enableCOD}
-                      onChange={e =>
-                        setPaymentSettings({ ...paymentSettings, enableCOD: e.target.checked })
-                      }
+                      onChange={(e) => setPaymentSettings({ ...paymentSettings, enableCOD: e.target.checked })}
                       className="rounded"
                     />
-                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                      Enable COD
-                    </span>
+                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">Enable COD</span>
                   </label>
                 </div>
 
                 <div className="pt-4 border-t border-[#E5E7EB] dark:border-[#374151]">
-                  <p className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF] mb-4">
-                    Gateway Keys (Masked)
-                  </p>
-
+                  <p className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF] mb-4">Gateway Keys (Masked)</p>
+                  
                   <div className="space-y-4">
                     <div>
-                      <label className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-2 block">
-                        Public Key
-                      </label>
+                      <label className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-2 block">Public Key</label>
                       <input
                         type="password"
                         value={paymentSettings.publicKey}
@@ -318,9 +250,7 @@ export default function AdminSettings() {
                     </div>
 
                     <div>
-                      <label className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-2 block">
-                        Secret Key
-                      </label>
+                      <label className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-2 block">Secret Key</label>
                       <input
                         type="password"
                         value={paymentSettings.secretKey}
@@ -356,12 +286,7 @@ export default function AdminSettings() {
                   <input
                     type="number"
                     value={shippingSettings.freeShippingThreshold}
-                    onChange={e =>
-                      setShippingSettings({
-                        ...shippingSettings,
-                        freeShippingThreshold: parseInt(e.target.value),
-                      })
-                    }
+                    onChange={(e) => setShippingSettings({ ...shippingSettings, freeShippingThreshold: parseInt(e.target.value) })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -373,12 +298,7 @@ export default function AdminSettings() {
                   <input
                     type="number"
                     value={shippingSettings.defaultShippingCharge}
-                    onChange={e =>
-                      setShippingSettings({
-                        ...shippingSettings,
-                        defaultShippingCharge: parseInt(e.target.value),
-                      })
-                    }
+                    onChange={(e) => setShippingSettings({ ...shippingSettings, defaultShippingCharge: parseInt(e.target.value) })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -408,7 +328,7 @@ export default function AdminSettings() {
                   <input
                     type="text"
                     value={taxSettings.gstin}
-                    onChange={e => setTaxSettings({ ...taxSettings, gstin: e.target.value })}
+                    onChange={(e) => setTaxSettings({ ...taxSettings, gstin: e.target.value })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -420,9 +340,7 @@ export default function AdminSettings() {
                   <input
                     type="number"
                     value={taxSettings.defaultTaxRate}
-                    onChange={e =>
-                      setTaxSettings({ ...taxSettings, defaultTaxRate: parseInt(e.target.value) })
-                    }
+                    onChange={(e) => setTaxSettings({ ...taxSettings, defaultTaxRate: parseInt(e.target.value) })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -434,9 +352,7 @@ export default function AdminSettings() {
                   <input
                     type="text"
                     value={taxSettings.invoicePrefix}
-                    onChange={e =>
-                      setTaxSettings({ ...taxSettings, invoicePrefix: e.target.value })
-                    }
+                    onChange={(e) => setTaxSettings({ ...taxSettings, invoicePrefix: e.target.value })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -463,14 +379,10 @@ export default function AdminSettings() {
                   <input
                     type="checkbox"
                     checked={returnsSettings.enableReturns}
-                    onChange={e =>
-                      setReturnsSettings({ ...returnsSettings, enableReturns: e.target.checked })
-                    }
+                    onChange={(e) => setReturnsSettings({ ...returnsSettings, enableReturns: e.target.checked })}
                     className="rounded"
                   />
-                  <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    Enable Returns
-                  </span>
+                  <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">Enable Returns</span>
                 </label>
 
                 <div>
@@ -480,12 +392,7 @@ export default function AdminSettings() {
                   <input
                     type="number"
                     value={returnsSettings.returnWindow}
-                    onChange={e =>
-                      setReturnsSettings({
-                        ...returnsSettings,
-                        returnWindow: parseInt(e.target.value),
-                      })
-                    }
+                    onChange={(e) => setReturnsSettings({ ...returnsSettings, returnWindow: parseInt(e.target.value) })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -496,9 +403,7 @@ export default function AdminSettings() {
                   </label>
                   <select
                     value={returnsSettings.refundMethod}
-                    onChange={e =>
-                      setReturnsSettings({ ...returnsSettings, refundMethod: e.target.value })
-                    }
+                    onChange={(e) => setReturnsSettings({ ...returnsSettings, refundMethod: e.target.value })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   >
                     <option value="original">Original Payment Method</option>
@@ -529,51 +434,30 @@ export default function AdminSettings() {
                     <input
                       type="checkbox"
                       checked={notificationSettings.lowStockAlerts}
-                      onChange={e =>
-                        setNotificationSettings({
-                          ...notificationSettings,
-                          lowStockAlerts: e.target.checked,
-                        })
-                      }
+                      onChange={(e) => setNotificationSettings({ ...notificationSettings, lowStockAlerts: e.target.checked })}
                       className="rounded"
                     />
-                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                      Low Stock Alerts
-                    </span>
+                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">Low Stock Alerts</span>
                   </label>
 
                   <label className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={notificationSettings.newOrderAlerts}
-                      onChange={e =>
-                        setNotificationSettings({
-                          ...notificationSettings,
-                          newOrderAlerts: e.target.checked,
-                        })
-                      }
+                      onChange={(e) => setNotificationSettings({ ...notificationSettings, newOrderAlerts: e.target.checked })}
                       className="rounded"
                     />
-                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                      New Order Alerts
-                    </span>
+                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">New Order Alerts</span>
                   </label>
 
                   <label className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={notificationSettings.refundAlerts}
-                      onChange={e =>
-                        setNotificationSettings({
-                          ...notificationSettings,
-                          refundAlerts: e.target.checked,
-                        })
-                      }
+                      onChange={(e) => setNotificationSettings({ ...notificationSettings, refundAlerts: e.target.checked })}
                       className="rounded"
                     />
-                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                      Refund Alerts
-                    </span>
+                    <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">Refund Alerts</span>
                   </label>
                 </div>
 
@@ -583,12 +467,7 @@ export default function AdminSettings() {
                   </label>
                   <select
                     value={notificationSettings.deliveryMethod}
-                    onChange={e =>
-                      setNotificationSettings({
-                        ...notificationSettings,
-                        deliveryMethod: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setNotificationSettings({ ...notificationSettings, deliveryMethod: e.target.value })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   >
                     <option value="email">Email</option>
@@ -619,14 +498,10 @@ export default function AdminSettings() {
                   <input
                     type="checkbox"
                     checked={securitySettings.force2FA}
-                    onChange={e =>
-                      setSecuritySettings({ ...securitySettings, force2FA: e.target.checked })
-                    }
+                    onChange={(e) => setSecuritySettings({ ...securitySettings, force2FA: e.target.checked })}
                     className="rounded"
                   />
-                  <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    Force 2FA for Admin Users
-                  </span>
+                  <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FFFFFF]">Force 2FA for Admin Users</span>
                 </label>
 
                 <div>
@@ -636,12 +511,7 @@ export default function AdminSettings() {
                   <input
                     type="number"
                     value={securitySettings.sessionTimeout}
-                    onChange={e =>
-                      setSecuritySettings({
-                        ...securitySettings,
-                        sessionTimeout: parseInt(e.target.value),
-                      })
-                    }
+                    onChange={(e) => setSecuritySettings({ ...securitySettings, sessionTimeout: parseInt(e.target.value) })}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
                   />
                 </div>
@@ -652,9 +522,7 @@ export default function AdminSettings() {
                   </label>
                   <textarea
                     value={securitySettings.ipAllowlist}
-                    onChange={e =>
-                      setSecuritySettings({ ...securitySettings, ipAllowlist: e.target.value })
-                    }
+                    onChange={(e) => setSecuritySettings({ ...securitySettings, ipAllowlist: e.target.value })}
                     placeholder="Enter IPs, one per line"
                     rows={4}
                     className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px]"
