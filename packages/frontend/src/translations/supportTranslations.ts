@@ -12,25 +12,25 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Expédition et Retours',
     de: 'Versand und Rückgabe',
     pt: 'Envio e Devoluções',
-    zh: '配送与退货',
+    zh: '配送与退货'
   },
   'shipping.subtitle': {
     en: 'Clear, transparent policies for a smooth shopping experience.',
     hi: 'सुचारू खरीदारी अनुभव के लिए स्पष्ट, पारदर्शी नीतियां।',
     es: 'Políticas claras y transparentes para una experiencia de compra fluida.',
-    fr: "Politiques claires et transparentes pour une expérience d'achat fluide.",
+    fr: 'Politiques claires et transparentes pour une expérience d\'achat fluide.',
     de: 'Klare, transparente Richtlinien für ein reibungsloses Einkaufserlebnis.',
     pt: 'Políticas claras e transparentes para uma experiência de compra tranquila.',
-    zh: '清晰透明的政策，带来顺畅的购物体验。',
+    zh: '清晰透明的政策，带来顺畅的购物体验。'
   },
   'shipping.policy': {
     en: 'Shipping Information',
     hi: 'शिपिंग जानकारी',
     es: 'Información de Envío',
-    fr: "Informations d'Expédition",
+    fr: 'Informations d\'Expédition',
     de: 'Versandinformationen',
     pt: 'Informações de Envio',
-    zh: '配送信息',
+    zh: '配送信息'
   },
   'shipping.returns': {
     en: 'Returns & Refunds',
@@ -39,7 +39,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Retours et Remboursements',
     de: 'Rücksendungen und Rückerstattungen',
     pt: 'Devoluções e Reembolsos',
-    zh: '退货与退款',
+    zh: '退货与退款'
   },
   'shipping.faq': {
     en: 'Frequently Asked Questions',
@@ -48,7 +48,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Questions Fréquemment Posées',
     de: 'Häufig Gestellte Fragen',
     pt: 'Perguntas Frequentes',
-    zh: '常见问题',
+    zh: '常见问题'
   },
 
   // Contact Us
@@ -59,7 +59,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Contactez-nous',
     de: 'Kontaktieren Sie uns',
     pt: 'Fale Conosco',
-    zh: '联系我们',
+    zh: '联系我们'
   },
   'contact.subtitle': {
     en: 'How can we help you?',
@@ -68,7 +68,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Comment pouvons-nous vous aider?',
     de: 'Wie können wir Ihnen helfen?',
     pt: 'Como podemos ajudá-lo?',
-    zh: '我们能如何帮助您？',
+    zh: '我们能如何帮助您？'
   },
   'contact.trackOrder': {
     en: 'Track an Order',
@@ -77,7 +77,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Suivre une Commande',
     de: 'Bestellung Verfolgen',
     pt: 'Rastrear um Pedido',
-    zh: '追踪订单',
+    zh: '追踪订单'
   },
   'contact.returnItem': {
     en: 'Return an Item',
@@ -86,7 +86,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Retourner un Article',
     de: 'Artikel Zurücksenden',
     pt: 'Devolver um Item',
-    zh: '退货',
+    zh: '退货'
   },
   'contact.paymentIssue': {
     en: 'Payment Issue',
@@ -95,7 +95,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Problème de Paiement',
     de: 'Zahlungsproblem',
     pt: 'Problema de Pagamento',
-    zh: '支付问题',
+    zh: '支付问题'
   },
   'contact.shippingReturns': {
     en: 'Shipping & Returns',
@@ -104,7 +104,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Expédition et Retours',
     de: 'Versand und Rückgabe',
     pt: 'Envio e Devoluções',
-    zh: '配送与退货',
+    zh: '配送与退货'
   },
   'contact.formTitle': {
     en: 'Send us a message',
@@ -113,7 +113,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Envoyez-nous un message',
     de: 'Senden Sie uns eine Nachricht',
     pt: 'Envie-nos uma mensagem',
-    zh: '给我们留言',
+    zh: '给我们留言'
   },
   'contact.fullName': {
     en: 'Full Name',
@@ -122,7 +122,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Nom Complet',
     de: 'Vollständiger Name',
     pt: 'Nome Completo',
-    zh: '全名',
+    zh: '全名'
   },
   'contact.email': {
     en: 'Email Address',
@@ -131,7 +131,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Adresse Email',
     de: 'E-Mail-Adresse',
     pt: 'Endereço de Email',
-    zh: '电子邮箱',
+    zh: '电子邮箱'
   },
   'contact.orderId': {
     en: 'Order ID (optional)',
@@ -140,7 +140,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'ID de Commande (facultatif)',
     de: 'Bestellnummer (optional)',
     pt: 'ID do Pedido (opcional)',
-    zh: '订单号（可选）',
+    zh: '订单号（可选）'
   },
   'contact.issueType': {
     en: 'Issue Type',
@@ -149,7 +149,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Type de Problème',
     de: 'Art des Problems',
     pt: 'Tipo de Problema',
-    zh: '问题类型',
+    zh: '问题类型'
   },
   'contact.message': {
     en: 'Message',
@@ -158,7 +158,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Message',
     de: 'Nachricht',
     pt: 'Mensagem',
-    zh: '留言',
+    zh: '留言'
   },
   'contact.submit': {
     en: 'Submit Request',
@@ -167,7 +167,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Soumettre la Demande',
     de: 'Anfrage Senden',
     pt: 'Enviar Solicitação',
-    zh: '提交请求',
+    zh: '提交请求'
   },
   'contact.responseTime': {
     en: 'We usually respond within 24 hours.',
@@ -176,7 +176,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Nous répondons généralement sous 24 heures.',
     de: 'Wir antworten normalerweise innerhalb von 24 Stunden.',
     pt: 'Geralmente respondemos em 24 horas.',
-    zh: '我们通常在24小时内回复。',
+    zh: '我们通常在24小时内回复。'
   },
   'contact.supportEmail': {
     en: 'Email',
@@ -185,7 +185,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Email',
     de: 'E-Mail',
     pt: 'Email',
-    zh: '电子邮箱',
+    zh: '电子邮箱'
   },
   'contact.supportPhone': {
     en: 'Phone',
@@ -194,7 +194,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Téléphone',
     de: 'Telefon',
     pt: 'Telefone',
-    zh: '电话',
+    zh: '电话'
   },
   'contact.supportHours': {
     en: 'Hours',
@@ -203,7 +203,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Heures',
     de: 'Öffnungszeiten',
     pt: 'Horário',
-    zh: '工作时间',
+    zh: '工作时间'
   },
 
   // Issue Types
@@ -214,7 +214,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Lié à la Commande',
     de: 'Bestellbezogen',
     pt: 'Relacionado ao Pedido',
-    zh: '订单相关',
+    zh: '订单相关'
   },
   'issue.payment': {
     en: 'Payment Issue',
@@ -223,7 +223,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Problème de Paiement',
     de: 'Zahlungsproblem',
     pt: 'Problema de Pagamento',
-    zh: '支付问题',
+    zh: '支付问题'
   },
   'issue.returns': {
     en: 'Returns & Refunds',
@@ -232,7 +232,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Retours et Remboursements',
     de: 'Rücksendungen und Rückerstattungen',
     pt: 'Devoluções e Reembolsos',
-    zh: '退货与退款',
+    zh: '退货与退款'
   },
   'issue.account': {
     en: 'Account Issue',
@@ -241,7 +241,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Problème de Compte',
     de: 'Kontoproblem',
     pt: 'Problema de Conta',
-    zh: '账户问题',
+    zh: '账户问题'
   },
   'issue.other': {
     en: 'Other',
@@ -250,7 +250,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Autre',
     de: 'Andere',
     pt: 'Outro',
-    zh: '其他',
+    zh: '其他'
   },
 
   // Login
@@ -261,7 +261,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Connectez-vous à votre compte',
     de: 'Melden Sie sich bei Ihrem Konto an',
     pt: 'Faça login na sua conta',
-    zh: '登录您的账户',
+    zh: '登录您的账户'
   },
   'login.subtitle': {
     en: 'Welcome back. Please enter your details.',
@@ -270,7 +270,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Bon retour. Veuillez entrer vos informations.',
     de: 'Willkommen zurück. Bitte geben Sie Ihre Daten ein.',
     pt: 'Bem-vindo de volta. Por favor, insira seus dados.',
-    zh: '欢迎回来。请输入您的详细信息。',
+    zh: '欢迎回来。请输入您的详细信息。'
   },
   'login.email': {
     en: 'Email / Phone',
@@ -279,7 +279,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Email / Téléphone',
     de: 'E-Mail / Telefon',
     pt: 'Email / Telefone',
-    zh: '电子邮箱/手机',
+    zh: '电子邮箱/手机'
   },
   'login.password': {
     en: 'Password',
@@ -288,7 +288,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Mot de passe',
     de: 'Passwort',
     pt: 'Senha',
-    zh: '密码',
+    zh: '密码'
   },
   'login.forgotPassword': {
     en: 'Forgot Password?',
@@ -297,7 +297,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Mot de passe oublié?',
     de: 'Passwort vergessen?',
     pt: 'Esqueceu a senha?',
-    zh: '忘记密码？',
+    zh: '忘记密码？'
   },
   'login.button': {
     en: 'Login',
@@ -306,7 +306,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Se Connecter',
     de: 'Anmelden',
     pt: 'Entrar',
-    zh: '登录',
+    zh: '登录'
   },
   'login.or': {
     en: 'OR',
@@ -315,7 +315,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'OU',
     de: 'ODER',
     pt: 'OU',
-    zh: '或',
+    zh: '或'
   },
   'login.otpLogin': {
     en: 'Login with OTP',
@@ -324,25 +324,25 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Se connecter avec OTP',
     de: 'Mit OTP anmelden',
     pt: 'Entrar com OTP',
-    zh: '使用OTP登录',
+    zh: '使用OTP登录'
   },
   'login.noAccount': {
-    en: "Don't have an account?",
+    en: 'Don\'t have an account?',
     hi: 'खाता नहीं है?',
     es: '¿No tienes una cuenta?',
-    fr: "Vous n'avez pas de compte?",
+    fr: 'Vous n\'avez pas de compte?',
     de: 'Haben Sie kein Konto?',
     pt: 'Não tem uma conta?',
-    zh: '没有账户？',
+    zh: '没有账户？'
   },
   'login.signup': {
     en: 'Sign up',
     hi: 'साइन अप करें',
     es: 'Regístrate',
-    fr: "S'inscrire",
+    fr: 'S\'inscrire',
     de: 'Anmelden',
     pt: 'Cadastre-se',
-    zh: '注册',
+    zh: '注册'
   },
 
   // Sign Up
@@ -353,7 +353,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Créez votre compte',
     de: 'Erstellen Sie Ihr Konto',
     pt: 'Crie sua conta',
-    zh: '创建您的账户',
+    zh: '创建您的账户'
   },
   'signup.fullName': {
     en: 'Full Name',
@@ -362,7 +362,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Nom Complet',
     de: 'Vollständiger Name',
     pt: 'Nome Completo',
-    zh: '全名',
+    zh: '全名'
   },
   'signup.button': {
     en: 'Create Account',
@@ -371,7 +371,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Créer un Compte',
     de: 'Konto Erstellen',
     pt: 'Criar Conta',
-    zh: '创建账户',
+    zh: '创建账户'
   },
   'signup.passwordHelper': {
     en: 'Min 8 characters',
@@ -380,7 +380,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Min 8 caractères',
     de: 'Min. 8 Zeichen',
     pt: 'Mínimo 8 caracteres',
-    zh: '最少8个字符',
+    zh: '最少8个字符'
   },
   'signup.terms': {
     en: 'By continuing, you agree to our Terms & Privacy Policy.',
@@ -389,7 +389,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'En continuant, vous acceptez nos Conditions et notre Politique de Confidentialité.',
     de: 'Indem Sie fortfahren, stimmen Sie unseren Bedingungen und Datenschutzrichtlinien zu.',
     pt: 'Ao continuar, você concorda com nossos Termos e Política de Privacidade.',
-    zh: '继续即表示您同意我们的条款和隐私政策。',
+    zh: '继续即表示您同意我们的条款和隐私政策。'
   },
   'signup.hasAccount': {
     en: 'Already have an account?',
@@ -398,7 +398,7 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Vous avez déjà un compte?',
     de: 'Haben Sie bereits ein Konto?',
     pt: 'Já tem uma conta?',
-    zh: '已有账户？',
+    zh: '已有账户？'
   },
   'signup.login': {
     en: 'Login',
@@ -407,6 +407,6 @@ export const supportTranslations: Record<string, Record<Language, string>> = {
     fr: 'Se Connecter',
     de: 'Anmelden',
     pt: 'Entrar',
-    zh: '登录',
-  },
+    zh: '登录'
+  }
 };
