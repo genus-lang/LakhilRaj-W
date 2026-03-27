@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Shield, Users, Handshake, Sprout } from 'lucide-react';
 
@@ -11,19 +9,13 @@ interface OurValuesProps {
   sustainability: { title: string; text: string };
 }
 
-export function OurValues({
-  sectionTitle,
-  integrity,
-  inclusivity,
-  collaboration,
-  sustainability,
-}: OurValuesProps) {
+export function OurValues({ sectionTitle, integrity, inclusivity, collaboration, sustainability }: OurValuesProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -64,17 +56,12 @@ export function OurValues({
   ];
 
   return (
-    <section
-      id="our-values"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="our-values" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Title */}
-        <div
-          className={`text-center mb-10 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-10 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[32px] md:text-[38px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif] leading-tight">
             {sectionTitle}
           </h2>
