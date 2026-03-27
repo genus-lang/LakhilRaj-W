@@ -6,21 +6,19 @@ export const aboutTranslations = {
       heading: 'About Lakhil Raj Welfare Foundation',
       subtext: 'A journey rooted in hope, education, and community-driven change.',
     },
-
+    
     // Our Story
     story: {
-      paragraph:
-        'Lakhil Raj Welfare Foundation was born from a simple belief — that change is possible when communities come together. What started as small efforts to support students has grown into a mission to empower children, families, and villages through education, awareness, and digital skills.',
+      paragraph: 'Lakhil Raj Welfare Foundation was born from a simple belief — that change is possible when communities come together. What started as small efforts to support students has grown into a mission to empower children, families, and villages through education, awareness, and digital skills.',
     },
-
+    
     // Journey Timeline
     journey: {
       sectionTitle: 'Our Journey',
       milestones: [
         {
           year: '2020',
-          description:
-            'Lakhil Raj Welfare Foundation began with community-based learning initiatives.',
+          description: 'Lakhil Raj Welfare Foundation began with community-based learning initiatives.',
         },
         {
           year: '2021',
@@ -36,8 +34,8 @@ export const aboutTranslations = {
         },
       ],
     },
-
-    // Why LAKHIL RAJ WELFARE FOUNDATION Exists
+    
+    // Why Sambhav Exists
     whyExists: {
       sectionTitle: 'Why We Exist',
       problem: {
@@ -53,7 +51,7 @@ export const aboutTranslations = {
         text: 'A future where every child has the opportunity to learn, grow, and succeed.',
       },
     },
-
+    
     // Our Values
     values: {
       sectionTitle: 'Our Values',
@@ -74,7 +72,7 @@ export const aboutTranslations = {
         text: 'Long-term impact over short-term fixes.',
       },
     },
-
+    
     // How We Are Different
     different: {
       sectionTitle: 'How We Are Different',
@@ -85,7 +83,7 @@ export const aboutTranslations = {
         'Education + awareness together',
       ],
     },
-
+    
     // Team Snapshot
     team: {
       sectionTitle: 'Team & Community Snapshot',
@@ -104,15 +102,15 @@ export const aboutTranslations = {
         },
       ],
     },
-
+    
     // CTA Section
     cta: {
-      text: 'Be a part of our journey.',
+      text: "Be a part of our journey.",
       volunteerButton: 'Join as Volunteer',
       supportButton: 'Support Our Work',
     },
   },
-
+  
   hi: {
     // Page Hero
     hero: {
@@ -120,13 +118,12 @@ export const aboutTranslations = {
       heading: 'संभव के बारे में',
       subtext: 'आशा, शिक्षा और समुदाय-संचालित परिवर्तन में निहित एक यात्रा।',
     },
-
+    
     // Our Story
     story: {
-      paragraph:
-        'संभव एक सरल विश्वास से जन्मा था — कि परिवर्तन संभव है जब समुदाय एक साथ आते हैं। छात्रों का समर्थन करने के छोटे प्रयासों के रूप में शुरू हुआ, शिक्षा, जागरूकता और डिजिटल कौशल के माध्यम से बच्चों, परिवारों और गांवों को सशक्त बनाने के मिशन में विकसित हो गया है।',
+      paragraph: 'संभव एक सरल विश्वास से जन्मा था — कि परिवर्तन संभव है जब समुदाय एक साथ आते हैं। छात्रों का समर्थन करने के छोटे प्रयासों के रूप में शुरू हुआ, शिक्षा, जागरूकता और डिजिटल कौशल के माध्यम से बच्चों, परिवारों और गांवों को सशक्त बनाने के मिशन में विकसित हो गया है।',
     },
-
+    
     // Journey Timeline
     journey: {
       sectionTitle: 'हमारी यात्रा',
@@ -149,8 +146,8 @@ export const aboutTranslations = {
         },
       ],
     },
-
-    // Why LAKHIL RAJ WELFARE FOUNDATION Exists
+    
+    // Why Sambhav Exists
     whyExists: {
       sectionTitle: 'संभव क्यों मौजूद है',
       problem: {
@@ -166,7 +163,7 @@ export const aboutTranslations = {
         text: 'एक भविष्य जहां हर बच्चे को सीखने, बढ़ने और सफल होने का अवसर मिले।',
       },
     },
-
+    
     // Our Values
     values: {
       sectionTitle: 'हमारे मूल्य',
@@ -187,7 +184,7 @@ export const aboutTranslations = {
         text: 'अल्पकालिक सुधारों पर दीर्घकालिक प्रभाव।',
       },
     },
-
+    
     // How We Are Different
     different: {
       sectionTitle: 'हम कैसे अलग हैं',
@@ -198,7 +195,7 @@ export const aboutTranslations = {
         'शिक्षा + जागरूकता एक साथ',
       ],
     },
-
+    
     // Team Snapshot
     team: {
       sectionTitle: 'टीम और समुदाय स्नैपशॉट',
@@ -217,7 +214,7 @@ export const aboutTranslations = {
         },
       ],
     },
-
+    
     // CTA Section
     cta: {
       text: 'संभव की यात्रा का हिस्सा बनें।',
@@ -225,30 +222,27 @@ export const aboutTranslations = {
       supportButton: 'हमारे काम का समर्थन करें',
     },
   },
-
+  
   es: {
     // Page Hero
     hero: {
       eyebrow: 'Nuestra Historia',
-      heading: 'Sobre LAKHIL RAJ WELFARE FOUNDATION',
-      subtext:
-        'Un viaje arraigado en la esperanza, la educación y el cambio impulsado por la comunidad.',
+      heading: 'Sobre Sambhav',
+      subtext: 'Un viaje arraigado en la esperanza, la educación y el cambio impulsado por la comunidad.',
     },
-
+    
     // Our Story
     story: {
-      paragraph:
-        'LAKHIL RAJ WELFARE FOUNDATION nació de una creencia simple: que el cambio es posible cuando las comunidades se unen. Lo que comenzó como pequeños esfuerzos para apoyar a los estudiantes ha crecido hasta convertirse en una misión para empoderar a niños, familias y pueblos a través de la educación, la conciencia y las habilidades digitales.',
+      paragraph: 'Sambhav nació de una creencia simple: que el cambio es posible cuando las comunidades se unen. Lo que comenzó como pequeños esfuerzos para apoyar a los estudiantes ha crecido hasta convertirse en una misión para empoderar a niños, familias y pueblos a través de la educación, la conciencia y las habilidades digitales.',
     },
-
+    
     // Journey Timeline
     journey: {
       sectionTitle: 'Nuestro Viaje',
       milestones: [
         {
           year: '2020',
-          description:
-            'LAKHIL RAJ WELFARE FOUNDATION comenzó con iniciativas de aprendizaje basadas en la comunidad.',
+          description: 'Sambhav comenzó con iniciativas de aprendizaje basadas en la comunidad.',
         },
         {
           year: '2021',
@@ -264,10 +258,10 @@ export const aboutTranslations = {
         },
       ],
     },
-
-    // Why LAKHIL RAJ WELFARE FOUNDATION Exists
+    
+    // Why Sambhav Exists
     whyExists: {
-      sectionTitle: 'Por Qué Existe LAKHIL RAJ WELFARE FOUNDATION',
+      sectionTitle: 'Por Qué Existe Sambhav',
       problem: {
         title: 'El Desafío',
         text: 'Acceso limitado a educación de calidad, orientación y conciencia digital para muchos niños.',
@@ -281,7 +275,7 @@ export const aboutTranslations = {
         text: 'Un futuro donde cada niño tenga la oportunidad de aprender, crecer y tener éxito.',
       },
     },
-
+    
     // Our Values
     values: {
       sectionTitle: 'Nuestros Valores',
@@ -302,7 +296,7 @@ export const aboutTranslations = {
         text: 'Impacto a largo plazo sobre soluciones a corto plazo.',
       },
     },
-
+    
     // How We Are Different
     different: {
       sectionTitle: 'Cómo Somos Diferentes',
@@ -313,7 +307,7 @@ export const aboutTranslations = {
         'Educación + conciencia juntas',
       ],
     },
-
+    
     // Team Snapshot
     team: {
       sectionTitle: 'Equipo e Instantánea de la Comunidad',
@@ -332,72 +326,68 @@ export const aboutTranslations = {
         },
       ],
     },
-
+    
     // CTA Section
     cta: {
-      text: 'Sé parte del viaje de LAKHIL RAJ WELFARE FOUNDATION.',
+      text: 'Sé parte del viaje de Sambhav.',
       volunteerButton: 'Únete como Voluntario',
       supportButton: 'Apoya Nuestro Trabajo',
     },
   },
-
+  
   fr: {
     // Page Hero
     hero: {
       eyebrow: 'Notre Histoire',
-      heading: 'À Propos de LAKHIL RAJ WELFARE FOUNDATION',
-      subtext: "Un voyage enraciné dans l'espoir, l'éducation et le changement communautaire.",
+      heading: 'À Propos de Sambhav',
+      subtext: 'Un voyage enraciné dans l\'espoir, l\'éducation et le changement communautaire.',
     },
-
+    
     // Our Story
     story: {
-      paragraph:
-        "LAKHIL RAJ WELFARE FOUNDATION est né d'une croyance simple — que le changement est possible lorsque les communautés se rassemblent. Ce qui a commencé comme de petits efforts pour soutenir les étudiants s'est transformé en une mission pour autonomiser les enfants, les familles et les villages par l'éducation, la sensibilisation et les compétences numériques.",
+      paragraph: 'Sambhav est né d\'une croyance simple — que le changement est possible lorsque les communautés se rassemblent. Ce qui a commencé comme de petits efforts pour soutenir les étudiants s\'est transformé en une mission pour autonomiser les enfants, les familles et les villages par l\'éducation, la sensibilisation et les compétences numériques.',
     },
-
+    
     // Journey Timeline
     journey: {
       sectionTitle: 'Notre Parcours',
       milestones: [
         {
           year: '2020',
-          description:
-            "LAKHIL RAJ WELFARE FOUNDATION a commencé avec des initiatives d'apprentissage communautaire.",
+          description: 'Sambhav a commencé avec des initiatives d\'apprentissage communautaire.',
         },
         {
           year: '2021',
-          description: "A commencé à travailler avec des élèves d'écoles publiques.",
+          description: 'A commencé à travailler avec des élèves d\'écoles publiques.',
         },
         {
           year: '2022',
-          description:
-            "A introduit l'éducation numérique et des sessions d'orientation professionnelle.",
+          description: 'A introduit l\'éducation numérique et des sessions d\'orientation professionnelle.',
         },
         {
           year: '2023',
-          description:
-            "S'est étendu aux programmes de sécurité numérique et de sensibilisation environnementale.",
+          description: 'S\'est étendu aux programmes de sécurité numérique et de sensibilisation environnementale.',
         },
       ],
     },
-
-    // Why LAKHIL RAJ WELFARE FOUNDATION Exists
+    
+    // Why Sambhav Exists
     whyExists: {
-      sectionTitle: 'Pourquoi LAKHIL RAJ WELFARE FOUNDATION Existe',
+      sectionTitle: 'Pourquoi Sambhav Existe',
       problem: {
         title: 'Le Défi',
-        text: "Accès limité à une éducation de qualité, à l'orientation et à la sensibilisation numérique pour de nombreux enfants.",
+        text: 'Accès limité à une éducation de qualité, à l\'orientation et à la sensibilisation numérique pour de nombreux enfants.',
       },
       solution: {
         title: 'Notre Approche',
-        text: "Programmes communautaires axés sur l'éducation, les compétences et la sensibilisation.",
+        text: 'Programmes communautaires axés sur l\'éducation, les compétences et la sensibilisation.',
       },
       vision: {
         title: 'Notre Vision',
-        text: "Un avenir où chaque enfant a l'opportunité d'apprendre, de grandir et de réussir.",
+        text: 'Un avenir où chaque enfant a l\'opportunité d\'apprendre, de grandir et de réussir.',
       },
     },
-
+    
     // Our Values
     values: {
       sectionTitle: 'Nos Valeurs',
@@ -418,7 +408,7 @@ export const aboutTranslations = {
         text: 'Impact à long terme plutôt que solutions à court terme.',
       },
     },
-
+    
     // How We Are Different
     different: {
       sectionTitle: 'Comment Nous Sommes Différents',
@@ -429,7 +419,7 @@ export const aboutTranslations = {
         'Éducation + sensibilisation ensemble',
       ],
     },
-
+    
     // Team Snapshot
     team: {
       sectionTitle: 'Équipe et Aperçu de la Communauté',
@@ -440,7 +430,7 @@ export const aboutTranslations = {
         },
         {
           role: 'Éducateur Communautaire',
-          description: "Apporter l'apprentissage aux communautés locales",
+          description: 'Apporter l\'apprentissage aux communautés locales',
         },
         {
           role: 'Coordinateur de Programme',
@@ -448,37 +438,35 @@ export const aboutTranslations = {
         },
       ],
     },
-
+    
     // CTA Section
     cta: {
-      text: 'Faites partie du voyage de LAKHIL RAJ WELFARE FOUNDATION.',
+      text: 'Faites partie du voyage de Sambhav.',
       volunteerButton: 'Rejoindre comme Bénévole',
       supportButton: 'Soutenir Notre Travail',
     },
   },
-
+  
   de: {
     // Page Hero
     hero: {
       eyebrow: 'Unsere Geschichte',
-      heading: 'Über LAKHIL RAJ WELFARE FOUNDATION',
+      heading: 'Über Sambhav',
       subtext: 'Eine Reise, die in Hoffnung, Bildung und gemeinschaftlichem Wandel verwurzelt ist.',
     },
-
+    
     // Our Story
     story: {
-      paragraph:
-        'LAKHIL RAJ WELFARE FOUNDATION wurde aus einer einfachen Überzeugung geboren — dass Veränderung möglich ist, wenn Gemeinschaften zusammenkommen. Was als kleine Bemühungen zur Unterstützung von Schülern begann, ist zu einer Mission gewachsen, Kinder, Familien und Dörfer durch Bildung, Bewusstsein und digitale Fähigkeiten zu stärken.',
+      paragraph: 'Sambhav wurde aus einer einfachen Überzeugung geboren — dass Veränderung möglich ist, wenn Gemeinschaften zusammenkommen. Was als kleine Bemühungen zur Unterstützung von Schülern begann, ist zu einer Mission gewachsen, Kinder, Familien und Dörfer durch Bildung, Bewusstsein und digitale Fähigkeiten zu stärken.',
     },
-
+    
     // Journey Timeline
     journey: {
       sectionTitle: 'Unsere Reise',
       milestones: [
         {
           year: '2020',
-          description:
-            'LAKHIL RAJ WELFARE FOUNDATION begann mit gemeinschaftsbasierten Lerninitiativen.',
+          description: 'Sambhav begann mit gemeinschaftsbasierten Lerninitiativen.',
         },
         {
           year: '2021',
@@ -494,10 +482,10 @@ export const aboutTranslations = {
         },
       ],
     },
-
-    // Why LAKHIL RAJ WELFARE FOUNDATION Exists
+    
+    // Why Sambhav Exists
     whyExists: {
-      sectionTitle: 'Warum LAKHIL RAJ WELFARE FOUNDATION Existiert',
+      sectionTitle: 'Warum Sambhav Existiert',
       problem: {
         title: 'Die Herausforderung',
         text: 'Begrenzter Zugang zu qualitativ hochwertiger Bildung, Beratung und digitalem Bewusstsein für viele Kinder.',
@@ -511,7 +499,7 @@ export const aboutTranslations = {
         text: 'Eine Zukunft, in der jedes Kind die Möglichkeit hat, zu lernen, zu wachsen und erfolgreich zu sein.',
       },
     },
-
+    
     // Our Values
     values: {
       sectionTitle: 'Unsere Werte',
@@ -532,7 +520,7 @@ export const aboutTranslations = {
         text: 'Langfristige Wirkung statt kurzfristige Lösungen.',
       },
     },
-
+    
     // How We Are Different
     different: {
       sectionTitle: 'Was Uns Unterscheidet',
@@ -543,7 +531,7 @@ export const aboutTranslations = {
         'Bildung + Bewusstsein zusammen',
       ],
     },
-
+    
     // Team Snapshot
     team: {
       sectionTitle: 'Team- und Gemeinschaftsübersicht',
@@ -562,38 +550,35 @@ export const aboutTranslations = {
         },
       ],
     },
-
+    
     // CTA Section
     cta: {
-      text: 'Seien Sie Teil von LAKHIL RAJ WELFARE FOUNDATIONs Reise.',
+      text: 'Seien Sie Teil von Sambhavs Reise.',
       volunteerButton: 'Als Freiwilliger Beitreten',
       supportButton: 'Unsere Arbeit Unterstützen',
     },
   },
-
+  
   pt: {
     // Page Hero
     hero: {
       eyebrow: 'Nossa História',
-      heading: 'Sobre LAKHIL RAJ WELFARE FOUNDATION',
-      subtext:
-        'Uma jornada enraizada na esperança, educação e mudança impulsionada pela comunidade.',
+      heading: 'Sobre Sambhav',
+      subtext: 'Uma jornada enraizada na esperança, educação e mudança impulsionada pela comunidade.',
     },
-
+    
     // Our Story
     story: {
-      paragraph:
-        'LAKHIL RAJ WELFARE FOUNDATION nasceu de uma crença simples — que a mudança é possível quando as comunidades se unem. O que começou como pequenos esforços para apoiar estudantes cresceu para uma missão de capacitar crianças, famílias e vilas através da educação, conscientização e habilidades digitais.',
+      paragraph: 'Sambhav nasceu de uma crença simples — que a mudança é possível quando as comunidades se unem. O que começou como pequenos esforços para apoiar estudantes cresceu para uma missão de capacitar crianças, famílias e vilas através da educação, conscientização e habilidades digitais.',
     },
-
+    
     // Journey Timeline
     journey: {
       sectionTitle: 'Nossa Jornada',
       milestones: [
         {
           year: '2020',
-          description:
-            'LAKHIL RAJ WELFARE FOUNDATION começou com iniciativas de aprendizado baseadas na comunidade.',
+          description: 'Sambhav começou com iniciativas de aprendizado baseadas na comunidade.',
         },
         {
           year: '2021',
@@ -609,10 +594,10 @@ export const aboutTranslations = {
         },
       ],
     },
-
-    // Why LAKHIL RAJ WELFARE FOUNDATION Exists
+    
+    // Why Sambhav Exists
     whyExists: {
-      sectionTitle: 'Por Que LAKHIL RAJ WELFARE FOUNDATION Existe',
+      sectionTitle: 'Por Que Sambhav Existe',
       problem: {
         title: 'O Desafio',
         text: 'Acesso limitado à educação de qualidade, orientação e conscientização digital para muitas crianças.',
@@ -626,7 +611,7 @@ export const aboutTranslations = {
         text: 'Um futuro onde cada criança tenha a oportunidade de aprender, crescer e ter sucesso.',
       },
     },
-
+    
     // Our Values
     values: {
       sectionTitle: 'Nossos Valores',
@@ -647,7 +632,7 @@ export const aboutTranslations = {
         text: 'Impacto a longo prazo em vez de soluções a curto prazo.',
       },
     },
-
+    
     // How We Are Different
     different: {
       sectionTitle: 'Como Somos Diferentes',
@@ -658,7 +643,7 @@ export const aboutTranslations = {
         'Educação + conscientização juntas',
       ],
     },
-
+    
     // Team Snapshot
     team: {
       sectionTitle: 'Equipe e Panorama da Comunidade',
@@ -677,36 +662,35 @@ export const aboutTranslations = {
         },
       ],
     },
-
+    
     // CTA Section
     cta: {
-      text: 'Faça parte da jornada de LAKHIL RAJ WELFARE FOUNDATION.',
+      text: 'Faça parte da jornada de Sambhav.',
       volunteerButton: 'Junte-se como Voluntário',
       supportButton: 'Apoie Nosso Trabalho',
     },
   },
-
+  
   zh: {
     // Page Hero
     hero: {
       eyebrow: '我们的故事',
-      heading: '关于LAKHIL RAJ WELFARE FOUNDATION',
+      heading: '关于Sambhav',
       subtext: '一段植根于希望、教育和社区驱动变革的旅程。',
     },
-
+    
     // Our Story
     story: {
-      paragraph:
-        'LAKHIL RAJ WELFARE FOUNDATION诞生于一个简单的信念——当社区团结在一起时，变革是可能的。从最初支持学生的小努力开始，现在已经成长为通过教育、意识和数字技能赋能儿童、家庭和村庄的使命。',
+      paragraph: 'Sambhav诞生于一个简单的信念——当社区团结在一起时，变革是可能的。从最初支持学生的小努力开始，现在已经成长为通过教育、意识和数字技能赋能儿童、家庭和村庄的使命。',
     },
-
+    
     // Journey Timeline
     journey: {
       sectionTitle: '我们的旅程',
       milestones: [
         {
           year: '2020',
-          description: 'LAKHIL RAJ WELFARE FOUNDATION以社区为基础的学习倡议开始。',
+          description: 'Sambhav以社区为基础的学习倡议开始。',
         },
         {
           year: '2021',
@@ -722,10 +706,10 @@ export const aboutTranslations = {
         },
       ],
     },
-
-    // Why LAKHIL RAJ WELFARE FOUNDATION Exists
+    
+    // Why Sambhav Exists
     whyExists: {
-      sectionTitle: 'LAKHIL RAJ WELFARE FOUNDATION存在的原因',
+      sectionTitle: 'Sambhav存在的原因',
       problem: {
         title: '挑战',
         text: '许多儿童获得优质教育、指导和数字意识的机会有限。',
@@ -739,7 +723,7 @@ export const aboutTranslations = {
         text: '一个每个孩子都有机会学习、成长和成功的未来。',
       },
     },
-
+    
     // Our Values
     values: {
       sectionTitle: '我们的价值观',
@@ -760,13 +744,18 @@ export const aboutTranslations = {
         text: '长期影响而非短期解决方案。',
       },
     },
-
+    
     // How We Are Different
     different: {
       sectionTitle: '我们的不同之处',
-      points: ['基层参与', '志愿者驱动模式', '专注于公立学校', '教育+意识结合'],
+      points: [
+        '基层参与',
+        '志愿者驱动模式',
+        '专注于公立学校',
+        '教育+意识结合',
+      ],
     },
-
+    
     // Team Snapshot
     team: {
       sectionTitle: '团队与社区概览',
@@ -785,10 +774,10 @@ export const aboutTranslations = {
         },
       ],
     },
-
+    
     // CTA Section
     cta: {
-      text: '成为LAKHIL RAJ WELFARE FOUNDATION旅程的一部分。',
+      text: '成为Sambhav旅程的一部分。',
       volunteerButton: '加入志愿者',
       supportButton: '支持我们的工作',
     },
