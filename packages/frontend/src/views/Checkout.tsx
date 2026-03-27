@@ -1,5 +1,4 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -31,29 +30,22 @@ interface Address {
 
 export default function Checkout() {
   const { language } = useThemeLanguage();
-  const { isAuthenticated, user, isLoading } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const { addOrder } = useStoreData();
   const t = (key: string) => cartTranslations[key]?.[language] || key;
 
-  // Redirect if not authenticated or if admin
+  // Redirect if not authenticated
   useEffect(() => {
-    if (!isLoading) {
-      if (!isAuthenticated) {
-        window.location.href = '/login';
-      } else if (user?.isAdmin) {
-        // Admins should not access customer checkout
-        window.location.href = '/admin';
-      }
+    if (!isAuthenticated) {
+      window.location.href = '/login';
     }
-  }, [isAuthenticated, isLoading, user]);
+  }, [isAuthenticated]);
 
   const [step, setStep] = useState(1);
   const [showAddressForm, setShowAddressForm] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
-  const [selectedPayment, setSelectedPayment] = useState<'upi' | 'card' | 'netbanking' | 'cod'>(
-    'upi'
-  );
-
+  const [selectedPayment, setSelectedPayment] = useState<'upi' | 'card' | 'netbanking' | 'cod'>('upi');
+  
   const [newAddress, setNewAddress] = useState<Address>({
     name: '',
     phone: '',
@@ -61,14 +53,14 @@ export default function Checkout() {
     city: '',
     state: '',
     pincode: '',
-    type: 'home',
+    type: 'home'
   });
 
   const [paymentDetails, setPaymentDetails] = useState({
     upiId: '',
     cardNumber: '',
     expiry: '',
-    cvv: '',
+    cvv: ''
   });
 
   const items: CheckoutItem[] = [
@@ -78,8 +70,7 @@ export default function Checkout() {
       variant: 'Medium | Natural',
       price: 450,
       quantity: 1,
-      image:
-        'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
       id: '2',
@@ -87,9 +78,8 @@ export default function Checkout() {
       variant: 'Small | Brown',
       price: 550,
       quantity: 1,
-      image:
-        'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR0ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    },
+      image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR0ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080'
+    }
   ];
 
   const savedAddresses: Address[] = [
@@ -100,8 +90,8 @@ export default function Checkout() {
       city: 'Bhagalpur',
       state: 'Bihar',
       pincode: '813210',
-      type: 'home',
-    },
+      type: 'home'
+    }
   ];
 
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -118,11 +108,11 @@ export default function Checkout() {
 
   const handlePlaceOrder = () => {
     if (!selectedAddress || !user) return;
-
+    
     // Generate order ID
     const orderNumber = `ORD-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
     const orderId = `order_${Date.now()}`;
-
+    
     // Create order
     const newOrder = {
       id: orderId,
@@ -136,30 +126,25 @@ export default function Checkout() {
         variant: item.variant,
         price: item.price,
         quantity: item.quantity,
-        image: item.image,
+        image: item.image
       })),
       subtotal: total,
       shipping: total >= 500 ? 0 : 50,
       total: total >= 500 ? total : total + 50,
       status: 'pending' as const,
-      paymentMethod:
-        selectedPayment === 'upi'
-          ? 'UPI'
-          : selectedPayment === 'card'
-            ? 'Credit/Debit Card'
-            : selectedPayment === 'netbanking'
-              ? 'Net Banking'
-              : 'Cash on Delivery',
+      paymentMethod: selectedPayment === 'upi' ? 'UPI' : 
+                    selectedPayment === 'card' ? 'Credit/Debit Card' :
+                    selectedPayment === 'netbanking' ? 'Net Banking' : 'Cash on Delivery',
       shippingAddress: selectedAddress,
       createdAt: new Date().toISOString(),
     };
-
+    
     // Save order to context
     addOrder(newOrder);
-
+    
     // Store order number in sessionStorage for order confirmation page
     sessionStorage.setItem('latestOrderNumber', orderNumber);
-
+    
     // Navigate to order confirmation
     window.location.href = '/order-confirmation';
   };
@@ -167,7 +152,7 @@ export default function Checkout() {
   return (
     <>
       <StoreNavbar cartCount={items.length} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] py-8 px-4 pb-24 lg:pb-8">
         <div className="max-w-[1400px] mx-auto">
           {/* Title */}
@@ -178,12 +163,8 @@ export default function Checkout() {
           {/* Stepper */}
           <div className="flex items-center justify-center mb-8">
             <div className="flex items-center gap-2">
-              <div
-                className={`flex items-center gap-2 ${step >= 1 ? 'text-[#7A4A2E] dark:text-[#4F7C6A]' : 'text-[#6B6B6B] dark:text-[#9CA3AF]'}`}
-              >
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-bold ${step >= 1 ? 'bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white' : 'bg-[#E5E5E5] dark:bg-[#3A3A3A]'}`}
-                >
+              <div className={`flex items-center gap-2 ${step >= 1 ? 'text-[#7A4A2E] dark:text-[#4F7C6A]' : 'text-[#6B6B6B] dark:text-[#9CA3AF]'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-bold ${step >= 1 ? 'bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white' : 'bg-[#E5E5E5] dark:bg-[#3A3A3A]'}`}>
                   {step > 1 ? <Check className="w-4 h-4" /> : '1'}
                 </div>
                 <span className="text-[13px] font-semibold font-['Inter',sans-serif] hidden sm:inline">
@@ -191,12 +172,8 @@ export default function Checkout() {
                 </span>
               </div>
               <ChevronRight className="w-4 h-4 text-[#6B6B6B] dark:text-[#9CA3AF]" />
-              <div
-                className={`flex items-center gap-2 ${step >= 2 ? 'text-[#7A4A2E] dark:text-[#4F7C6A]' : 'text-[#6B6B6B] dark:text-[#9CA3AF]'}`}
-              >
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-bold ${step >= 2 ? 'bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white' : 'bg-[#E5E5E5] dark:bg-[#3A3A3A]'}`}
-                >
+              <div className={`flex items-center gap-2 ${step >= 2 ? 'text-[#7A4A2E] dark:text-[#4F7C6A]' : 'text-[#6B6B6B] dark:text-[#9CA3AF]'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-bold ${step >= 2 ? 'bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white' : 'bg-[#E5E5E5] dark:bg-[#3A3A3A]'}`}>
                   {step > 2 ? <Check className="w-4 h-4" /> : '2'}
                 </div>
                 <span className="text-[13px] font-semibold font-['Inter',sans-serif] hidden sm:inline">
@@ -204,12 +181,8 @@ export default function Checkout() {
                 </span>
               </div>
               <ChevronRight className="w-4 h-4 text-[#6B6B6B] dark:text-[#9CA3AF]" />
-              <div
-                className={`flex items-center gap-2 ${step >= 3 ? 'text-[#7A4A2E] dark:text-[#4F7C6A]' : 'text-[#6B6B6B] dark:text-[#9CA3AF]'}`}
-              >
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-bold ${step >= 3 ? 'bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white' : 'bg-[#E5E5E5] dark:bg-[#3A3A3A]'}`}
-                >
+              <div className={`flex items-center gap-2 ${step >= 3 ? 'text-[#7A4A2E] dark:text-[#4F7C6A]' : 'text-[#6B6B6B] dark:text-[#9CA3AF]'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[13px] font-bold ${step >= 3 ? 'bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white' : 'bg-[#E5E5E5] dark:bg-[#3A3A3A]'}`}>
                   3
                 </div>
                 <span className="text-[13px] font-semibold font-['Inter',sans-serif] hidden sm:inline">
@@ -237,10 +210,8 @@ export default function Checkout() {
                             {address.name}
                           </p>
                           <p className="text-[13px] text-[#6B6B6B] dark:text-[#9CA3AF] font-['Inter',sans-serif]">
-                            {address.address}
-                            <br />
-                            {address.city}, {address.state} – {address.pincode}
-                            <br />
+                            {address.address}<br />
+                            {address.city}, {address.state} – {address.pincode}<br />
                             📞 {address.phone}
                           </p>
                         </div>
@@ -292,7 +263,7 @@ export default function Checkout() {
                           <input
                             type="text"
                             value={newAddress.name}
-                            onChange={e => setNewAddress({ ...newAddress, name: e.target.value })}
+                            onChange={(e) => setNewAddress({ ...newAddress, name: e.target.value })}
                             className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                           />
                         </div>
@@ -303,7 +274,7 @@ export default function Checkout() {
                           <input
                             type="tel"
                             value={newAddress.phone}
-                            onChange={e => setNewAddress({ ...newAddress, phone: e.target.value })}
+                            onChange={(e) => setNewAddress({ ...newAddress, phone: e.target.value })}
                             className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                           />
                         </div>
@@ -314,9 +285,7 @@ export default function Checkout() {
                           <input
                             type="text"
                             value={newAddress.pincode}
-                            onChange={e =>
-                              setNewAddress({ ...newAddress, pincode: e.target.value })
-                            }
+                            onChange={(e) => setNewAddress({ ...newAddress, pincode: e.target.value })}
                             className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                           />
                         </div>
@@ -326,9 +295,7 @@ export default function Checkout() {
                           </label>
                           <textarea
                             value={newAddress.address}
-                            onChange={e =>
-                              setNewAddress({ ...newAddress, address: e.target.value })
-                            }
+                            onChange={(e) => setNewAddress({ ...newAddress, address: e.target.value })}
                             rows={2}
                             className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                           />
@@ -340,7 +307,7 @@ export default function Checkout() {
                           <input
                             type="text"
                             value={newAddress.city}
-                            onChange={e => setNewAddress({ ...newAddress, city: e.target.value })}
+                            onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
                             className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                           />
                         </div>
@@ -351,7 +318,7 @@ export default function Checkout() {
                           <input
                             type="text"
                             value={newAddress.state}
-                            onChange={e => setNewAddress({ ...newAddress, state: e.target.value })}
+                            onChange={(e) => setNewAddress({ ...newAddress, state: e.target.value })}
                             className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                           />
                         </div>
@@ -419,16 +386,12 @@ export default function Checkout() {
                           : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
                       }`}
                     >
-                      <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          selectedPayment === 'upi'
-                            ? 'border-[#7A4A2E] dark:border-[#4F7C6A]'
-                            : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
-                        }`}
-                      >
-                        {selectedPayment === 'upi' && (
-                          <div className="w-3 h-3 rounded-full bg-[#7A4A2E] dark:bg-[#4F7C6A]" />
-                        )}
+                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                        selectedPayment === 'upi'
+                          ? 'border-[#7A4A2E] dark:border-[#4F7C6A]'
+                          : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
+                      }`}>
+                        {selectedPayment === 'upi' && <div className="w-3 h-3 rounded-full bg-[#7A4A2E] dark:bg-[#4F7C6A]" />}
                       </div>
                       <Smartphone className="w-5 h-5 text-[#7A4A2E] dark:text-[#4F7C6A]" />
                       <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif]">
@@ -444,16 +407,12 @@ export default function Checkout() {
                           : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
                       }`}
                     >
-                      <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          selectedPayment === 'card'
-                            ? 'border-[#7A4A2E] dark:border-[#4F7C6A]'
-                            : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
-                        }`}
-                      >
-                        {selectedPayment === 'card' && (
-                          <div className="w-3 h-3 rounded-full bg-[#7A4A2E] dark:bg-[#4F7C6A]" />
-                        )}
+                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                        selectedPayment === 'card'
+                          ? 'border-[#7A4A2E] dark:border-[#4F7C6A]'
+                          : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
+                      }`}>
+                        {selectedPayment === 'card' && <div className="w-3 h-3 rounded-full bg-[#7A4A2E] dark:bg-[#4F7C6A]" />}
                       </div>
                       <CreditCard className="w-5 h-5 text-[#7A4A2E] dark:text-[#4F7C6A]" />
                       <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif]">
@@ -469,16 +428,12 @@ export default function Checkout() {
                           : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
                       }`}
                     >
-                      <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          selectedPayment === 'netbanking'
-                            ? 'border-[#7A4A2E] dark:border-[#4F7C6A]'
-                            : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
-                        }`}
-                      >
-                        {selectedPayment === 'netbanking' && (
-                          <div className="w-3 h-3 rounded-full bg-[#7A4A2E] dark:bg-[#4F7C6A]" />
-                        )}
+                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                        selectedPayment === 'netbanking'
+                          ? 'border-[#7A4A2E] dark:border-[#4F7C6A]'
+                          : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
+                      }`}>
+                        {selectedPayment === 'netbanking' && <div className="w-3 h-3 rounded-full bg-[#7A4A2E] dark:bg-[#4F7C6A]" />}
                       </div>
                       <Building2 className="w-5 h-5 text-[#7A4A2E] dark:text-[#4F7C6A]" />
                       <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif]">
@@ -494,16 +449,12 @@ export default function Checkout() {
                           : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
                       }`}
                     >
-                      <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          selectedPayment === 'cod'
-                            ? 'border-[#7A4A2E] dark:border-[#4F7C6A]'
-                            : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
-                        }`}
-                      >
-                        {selectedPayment === 'cod' && (
-                          <div className="w-3 h-3 rounded-full bg-[#7A4A2E] dark:bg-[#4F7C6A]" />
-                        )}
+                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                        selectedPayment === 'cod'
+                          ? 'border-[#7A4A2E] dark:border-[#4F7C6A]'
+                          : 'border-[#E5E5E5] dark:border-[#3A3A3A]'
+                      }`}>
+                        {selectedPayment === 'cod' && <div className="w-3 h-3 rounded-full bg-[#7A4A2E] dark:bg-[#4F7C6A]" />}
                       </div>
                       <Banknote className="w-5 h-5 text-[#7A4A2E] dark:text-[#4F7C6A]" />
                       <span className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif]">
@@ -522,9 +473,7 @@ export default function Checkout() {
                         <input
                           type="text"
                           value={paymentDetails.upiId}
-                          onChange={e =>
-                            setPaymentDetails({ ...paymentDetails, upiId: e.target.value })
-                          }
+                          onChange={(e) => setPaymentDetails({ ...paymentDetails, upiId: e.target.value })}
                           placeholder="yourname@upi"
                           className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                         />
@@ -541,9 +490,7 @@ export default function Checkout() {
                         <input
                           type="text"
                           value={paymentDetails.cardNumber}
-                          onChange={e =>
-                            setPaymentDetails({ ...paymentDetails, cardNumber: e.target.value })
-                          }
+                          onChange={(e) => setPaymentDetails({ ...paymentDetails, cardNumber: e.target.value })}
                           placeholder="1234 5678 9012 3456"
                           className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                         />
@@ -556,9 +503,7 @@ export default function Checkout() {
                           <input
                             type="text"
                             value={paymentDetails.expiry}
-                            onChange={e =>
-                              setPaymentDetails({ ...paymentDetails, expiry: e.target.value })
-                            }
+                            onChange={(e) => setPaymentDetails({ ...paymentDetails, expiry: e.target.value })}
                             placeholder="MM/YY"
                             className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                           />
@@ -570,9 +515,7 @@ export default function Checkout() {
                           <input
                             type="text"
                             value={paymentDetails.cvv}
-                            onChange={e =>
-                              setPaymentDetails({ ...paymentDetails, cvv: e.target.value })
-                            }
+                            onChange={(e) => setPaymentDetails({ ...paymentDetails, cvv: e.target.value })}
                             placeholder="123"
                             maxLength={3}
                             className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
@@ -606,7 +549,7 @@ export default function Checkout() {
                       </h3>
                     </div>
                     <div className="space-y-3">
-                      {items.map(item => (
+                      {items.map((item) => (
                         <div key={item.id} className="flex gap-3">
                           <div className="w-16 h-16 flex-shrink-0">
                             <ImageWithFallback
@@ -645,12 +588,9 @@ export default function Checkout() {
                       </button>
                     </div>
                     <p className="text-[13px] text-[#6B6B6B] dark:text-[#9CA3AF] font-['Inter',sans-serif]">
-                      {selectedAddress.name}
-                      <br />
-                      {selectedAddress.address}
-                      <br />
-                      {selectedAddress.city}, {selectedAddress.state} – {selectedAddress.pincode}
-                      <br />
+                      {selectedAddress.name}<br />
+                      {selectedAddress.address}<br />
+                      {selectedAddress.city}, {selectedAddress.state} – {selectedAddress.pincode}<br />
                       📞 {selectedAddress.phone}
                     </p>
                   </div>
