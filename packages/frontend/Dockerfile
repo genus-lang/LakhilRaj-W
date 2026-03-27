@@ -13,6 +13,7 @@ RUN pnpm install --frozen-lockfile
 # Builder stage
 FROM base AS builder
 WORKDIR /app
+ENV BUILD_STANDALONE=true
 COPY . .
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY --from=dependencies /app/packages/frontend/node_modules ./packages/frontend/node_modules
