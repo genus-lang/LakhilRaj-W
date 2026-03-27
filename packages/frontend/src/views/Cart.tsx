@@ -1,8 +1,6 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
-import { useAuth } from '../contexts/AuthContext';
 import { cartTranslations } from '../translations/cartTranslations';
 import { StoreNavbar } from '../components/Store/StoreNavbar';
 import { StoreFooter } from '../components/Store/StoreFooter';
@@ -22,8 +20,7 @@ interface CartItem {
 
 export default function Cart() {
   const { language } = useThemeLanguage();
-  const { isAuthenticated } = useAuth();
-  const t = (key: any) => cartTranslations[key]?.[language] || key;
+  const t = (key: string) => cartTranslations[key]?.[language] || key;
 
   const [cartItems, setCartItems] = useState<CartItem[]>([
     {
@@ -34,8 +31,7 @@ export default function Cart() {
       price: 450,
       mrp: 650,
       quantity: 1,
-      image:
-        'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
       id: '2',
@@ -45,15 +41,16 @@ export default function Cart() {
       price: 550,
       mrp: 750,
       quantity: 1,
-      image:
-        'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    },
+      image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080'
+    }
   ]);
 
   const updateQuantity = (id: string, change: number) => {
     setCartItems(items =>
       items.map(item =>
-        item.id === id ? { ...item, quantity: Math.max(1, item.quantity + change) } : item
+        item.id === id
+          ? { ...item, quantity: Math.max(1, item.quantity + change) }
+          : item
       )
     );
   };
@@ -101,7 +98,7 @@ export default function Cart() {
   return (
     <>
       <StoreNavbar cartCount={cartItems.length} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] py-8 px-4">
         <div className="max-w-[1400px] mx-auto">
           {/* Title */}
@@ -115,7 +112,7 @@ export default function Cart() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Cart Items (Left - 70%) */}
             <div className="lg:col-span-2 space-y-4">
-              {cartItems.map(item => (
+              {cartItems.map((item) => (
                 <div
                   key={item.id}
                   className="bg-white dark:bg-[#1A1A1A] rounded-lg p-4 border border-[#E5E5E5] dark:border-[#3A3A3A]"
@@ -249,7 +246,7 @@ export default function Cart() {
                 </div>
 
                 <a
-                  href={isAuthenticated ? '/checkout' : '/login'}
+                  href="/checkout"
                   className="block w-full px-6 py-3.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[15px] text-center hover:shadow-lg transition-all font-['Inter',sans-serif]"
                 >
                   {t('cart.proceedToCheckout')}
@@ -288,7 +285,7 @@ export default function Cart() {
             </p>
           </div>
           <a
-            href={isAuthenticated ? '/checkout' : '/login'}
+            href="/checkout"
             className="px-6 py-3 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[14px] font-['Inter',sans-serif]"
           >
             {t('cart.proceedToCheckout')}
