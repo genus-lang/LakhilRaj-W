@@ -9,7 +9,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Travaillant dans les Écoles Publiques',
     de: 'Arbeit in öffentlichen Schulen',
     pt: 'Trabalhando em Escolas Públicas',
-    zh: '在公立学校工作',
+    zh: '在公立学校工作'
   },
   'trust.item2': {
     en: 'Volunteer-Driven NGO',
@@ -18,7 +18,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'ONG Dirigée par des Bénévoles',
     de: 'Freiwilligen-getriebene NGO',
     pt: 'ONG Impulsionada por Voluntários',
-    zh: '志愿者驱动的非政府组织',
+    zh: '志愿者驱动的非政府组织'
   },
   'trust.item3': {
     en: 'Grassroots Impact',
@@ -27,7 +27,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Impact Communautaire',
     de: 'Basiswirkung',
     pt: 'Impacto na Base',
-    zh: '基层影响',
+    zh: '基层影响'
   },
   'trust.item4': {
     en: 'Transparent & Community Focused',
@@ -36,10 +36,10 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Transparent et Axé sur la Communauté',
     de: 'Transparent & Gemeinschaftsorientiert',
     pt: 'Transparente e Focado na Comunidade',
-    zh: '透明且以社区为中心',
+    zh: '透明且以社区为中心'
   },
 
-  // About LAKHIL RAJ WELFARE FOUNDATION Section
+  // About Sambhav Section
   'about.heading': {
     en: 'Who We Are',
     hi: 'हम कौन हैं',
@@ -47,25 +47,25 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Qui Nous Sommes',
     de: 'Wer Wir Sind',
     pt: 'Quem Somos',
-    zh: '我们是谁',
+    zh: '我们是谁'
   },
   'about.para1': {
-    en: 'LAKHIL RAJ WELFARE FOUNDATION was started with a simple belief — that every child deserves access to education, guidance, and digital awareness.',
+    en: 'Sambhav was started with a simple belief — that every child deserves access to education, guidance, and digital awareness.',
     hi: 'संभव की शुरुआत एक सरल विश्वास के साथ हुई — कि हर बच्चे को शिक्षा, मार्गदर्शन और डिजिटल जागरूकता तक पहुंच का अधिकार है।',
-    es: 'LAKHIL RAJ WELFARE FOUNDATION comenzó con una creencia simple: que cada niño merece acceso a educación, orientación y conciencia digital.',
-    fr: "LAKHIL RAJ WELFARE FOUNDATION a été créé avec une croyance simple : chaque enfant mérite l'accès à l'éducation, à l'orientation et à la sensibilisation numérique.",
-    de: 'LAKHIL RAJ WELFARE FOUNDATION wurde mit einer einfachen Überzeugung gegründet – dass jedes Kind Zugang zu Bildung, Orientierung und digitaler Bewusstheit verdient.',
-    pt: 'LAKHIL RAJ WELFARE FOUNDATION foi iniciado com uma crença simples — que toda criança merece acesso à educação, orientação e consciência digital.',
-    zh: 'LAKHIL RAJ WELFARE FOUNDATION始于一个简单的信念——每个孩子都应该获得教育、指导和数字意识。',
+    es: 'Sambhav comenzó con una creencia simple: que cada niño merece acceso a educación, orientación y conciencia digital.',
+    fr: 'Sambhav a été créé avec une croyance simple : chaque enfant mérite l\'accès à l\'éducation, à l\'orientation et à la sensibilisation numérique.',
+    de: 'Sambhav wurde mit einer einfachen Überzeugung gegründet – dass jedes Kind Zugang zu Bildung, Orientierung und digitaler Bewusstheit verdient.',
+    pt: 'Sambhav foi iniciado com uma crença simples — que toda criança merece acesso à educação, orientação e consciência digital.',
+    zh: 'Sambhav始于一个简单的信念——每个孩子都应该获得教育、指导和数字意识。'
   },
   'about.para2': {
     en: 'We work closely with government schools and village communities to bridge gaps caused by lack of resources and guidance.',
     hi: 'हम सरकारी स्कूलों और गांव समुदायों के साथ मिलकर संसाधनों और मार्गदर्शन की कमी से उत्पन्न अंतराल को पाटने के लिए काम करते हैं।',
     es: 'Trabajamos en estrecha colaboración con escuelas públicas y comunidades rurales para cerrar brechas causadas por falta de recursos y orientación.',
-    fr: "Nous travaillons en étroite collaboration avec les écoles publiques et les communautés villageoises pour combler les lacunes causées par le manque de ressources et d'orientation.",
+    fr: 'Nous travaillons en étroite collaboration avec les écoles publiques et les communautés villageoises pour combler les lacunes causées par le manque de ressources et d\'orientation.',
     de: 'Wir arbeiten eng mit öffentlichen Schulen und Dorfgemeinschaften zusammen, um Lücken zu schließen, die durch Mangel an Ressourcen und Orientierung entstehen.',
     pt: 'Trabalhamos em estreita colaboração com escolas públicas e comunidades rurais para preencher lacunas causadas pela falta de recursos e orientação.',
-    zh: '我们与公立学校和乡村社区密切合作，弥合因缺乏资源和指导造成的差距。',
+    zh: '我们与公立学校和乡村社区密切合作，弥合因缺乏资源和指导造成的差距。'
   },
   'about.highlight1': {
     en: 'Community-first approach',
@@ -74,7 +74,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Approche communautaire',
     de: 'Gemeinschaftsorientierter Ansatz',
     pt: 'Abordagem focada na comunidade',
-    zh: '以社区为先的方法',
+    zh: '以社区为先的方法'
   },
   'about.highlight2': {
     en: 'Volunteer-led initiatives',
@@ -83,16 +83,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Initiatives menées par des bénévoles',
     de: 'Von Freiwilligen geführte Initiativen',
     pt: 'Iniciativas lideradas por voluntários',
-    zh: '志愿者主导的倡议',
+    zh: '志愿者主导的倡议'
   },
   'about.highlight3': {
     en: 'Focus on long-term impact',
     hi: 'दीर्घकालिक प्रभाव पर ध्यान',
     es: 'Enfoque en impacto a largo plazo',
-    fr: "Focus sur l'impact à long terme",
+    fr: 'Focus sur l\'impact à long terme',
     de: 'Fokus auf langfristige Wirkung',
     pt: 'Foco no impacto a longo prazo',
-    zh: '关注长期影响',
+    zh: '关注长期影响'
   },
   'about.cta': {
     en: 'Learn More About Us',
@@ -101,7 +101,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'En Savoir Plus Sur Nous',
     de: 'Mehr Über Uns Erfahren',
     pt: 'Saiba Mais Sobre Nós',
-    zh: '了解更多关于我们',
+    zh: '了解更多关于我们'
   },
 
   // Problem Section
@@ -112,7 +112,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Le Problème Que Nous Résolvons',
     de: 'Das Problem, Das Wir Lösen',
     pt: 'O Problema Que Estamos Resolvendo',
-    zh: '我们正在解决的问题',
+    zh: '我们正在解决的问题'
   },
   'problem.card1.title': {
     en: 'Lack of Digital Literacy',
@@ -121,25 +121,25 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Manque de Littératie Numérique',
     de: 'Mangel an Digitaler Kompetenz',
     pt: 'Falta de Alfabetização Digital',
-    zh: '缺乏数字素养',
+    zh: '缺乏数字素养'
   },
   'problem.card1.desc': {
     en: 'Many students in rural areas have never touched a computer or used the internet effectively.',
     hi: 'ग्रामीण क्षेत्रों में कई छात्रों ने कभी कंप्यूटर नहीं छुआ या इंटरनेट का प्रभावी उपयोग नहीं किया है।',
     es: 'Muchos estudiantes en áreas rurales nunca han tocado una computadora o usado internet de manera efectiva.',
-    fr: "De nombreux étudiants en zones rurales n'ont jamais touché un ordinateur ou utilisé Internet efficacement.",
+    fr: 'De nombreux étudiants en zones rurales n\'ont jamais touché un ordinateur ou utilisé Internet efficacement.',
     de: 'Viele Schüler in ländlichen Gebieten haben noch nie einen Computer berührt oder das Internet effektiv genutzt.',
     pt: 'Muitos estudantes em áreas rurais nunca tocaram em um computador ou usaram a internet de forma eficaz.',
-    zh: '农村地区的许多学生从未接触过计算机或有效使用过互联网。',
+    zh: '农村地区的许多学生从未接触过计算机或有效使用过互联网。'
   },
   'problem.card2.title': {
     en: 'No Career Guidance',
     hi: 'करियर मार्गदर्शन का अभाव',
     es: 'Sin Orientación Profesional',
-    fr: "Pas d'Orientation Professionnelle",
+    fr: 'Pas d\'Orientation Professionnelle',
     de: 'Keine Karriereberatung',
     pt: 'Sem Orientação de Carreira',
-    zh: '没有职业指导',
+    zh: '没有职业指导'
   },
   'problem.card2.desc': {
     en: 'Students are unaware of career paths, exams, and opportunities beyond their immediate surroundings.',
@@ -148,7 +148,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Les étudiants ne connaissent pas les parcours professionnels, les examens et les opportunités au-delà de leur environnement immédiat.',
     de: 'Schüler sind sich der Karrierewege, Prüfungen und Möglichkeiten jenseits ihrer unmittelbaren Umgebung nicht bewusst.',
     pt: 'Os estudantes desconhecem os caminhos de carreira, exames e oportunidades além de seu entorno imediato.',
-    zh: '学生不了解职业道路、考试和超出他们周围环境的机会。',
+    zh: '学生不了解职业道路、考试和超出他们周围环境的机会。'
   },
   'problem.card3.title': {
     en: 'Cyber Safety Risks',
@@ -157,16 +157,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Risques de Sécurité Cyber',
     de: 'Cybersicherheitsrisiken',
     pt: 'Riscos de Segurança Cibernética',
-    zh: '网络安全风险',
+    zh: '网络安全风险'
   },
   'problem.card3.desc': {
     en: 'With increasing internet access, there is no awareness about online fraud, privacy, and safe browsing.',
     hi: 'बढ़ती इंटरनेट पहुंच के साथ, ऑनलाइन धोखाधड़ी, गोपनीयता और सुरक्षित ब्राउज़िंग के बारे में कोई जागरूकता नहीं है।',
     es: 'Con el creciente acceso a internet, no hay conciencia sobre fraude en línea, privacidad y navegación segura.',
-    fr: "Avec l'accès croissant à Internet, il n'y a pas de sensibilisation à la fraude en ligne, à la confidentialité et à la navigation sécurisée.",
+    fr: 'Avec l\'accès croissant à Internet, il n\'y a pas de sensibilisation à la fraude en ligne, à la confidentialité et à la navigation sécurisée.',
     de: 'Mit zunehmendem Internetzugang gibt es kein Bewusstsein für Online-Betrug, Datenschutz und sicheres Surfen.',
     pt: 'Com o crescente acesso à internet, não há conscientização sobre fraude online, privacidade e navegação segura.',
-    zh: '随着互联网访问的增加，人们对在线欺诈、隐私和安全浏览没有意识。',
+    zh: '随着互联网访问的增加，人们对在线欺诈、隐私和安全浏览没有意识。'
   },
 
   // Programs Detailed Section
@@ -177,7 +177,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Nos Programmes',
     de: 'Unsere Programme',
     pt: 'Nossos Programas',
-    zh: '我们的项目',
+    zh: '我们的项目'
   },
   'programs.digital.title': {
     en: 'Digital Education',
@@ -186,7 +186,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Éducation Numérique',
     de: 'Digitale Bildung',
     pt: 'Educação Digital',
-    zh: '数字教育',
+    zh: '数字教育'
   },
   'programs.digital.what': {
     en: 'What we teach:',
@@ -195,7 +195,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Ce que nous enseignons:',
     de: 'Was wir lehren:',
     pt: 'O que ensinamos:',
-    zh: '我们教什么：',
+    zh: '我们教什么：'
   },
   'programs.digital.item1': {
     en: 'Basic computer skills',
@@ -204,16 +204,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Compétences informatiques de base',
     de: 'Grundlegende Computerkenntnisse',
     pt: 'Habilidades básicas de computador',
-    zh: '基本计算机技能',
+    zh: '基本计算机技能'
   },
   'programs.digital.item2': {
     en: 'Internet usage',
     hi: 'इंटरनेट उपयोग',
     es: 'Uso de internet',
-    fr: "Utilisation d'Internet",
+    fr: 'Utilisation d\'Internet',
     de: 'Internetnutzung',
     pt: 'Uso da internet',
-    zh: '互联网使用',
+    zh: '互联网使用'
   },
   'programs.digital.item3': {
     en: 'Digital tools',
@@ -222,7 +222,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Outils numériques',
     de: 'Digitale Werkzeuge',
     pt: 'Ferramentas digitais',
-    zh: '数字工具',
+    zh: '数字工具'
   },
   'programs.digital.who': {
     en: 'Who benefits: Government school students',
@@ -231,7 +231,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Qui en bénéficie: Élèves des écoles publiques',
     de: 'Wer profitiert: Schüler öffentlicher Schulen',
     pt: 'Quem se beneficia: Estudantes de escolas públicas',
-    zh: '谁受益：公立学校学生',
+    zh: '谁受益：公立学校学生'
   },
   'programs.digital.where': {
     en: 'Where: Villages & schools',
@@ -240,16 +240,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Où: Villages et écoles',
     de: 'Wo: Dörfer und Schulen',
     pt: 'Onde: Aldeias e escolas',
-    zh: '在哪里：村庄和学校',
+    zh: '在哪里：村庄和学校'
   },
   'programs.digital.cta': {
     en: 'See Digital Education Impact',
     hi: 'डिजिटल शिक्षा प्रभाव देखें',
     es: 'Ver Impacto de Educación Digital',
-    fr: "Voir l'Impact de l'Éducation Numérique",
+    fr: 'Voir l\'Impact de l\'Éducation Numérique',
     de: 'Digitale Bildungswirkung Sehen',
     pt: 'Ver Impacto da Educação Digital',
-    zh: '查看数字教育影响',
+    zh: '查看数字教育影响'
   },
 
   'programs.career.title': {
@@ -259,16 +259,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Sensibilisation aux Carrières',
     de: 'Karrierebewusstsein',
     pt: 'Consciência de Carreira',
-    zh: '职业意识',
+    zh: '职业意识'
   },
   'programs.career.item1': {
     en: 'Career options after school',
     hi: 'स्कूल के बाद करियर विकल्प',
     es: 'Opciones profesionales después de la escuela',
-    fr: "Options de carrière après l'école",
+    fr: 'Options de carrière après l\'école',
     de: 'Karriereoptionen nach der Schule',
     pt: 'Opções de carreira após a escola',
-    zh: '学校毕业后的职业选择',
+    zh: '学校毕业后的职业选择'
   },
   'programs.career.item2': {
     en: 'Exams & skill awareness',
@@ -277,7 +277,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Sensibilisation aux examens et compétences',
     de: 'Prüfungen & Kompetenzbewusstsein',
     pt: 'Consciência de exames e habilidades',
-    zh: '考试和技能意识',
+    zh: '考试和技能意识'
   },
   'programs.career.item3': {
     en: 'Parent + student sessions',
@@ -286,16 +286,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Sessions parents + étudiants',
     de: 'Eltern + Schüler Sitzungen',
     pt: 'Sessões de pais + alunos',
-    zh: '家长+学生会议',
+    zh: '家长+学生会议'
   },
   'programs.career.cta': {
     en: 'Explore Career Guidance',
     hi: 'करियर मार्गदर्शन देखें',
     es: 'Explorar Orientación Profesional',
-    fr: "Explorer l'Orientation Professionnelle",
+    fr: 'Explorer l\'Orientation Professionnelle',
     de: 'Karriereberatung Erkunden',
     pt: 'Explorar Orientação de Carreira',
-    zh: '探索职业指导',
+    zh: '探索职业指导'
   },
 
   'programs.cyber.title': {
@@ -305,7 +305,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Sécurité Cyber',
     de: 'Cybersicherheit',
     pt: 'Segurança Cibernética',
-    zh: '网络安全',
+    zh: '网络安全'
   },
   'programs.cyber.item1': {
     en: 'Online fraud awareness',
@@ -314,16 +314,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Sensibilisation à la fraude en ligne',
     de: 'Online-Betrug Bewusstsein',
     pt: 'Conscientização sobre fraude online',
-    zh: '在线欺诈意识',
+    zh: '在线欺诈意识'
   },
   'programs.cyber.item2': {
     en: 'Responsible internet use',
     hi: 'जिम्मेदार इंटरनेट उपयोग',
     es: 'Uso responsable de internet',
-    fr: "Utilisation responsable d'Internet",
+    fr: 'Utilisation responsable d\'Internet',
     de: 'Verantwortungsvolle Internetnutzung',
     pt: 'Uso responsável da internet',
-    zh: '负责任的互联网使用',
+    zh: '负责任的互联网使用'
   },
   'programs.cyber.item3': {
     en: 'School & village workshops',
@@ -332,7 +332,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Ateliers scolaires et villageois',
     de: 'Schul- und Dorf-Workshops',
     pt: 'Oficinas escolares e comunitárias',
-    zh: '学校和村庄研讨会',
+    zh: '学校和村庄研讨会'
   },
   'programs.cyber.cta': {
     en: 'Learn About Cyber Safety',
@@ -341,7 +341,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'En Savoir Plus Sur la Sécurité Cyber',
     de: 'Mehr Über Cybersicherheit Erfahren',
     pt: 'Saiba Sobre Segurança Cibernética',
-    zh: '了解网络安全',
+    zh: '了解网络安全'
   },
 
   // How We Work
@@ -352,7 +352,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Comment Nous Travaillons',
     de: 'Wie Wir Arbeiten',
     pt: 'Como Trabalhamos',
-    zh: '我们如何工作',
+    zh: '我们如何工作'
   },
   'howWeWork.step1': {
     en: 'Identify Communities',
@@ -361,7 +361,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Identifier les Communautés',
     de: 'Gemeinschaften Identifizieren',
     pt: 'Identificar Comunidades',
-    zh: '识别社区',
+    zh: '识别社区'
   },
   'howWeWork.step2': {
     en: 'Train Volunteers',
@@ -370,7 +370,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Former les Bénévoles',
     de: 'Freiwillige Schulen',
     pt: 'Treinar Voluntários',
-    zh: '培训志愿者',
+    zh: '培训志愿者'
   },
   'howWeWork.step3': {
     en: 'Conduct Sessions',
@@ -379,16 +379,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Organiser des Sessions',
     de: 'Sitzungen Durchführen',
     pt: 'Realizar Sessões',
-    zh: '进行会议',
+    zh: '进行会议'
   },
   'howWeWork.step4': {
     en: 'Measure Impact',
     hi: 'प्रभाव मापें',
     es: 'Medir Impacto',
-    fr: "Mesurer l'Impact",
+    fr: 'Mesurer l\'Impact',
     de: 'Wirkung Messen',
     pt: 'Medir Impacto',
-    zh: '衡量影响',
+    zh: '衡量影响'
   },
 
   // Impact Numbers
@@ -399,7 +399,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Notre Impact en Chiffres',
     de: 'Unsere Wirkung in Zahlen',
     pt: 'Nosso Impacto em Números',
-    zh: '我们的数字影响',
+    zh: '我们的数字影响'
   },
   'impactNumbers.metric1': {
     en: 'Students Reached',
@@ -408,7 +408,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Étudiants Atteints',
     de: 'Erreichte Schüler',
     pt: 'Estudantes Alcançados',
-    zh: '覆盖的学生',
+    zh: '覆盖的学生'
   },
   'impactNumbers.metric2': {
     en: 'Volunteers',
@@ -417,7 +417,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Bénévoles',
     de: 'Freiwillige',
     pt: 'Voluntários',
-    zh: '志愿者',
+    zh: '志愿者'
   },
   'impactNumbers.metric3': {
     en: 'Villages',
@@ -426,7 +426,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Villages',
     de: 'Dörfer',
     pt: 'Aldeias',
-    zh: '村庄',
+    zh: '村庄'
   },
   'impactNumbers.metric4': {
     en: 'Ongoing Programs',
@@ -435,7 +435,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Programmes en Cours',
     de: 'Laufende Programme',
     pt: 'Programas em Andamento',
-    zh: '进行中的项目',
+    zh: '进行中的项目'
   },
   'impactNumbers.desc': {
     en: 'Our work is ongoing, grassroots, and driven by the belief that consistent small efforts create lasting change.',
@@ -444,16 +444,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Notre travail est continu, communautaire et guidé par la conviction que de petits efforts constants créent un changement durable.',
     de: 'Unsere Arbeit ist fortlaufend, basisorientiert und getrieben von der Überzeugung, dass konstante kleine Bemühungen dauerhafte Veränderungen schaffen.',
     pt: 'Nosso trabalho é contínuo, de base, e impulsionado pela crença de que pequenos esforços consistentes criam mudanças duradouras.',
-    zh: '我们的工作是持续的、基层的，并且相信持续的小努力会产生持久的变化。',
+    zh: '我们的工作是持续的、基层的，并且相信持续的小努力会产生持久的变化。'
   },
   'impactNumbers.cta': {
     en: 'View Our Impact Report',
     hi: 'हमारी प्रभाव रिपोर्ट देखें',
     es: 'Ver Nuestro Informe de Impacto',
-    fr: "Voir Notre Rapport d'Impact",
+    fr: 'Voir Notre Rapport d\'Impact',
     de: 'Unseren Wirkungsbericht Ansehen',
     pt: 'Ver Nosso Relatório de Impacto',
-    zh: '查看我们的影响报告',
+    zh: '查看我们的影响报告'
   },
 
   // Stories from Ground
@@ -464,7 +464,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Histoires du Terrain',
     de: 'Geschichten aus der Praxis',
     pt: 'Histórias do Campo',
-    zh: '来自基层的故事',
+    zh: '来自基层的故事'
   },
   'stories.role1': {
     en: 'Student, Class 10',
@@ -473,16 +473,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Étudiant, Classe 10',
     de: 'Schüler, Klasse 10',
     pt: 'Estudante, 10ª Classe',
-    zh: '学生，10年级',
+    zh: '学生，10年级'
   },
   'stories.quote1': {
     en: 'I learned to use a computer for the first time. Now I can search for information and explore career options.',
     hi: 'मैंने पहली बार कंप्यूटर उपयोग करना सीखा। अब मैं जानकारी खोज सकता हूं और करियर विकल्प देख सकता हूं।',
     es: 'Aprendí a usar una computadora por primera vez. Ahora puedo buscar información y explorar opciones profesionales.',
-    fr: "J'ai appris à utiliser un ordinateur pour la première fois. Maintenant je peux rechercher des informations et explorer des options de carrière.",
+    fr: 'J\'ai appris à utiliser un ordinateur pour la première fois. Maintenant je peux rechercher des informations et explorer des options de carrière.',
     de: 'Ich habe zum ersten Mal gelernt, einen Computer zu benutzen. Jetzt kann ich Informationen suchen und Karriereoptionen erkunden.',
     pt: 'Aprendi a usar um computador pela primeira vez. Agora posso pesquisar informações e explorar opções de carreira.',
-    zh: '我第一次学会了使用电脑。现在我可以搜索信息并探索职业选择。',
+    zh: '我第一次学会了使用电脑。现在我可以搜索信息并探索职业选择。'
   },
   'stories.role2': {
     en: 'Volunteer',
@@ -491,7 +491,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Bénévole',
     de: 'Freiwilliger',
     pt: 'Voluntário',
-    zh: '志愿者',
+    zh: '志愿者'
   },
   'stories.quote2': {
     en: 'Seeing children learn and grow is the most rewarding feeling. Every session brings new hope.',
@@ -500,7 +500,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Voir les enfants apprendre et grandir est le sentiment le plus gratifiant. Chaque session apporte un nouvel espoir.',
     de: 'Kinder beim Lernen und Wachsen zuzusehen ist das lohnendste Gefühl. Jede Sitzung bringt neue Hoffnung.',
     pt: 'Ver as crianças aprender e crescer é o sentimento mais gratificante. Cada sessão traz nova esperança.',
-    zh: '看到孩子们学习和成长是最有意义的感受。每次会议都带来新的希望。',
+    zh: '看到孩子们学习和成长是最有意义的感受。每次会议都带来新的希望。'
   },
   'stories.role3': {
     en: 'Parent',
@@ -509,16 +509,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Parent',
     de: 'Elternteil',
     pt: 'Pai',
-    zh: '家长',
+    zh: '家长'
   },
   'stories.quote3': {
-    en: 'LAKHIL RAJ WELFARE FOUNDATION opened doors for my child that we never thought possible. Now she dreams of becoming an engineer.',
+    en: 'Sambhav opened doors for my child that we never thought possible. Now she dreams of becoming an engineer.',
     hi: 'संभव ने मेरे बच्चे के लिए ऐसे दरवाजे खोले जो हमने कभी संभव नहीं सोचा था। अब वह इंजीनियर बनने का सपना देखती है।',
-    es: 'LAKHIL RAJ WELFARE FOUNDATION abrió puertas para mi hijo que nunca pensamos posibles. Ahora sueña con ser ingeniero.',
-    fr: "LAKHIL RAJ WELFARE FOUNDATION a ouvert des portes pour mon enfant que nous n'avons jamais cru possibles. Maintenant elle rêve de devenir ingénieur.",
-    de: 'LAKHIL RAJ WELFARE FOUNDATION hat meinem Kind Türen geöffnet, die wir nie für möglich gehalten hätten. Jetzt träumt sie davon, Ingenieurin zu werden.',
-    pt: 'LAKHIL RAJ WELFARE FOUNDATION abriu portas para meu filho que nunca pensamos serem possíveis. Agora ela sonha em ser engenheira.',
-    zh: 'LAKHIL RAJ WELFARE FOUNDATION为我的孩子打开了我们从未想过可能的大门。现在她梦想成为一名工程师。',
+    es: 'Sambhav abrió puertas para mi hijo que nunca pensamos posibles. Ahora sueña con ser ingeniero.',
+    fr: 'Sambhav a ouvert des portes pour mon enfant que nous n\'avons jamais cru possibles. Maintenant elle rêve de devenir ingénieur.',
+    de: 'Sambhav hat meinem Kind Türen geöffnet, die wir nie für möglich gehalten hätten. Jetzt träumt sie davon, Ingenieurin zu werden.',
+    pt: 'Sambhav abriu portas para meu filho que nunca pensamos serem possíveis. Agora ela sonha em ser engenheira.',
+    zh: 'Sambhav为我的孩子打开了我们从未想过可能的大门。现在她梦想成为一名工程师。'
   },
 
   // Volunteer Section
@@ -529,7 +529,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Rejoignez Notre Communauté',
     de: 'Treten Sie Unserer Gemeinschaft Bei',
     pt: 'Junte-se à Nossa Comunidade',
-    zh: '加入我们的社区',
+    zh: '加入我们的社区'
   },
   'volunteer.subtitle': {
     en: 'Volunteering changes lives — yours and theirs.',
@@ -538,7 +538,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Le bénévolat change des vies — la vôtre et la leur.',
     de: 'Freiwilligenarbeit verändert Leben — Ihres und ihres.',
     pt: 'O voluntariado muda vidas — a sua e a deles.',
-    zh: '志愿服务改变生活——你的和他们的。',
+    zh: '志愿服务改变生活——你的和他们的。'
   },
   'volunteer.type1': {
     en: 'Teaching Volunteers',
@@ -547,16 +547,16 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Bénévoles Enseignants',
     de: 'Lehr-Freiwillige',
     pt: 'Voluntários de Ensino',
-    zh: '教学志愿者',
+    zh: '教学志愿者'
   },
   'volunteer.type1.desc': {
     en: 'Teach computer skills, career guidance, or awareness sessions',
     hi: 'कंप्यूटर कौशल, करियर मार्गदर्शन, या जागरूकता सत्र सिखाएं',
     es: 'Enseñar habilidades informáticas, orientación profesional o sesiones de conciencia',
-    fr: "Enseigner les compétences informatiques, l'orientation professionnelle ou les sessions de sensibilisation",
+    fr: 'Enseigner les compétences informatiques, l\'orientation professionnelle ou les sessions de sensibilisation',
     de: 'Computerkenntnisse, Karriereberatung oder Awareness-Sitzungen unterrichten',
     pt: 'Ensinar habilidades de computador, orientação de carreira ou sessões de conscientização',
-    zh: '教授计算机技能、职业指导或意识课程',
+    zh: '教授计算机技能、职业指导或意识课程'
   },
   'volunteer.type2': {
     en: 'Tech Volunteers',
@@ -565,7 +565,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Bénévoles Tech',
     de: 'Tech-Freiwillige',
     pt: 'Voluntários Técnicos',
-    zh: '技术志愿者',
+    zh: '技术志愿者'
   },
   'volunteer.type2.desc': {
     en: 'Help build tools, manage systems, or create educational content',
@@ -574,7 +574,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Aider à construire des outils, gérer des systèmes ou créer du contenu éducatif',
     de: 'Helfen Sie beim Aufbau von Tools, der Verwaltung von Systemen oder der Erstellung von Bildungsinhalten',
     pt: 'Ajudar a construir ferramentas, gerenciar sistemas ou criar conteúdo educacional',
-    zh: '帮助构建工具、管理系统或创建教育内容',
+    zh: '帮助构建工具、管理系统或创建教育内容'
   },
   'volunteer.type3': {
     en: 'Awareness Advocates',
@@ -583,7 +583,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Défenseurs de la Sensibilisation',
     de: 'Awareness-Befürworter',
     pt: 'Defensores da Conscientização',
-    zh: '意识倡导者',
+    zh: '意识倡导者'
   },
   'volunteer.type3.desc': {
     en: 'Spread the word, organize events, or support outreach efforts',
@@ -592,7 +592,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Faire passer le mot, organiser des événements ou soutenir les efforts de sensibilisation',
     de: 'Verbreiten Sie das Wort, organisieren Sie Veranstaltungen oder unterstützen Sie Outreach-Bemühungen',
     pt: 'Divulgar, organizar eventos ou apoiar esforços de alcance',
-    zh: '传播信息、组织活动或支持外展努力',
+    zh: '传播信息、组织活动或支持外展努力'
   },
   'volunteer.cta': {
     en: 'Become a Volunteer',
@@ -601,7 +601,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Devenir Bénévole',
     de: 'Freiwilliger Werden',
     pt: 'Torne-se um Voluntário',
-    zh: '成为志愿者',
+    zh: '成为志愿者'
   },
 
   // Partners Section
@@ -612,27 +612,27 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Nos Partenaires et Supporters',
     de: 'Unsere Partner und Unterstützer',
     pt: 'Nossos Parceiros e Apoiadores',
-    zh: '我们的合作伙伴和支持者',
+    zh: '我们的合作伙伴和支持者'
   },
   'partners.subtitle': {
     en: 'Supported by individuals, communities, and partners who believe in education for all.',
     hi: 'ऐसे व्यक्तियों, समुदायों और साझेदारों द्वारा समर्थित जो सभी के लिए शिक्षा में विश्वास करते हैं।',
     es: 'Apoyado por individuos, comunidades y socios que creen en la educación para todos.',
-    fr: "Soutenu par des individus, des communautés et des partenaires qui croient en l'éducation pour tous.",
+    fr: 'Soutenu par des individus, des communautés et des partenaires qui croient en l\'éducation pour tous.',
     de: 'Unterstützt von Einzelpersonen, Gemeinschaften und Partnern, die an Bildung für alle glauben.',
     pt: 'Apoiado por indivíduos, comunidades e parceiros que acreditam na educação para todos.',
-    zh: '由相信全民教育的个人、社区和合作伙伴支持。',
+    zh: '由相信全民教育的个人、社区和合作伙伴支持。'
   },
 
   // Strong CTA
   'strongCTA.heading': {
-    en: "Your Support Can Shape a Child's Future",
+    en: 'Your Support Can Shape a Child\'s Future',
     hi: 'आपका समर्थन एक बच्चे का भविष्य बदल सकता है',
     es: 'Tu Apoyo Puede Moldear el Futuro de un Niño',
-    fr: "Votre Soutien Peut Façonner l'Avenir d'un Enfant",
+    fr: 'Votre Soutien Peut Façonner l\'Avenir d\'un Enfant',
     de: 'Ihre Unterstützung Kann die Zukunft eines Kindes Gestalten',
     pt: 'Seu Apoio Pode Moldar o Futuro de uma Criança',
-    zh: '您的支持可以塑造孩子的未来',
+    zh: '您的支持可以塑造孩子的未来'
   },
   'strongCTA.subtitle': {
     en: 'Every contribution, every hour volunteered, every share makes a difference.',
@@ -641,7 +641,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Chaque contribution, chaque heure bénévole, chaque partage fait une différence.',
     de: 'Jeder Beitrag, jede Freiwilligenstunde, jedes Teilen macht einen Unterschied.',
     pt: 'Cada contribuição, cada hora voluntária, cada compartilhamento faz diferença.',
-    zh: '每一份贡献、每一小时的志愿服务、每一次分享都会产生影响。',
+    zh: '每一份贡献、每一小时的志愿服务、每一次分享都会产生影响。'
   },
   'strongCTA.btn1': {
     en: 'Donate Now',
@@ -650,7 +650,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Faire un Don Maintenant',
     de: 'Jetzt Spenden',
     pt: 'Doar Agora',
-    zh: '立即捐赠',
+    zh: '立即捐赠'
   },
   'strongCTA.btn2': {
     en: 'Join as Volunteer',
@@ -659,7 +659,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Rejoindre en Tant que Bénévole',
     de: 'Als Freiwilliger Beitreten',
     pt: 'Junte-se como Voluntário',
-    zh: '加入志愿者',
+    zh: '加入志愿者'
   },
 
   // FAQ Section
@@ -670,25 +670,25 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Questions Fréquemment Posées',
     de: 'Häufig Gestellte Fragen',
     pt: 'Perguntas Frequentes',
-    zh: '常见问题',
+    zh: '常见问题'
   },
   'faq.q1': {
-    en: 'Who can volunteer with LAKHIL RAJ WELFARE FOUNDATION?',
+    en: 'Who can volunteer with Sambhav?',
     hi: 'संभव के साथ कौन स्वयंसेवक बन सकता है?',
-    es: '¿Quién puede ser voluntario con LAKHIL RAJ WELFARE FOUNDATION?',
-    fr: 'Qui peut faire du bénévolat avec LAKHIL RAJ WELFARE FOUNDATION?',
-    de: 'Wer kann bei LAKHIL RAJ WELFARE FOUNDATION Freiwilliger werden?',
-    pt: 'Quem pode ser voluntário com LAKHIL RAJ WELFARE FOUNDATION?',
-    zh: '谁可以与LAKHIL RAJ WELFARE FOUNDATION一起做志愿者？',
+    es: '¿Quién puede ser voluntario con Sambhav?',
+    fr: 'Qui peut faire du bénévolat avec Sambhav?',
+    de: 'Wer kann bei Sambhav Freiwilliger werden?',
+    pt: 'Quem pode ser voluntário com Sambhav?',
+    zh: '谁可以与Sambhav一起做志愿者？'
   },
   'faq.a1': {
     en: 'Anyone with a passion for education and community service can volunteer. We welcome students, professionals, and retirees.',
     hi: 'शिक्षा और सामुदायिक सेवा के लिए जुनून रखने वाला कोई भी स्वयंसेवक बन सकता ��ै। हम छात्रों, पेशेवरों और सेवानिवृत्त लोगों का स्वागत करते हैं।',
     es: 'Cualquiera con pasión por la educación y el servicio comunitario puede ser voluntario. Damos la bienvenida a estudiantes, profesionales y jubilados.',
-    fr: "Toute personne passionnée par l'éducation et le service communautaire peut faire du bénévolat. Nous accueillons les étudiants, les professionnels et les retraités.",
+    fr: 'Toute personne passionnée par l\'éducation et le service communautaire peut faire du bénévolat. Nous accueillons les étudiants, les professionnels et les retraités.',
     de: 'Jeder mit einer Leidenschaft für Bildung und Gemeinschaftsdienst kann Freiwilliger werden. Wir heißen Studenten, Fachleute und Rentner willkommen.',
     pt: 'Qualquer pessoa com paixão por educação e serviço comunitário pode ser voluntário. Acolhemos estudantes, profissionais e aposentados.',
-    zh: '任何对教育和社区服务有热情的人都可以做志愿者。我们欢迎学生、专业人士和退休人员。',
+    zh: '任何对教育和社区服务有热情的人都可以做志愿者。我们欢迎学生、专业人士和退休人员。'
   },
   'faq.q2': {
     en: 'How are donations used?',
@@ -697,7 +697,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Comment les dons sont-ils utilisés?',
     de: 'Wie werden Spenden verwendet?',
     pt: 'Como as doações são usadas?',
-    zh: '捐款如何使用？',
+    zh: '捐款如何使用？'
   },
   'faq.a2': {
     en: 'All donations go directly to program expenses: educational materials, technology, and volunteer training.',
@@ -706,7 +706,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Tous les dons vont directement aux dépenses du programme: matériels éducatifs, technologie et formation des bénévoles.',
     de: 'Alle Spenden fließen direkt in Programmausgaben: Bildungsmaterialien, Technologie und Freiwilligenausbildung.',
     pt: 'Todas as doações vão diretamente para despesas do programa: materiais educacionais, tecnologia e treinamento de voluntários.',
-    zh: '所有捐款都直接用于项目费用：教育材料、技术和志愿者培训。',
+    zh: '所有捐款都直接用于项目费用：教育材料、技术和志愿者培训。'
   },
   'faq.q3': {
     en: 'Where do you operate?',
@@ -715,25 +715,25 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Où opérez-vous?',
     de: 'Wo sind Sie tätig?',
     pt: 'Onde vocês operam?',
-    zh: '你们在哪里运营？',
+    zh: '你们在哪里运营？'
   },
   'faq.a3': {
     en: 'We primarily work in government schools and village communities across India, focusing on underserved areas.',
     hi: 'हम मुख्य रूप ���े भारत भर के सरकारी स्कूलों और गांव समुदायों में काम करते हैं, वंचित क्षेत्रों पर ध्यान केंद्रित करते हुए।',
     es: 'Trabajamos principalmente en escuelas públicas y comunidades rurales de toda la India, enfocándonos en áreas desatendidas.',
-    fr: "Nous travaillons principalement dans les écoles publiques et les communautés villageoises à travers l'Inde, en nous concentrant sur les zones mal desservies.",
+    fr: 'Nous travaillons principalement dans les écoles publiques et les communautés villageoises à travers l\'Inde, en nous concentrant sur les zones mal desservies.',
     de: 'Wir arbeiten hauptsächlich in öffentlichen Schulen und Dorfgemeinschaften in ganz Indien, mit Fokus auf unterversorgten Gebieten.',
     pt: 'Trabalhamos principalmente em escolas públicas e comunidades rurais em toda a Índia, focando em áreas carentes.',
-    zh: '我们主要在印度各地的公立学校和乡村社区工作，重点关注服务不足的地区。',
+    zh: '我们主要在印度各地的公立学校和乡村社区工作，重点关注服务不足的地区。'
   },
   'faq.q4': {
-    en: 'How can schools connect with LAKHIL RAJ WELFARE FOUNDATION?',
+    en: 'How can schools connect with Sambhav?',
     hi: 'स्कूल संभव से कैसे जुड़ सकते हैं?',
-    es: '¿Cómo pueden las escuelas conectarse con LAKHIL RAJ WELFARE FOUNDATION?',
-    fr: 'Comment les écoles peuvent-elles se connecter avec LAKHIL RAJ WELFARE FOUNDATION?',
-    de: 'Wie können Schulen sich mit LAKHIL RAJ WELFARE FOUNDATION verbinden?',
-    pt: 'Como as escolas podem se conectar com LAKHIL RAJ WELFARE FOUNDATION?',
-    zh: '学��如何与LAKHIL RAJ WELFARE FOUNDATION联系？',
+    es: '¿Cómo pueden las escuelas conectarse con Sambhav?',
+    fr: 'Comment les écoles peuvent-elles se connecter avec Sambhav?',
+    de: 'Wie können Schulen sich mit Sambhav verbinden?',
+    pt: 'Como as escolas podem se conectar com Sambhav?',
+    zh: '学��如何与Sambhav联系？'
   },
   'faq.a4': {
     en: 'Schools can reach out through our contact page or email. We provide free workshops and sessions.',
@@ -742,15 +742,15 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     fr: 'Les écoles peuvent nous contacter via notre page de contact ou par e-mail. Nous proposons des ateliers et des sessions gratuits.',
     de: 'Schulen können uns über unsere Kontaktseite oder E-Mail erreichen. Wir bieten kostenlose Workshops und Sitzungen an.',
     pt: 'As escolas podem entrar em contato através de nossa página de contato ou e-mail. Fornecemos workshops e sessões gratuitos.',
-    zh: '学校可以通过我们的联系页面或电子邮件联系我们。我们提供免费的研讨会和课程。',
+    zh: '学校可以通过我们的联系页面或电子邮件联系我们。我们提供免费的研讨会和课程。'
   },
   'faq.cta': {
     en: 'Visit Help Center',
     hi: 'सहायता केंद्र पर जाएं',
     es: 'Visitar Centro de Ayuda',
-    fr: "Visiter le Centre d'Aide",
+    fr: 'Visiter le Centre d\'Aide',
     de: 'Hilfecenter Besuchen',
     pt: 'Visitar Centro de Ajuda',
-    zh: '访问帮助中心',
+    zh: '访问帮助中心'
   },
 };
