@@ -1,5 +1,3 @@
-'use client';
-
 import { School, Users, Target, Heart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
@@ -13,8 +11,8 @@ export function TrustRecognitionStrip() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -41,10 +39,7 @@ export function TrustRecognitionStrip() {
   ];
 
   return (
-    <section
-      id="trust-strip"
-      className="bg-[#F3F4F6] dark:bg-[#1F4D47] py-6 transition-colors duration-200"
-    >
+    <section id="trust-strip" className="bg-[#F3F4F6] dark:bg-[#1F4D47] py-6 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {items.map((item, index) => (
@@ -55,7 +50,9 @@ export function TrustRecognitionStrip() {
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <div className="text-[#1E7A6E] dark:text-[#4FD1C5] flex-shrink-0">{item.icon}</div>
+              <div className="text-[#1E7A6E] dark:text-[#4FD1C5] flex-shrink-0">
+                {item.icon}
+              </div>
               <span className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] leading-snug">
                 {t(item.textKey)}
               </span>
