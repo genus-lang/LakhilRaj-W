@@ -1,3 +1,3 @@
-import Registration from '../../views/registration';
+import Registration from '../../views/Registration';
 
 export default Registration;
