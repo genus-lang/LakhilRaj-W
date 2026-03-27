@@ -1,5 +1,3 @@
-'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../../contexts/ThemeLanguageContext';
 import { womenEmpowermentTranslations } from '../../translations/womenEmpowermentTranslations';
@@ -8,8 +6,8 @@ import { ImageWithFallback } from '../figma/ImageWithFallback';
 
 export function WomenEmpowermentSection() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => womenEmpowermentTranslations[key]?.[language] || key;
-
+  const t = (key: string) => womenEmpowermentTranslations[key]?.[language] || key;
+  
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -21,23 +19,21 @@ export function WomenEmpowermentSection() {
     { icon: Sparkles, text: t('women.point1') },
     { icon: Tag, text: t('women.point2') },
     { icon: Heart, text: t('women.point3') },
-    { icon: Users, text: t('women.point4') },
+    { icon: Users, text: t('women.point4') }
   ];
 
   const trustHighlights = [
     { text: t('women.trust1') },
     { text: t('women.trust2') },
     { text: t('women.trust3') },
-    { text: t('women.trust4') },
+    { text: t('women.trust4') }
   ];
 
   return (
     <section className="py-12 md:py-16 px-4 bg-[#FFF9F0] dark:bg-[#1A1410]">
       <div className="max-w-[1200px] mx-auto">
         {/* Section Intro */}
-        <div
-          className={`mb-8 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-        >
+        <div className={`mb-8 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
           <p className="text-[12px] uppercase tracking-wider text-[#F4B400] dark:text-[#F4B400] font-semibold mb-2 font-['Inter',sans-serif]">
             {t('women.eyebrow')}
           </p>
@@ -50,9 +46,7 @@ export function WomenEmpowermentSection() {
         </div>
 
         {/* Main Content Grid */}
-        <div
-          className={`grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-        >
+        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
           {/* Left: Story + CTA */}
           <div className="flex flex-col justify-center space-y-6">
             {/* Description */}
@@ -124,9 +118,7 @@ export function WomenEmpowermentSection() {
         </div>
 
         {/* Trust Highlights Strip */}
-        <div
-          className={`transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-        >
+        <div className={`transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-white dark:bg-[#0F2E2A] rounded-xl border border-[#E5E7EB] dark:border-[#1F4D47]">
             {trustHighlights.map((highlight, index) => (
               <div key={index} className="flex items-center justify-center gap-2 p-2">
