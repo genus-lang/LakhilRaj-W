@@ -1,8 +1,6 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
-import { useAuth } from '../contexts/AuthContext';
 import { accountTranslations } from '../translations/accountTranslations';
 import { StoreNavbar } from '../components/Store/StoreNavbar';
 import { StoreFooter } from '../components/Store/StoreFooter';
@@ -20,18 +18,7 @@ interface WishlistItem {
 
 export default function Wishlist() {
   const { language } = useThemeLanguage();
-  const { isAuthenticated, isLoading, user } = useAuth();
   const t = (key: string) => accountTranslations[key]?.[language] || key;
-
-  useEffect(() => {
-    if (!isLoading) {
-      if (!isAuthenticated) {
-        window.location.href = '/login';
-      } else if (user?.isAdmin) {
-        window.location.href = '/admin';
-      }
-    }
-  }, [isAuthenticated, isLoading, user]);
 
   const [wishlistItems, setWishlistItems] = useState<WishlistItem[]>([
     {
@@ -39,28 +26,25 @@ export default function Wishlist() {
       name: 'Natural Jute Tote Bag',
       price: 450,
       rating: 4.5,
-      image:
-        'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      inStock: true,
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      inStock: true
     },
     {
       id: '2',
       name: 'Artisan Leather Pouch',
       price: 550,
       rating: 4.8,
-      image:
-        'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      inStock: true,
+      image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      inStock: true
     },
     {
       id: '3',
       name: 'Handwoven Cotton Scarf',
       price: 380,
       rating: 4.2,
-      image:
-        'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kd292ZW4lMjBzY2FyZiUyMGFydGlzYW58ZW58MXx8fHwxNzM5MTcxMDkxfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      inStock: true,
-    },
+      image: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kd292ZW4lMjBzY2FyZiUyMGFydGlzYW58ZW58MXx8fHwxNzM5MTcxMDkxfDA&ixlib=rb-4.1.0&q=80&w=1080',
+      inStock: true
+    }
   ]);
 
   useEffect(() => {
@@ -106,7 +90,7 @@ export default function Wishlist() {
   return (
     <>
       <StoreNavbar cartCount={2} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] py-8 px-4">
         <div className="max-w-[1400px] mx-auto">
           {/* Header */}
@@ -121,7 +105,7 @@ export default function Wishlist() {
 
           {/* Wishlist Grid */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {wishlistItems.map(item => (
+            {wishlistItems.map((item) => (
               <div
                 key={item.id}
                 className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-[#E5E5E5] dark:border-[#3A3A3A] overflow-hidden group relative"
