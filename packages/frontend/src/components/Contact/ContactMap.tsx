@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { MapPin } from 'lucide-react';
 
@@ -13,8 +11,8 @@ export function ContactMap({ title, address }: ContactMapProps) {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -32,21 +30,14 @@ export function ContactMap({ title, address }: ContactMapProps) {
   }, []);
 
   return (
-    <section
-      id="contact-map"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-6 md:py-8 transition-colors duration-200"
-    >
+    <section id="contact-map" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-6 md:py-8 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div
-          className={`text-center mb-4 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-4 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <div className="inline-flex items-center gap-2 bg-[#1E7A6E] text-white px-4 py-1.5 rounded-full mb-2">
             <MapPin size={14} />
-            <span className="text-[11px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">
-              Visit Us
-            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">Visit Us</span>
           </div>
           <h2 className="text-[20px] md:text-[24px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-1 font-['Poppins',sans-serif]">
             {title}
@@ -56,11 +47,9 @@ export function ContactMap({ title, address }: ContactMapProps) {
           </p>
         </div>
 
-        <div
-          className={`transition-all duration-700 delay-200 ${
-            isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-          }`}
-        >
+        <div className={`transition-all duration-700 delay-200 ${
+          isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        }`}>
           <div className="rounded-xl overflow-hidden shadow-lg border border-[#E5E7EB] dark:border-[#374151] h-[300px] md:h-[350px] bg-[#E5E7EB] dark:bg-[#1F2937] relative">
             {/* Google Maps Embed */}
             <iframe
