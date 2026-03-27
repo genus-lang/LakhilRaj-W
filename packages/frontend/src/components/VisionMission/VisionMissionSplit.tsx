@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Target, Compass, Check } from 'lucide-react';
 
@@ -19,8 +17,8 @@ export function VisionMissionSplit({ vision, mission }: VisionMissionSplitProps)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -38,19 +36,14 @@ export function VisionMissionSplit({ vision, mission }: VisionMissionSplitProps)
   }, []);
 
   return (
-    <section
-      id="vision-mission-split"
-      className="bg-white dark:bg-[#0B1F1D] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="vision-mission-split" className="bg-white dark:bg-[#0B1F1D] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Two-Column Split */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* LEFT: VISION */}
-          <div
-            className={`bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-2xl p-8 shadow-lg transition-all duration-700 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
-            }`}
-          >
+          <div className={`bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-2xl p-8 shadow-lg transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
+          }`}>
             {/* Icon */}
             <div className="w-14 h-14 bg-[#1E7A6E] dark:bg-[#4FD1C5] rounded-full flex items-center justify-center mb-6 shadow-md">
               <Target size={28} className="text-white dark:text-[#0B1F1D]" />
@@ -68,11 +61,9 @@ export function VisionMissionSplit({ vision, mission }: VisionMissionSplitProps)
           </div>
 
           {/* RIGHT: MISSION */}
-          <div
-            className={`bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl p-8 shadow-lg transition-all duration-700 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
-            }`}
-          >
+          <div className={`bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl p-8 shadow-lg transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
+          }`}>
             {/* Icon */}
             <div className="w-14 h-14 bg-[#1E7A6E] dark:bg-[#4FD1C5] rounded-full flex items-center justify-center mb-6 shadow-md">
               <Compass size={28} className="text-white dark:text-[#0B1F1D]" />
