@@ -1,10 +1,3 @@
-import ComingSoon from '../../views/ComingSoon';
+import CampusAmbassador from '../../views/CampusAmbassador';
 
-export default function Page() {
-  return (
-    <ComingSoon
-      title="Campus Ambassador"
-      description="Represent LRWF at your college and mobilize students for social good."
-    />
-  );
-}
+export default CampusAmbassador;
