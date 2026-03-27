@@ -1,10 +1,3 @@
-import ComingSoon from '../../views/ComingSoon';
+import Mentor from '../../views/Mentor';
 
-export default function Page() {
-  return (
-    <ComingSoon
-      title="Become a Mentor"
-      description="Share your expertise with youth in our career guidance and skill development programs."
-    />
-  );
-}
+export default Mentor;
