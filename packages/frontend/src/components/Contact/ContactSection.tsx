@@ -1,17 +1,5 @@
-'use client';
-
 import { useEffect, useState } from 'react';
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Send,
-  Facebook,
-  Twitter,
-  Instagram,
-  Linkedin,
-  Youtube,
-} from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Facebook, Twitter, Instagram, Linkedin, Youtube } from 'lucide-react';
 
 interface ContactInfo {
   title: string;
@@ -54,8 +42,8 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -76,23 +64,15 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
     e.preventDefault();
     setIsSubmitting(true);
 
-    try {
-      const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-      const res = await fetch(`${API}/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      if (!res.ok) throw new Error('Failed to submit');
-      setSubmitSuccess(true);
-      setFormData({ name: '', email: '', phone: '', message: '' });
-      setTimeout(() => setSubmitSuccess(false), 3000);
-    } catch (err) {
-      console.error('Contact submit failed:', err);
-      alert('Failed to send message. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    setIsSubmitting(false);
+    setSubmitSuccess(true);
+    setFormData({ name: '', email: '', phone: '', message: '' });
+
+    // Reset success message after 3 seconds
+    setTimeout(() => setSubmitSuccess(false), 3000);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -111,18 +91,13 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
   ];
 
   return (
-    <section
-      id="contact-section"
-      className="bg-white dark:bg-[#0B1F1D] py-6 md:py-8 transition-colors duration-200"
-    >
+    <section id="contact-section" className="bg-white dark:bg-[#0B1F1D] py-6 md:py-8 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Left: Contact Details */}
-          <div
-            className={`transition-all duration-700 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
-            }`}
-          >
+          <div className={`transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
+          }`}>
             <h2 className="text-[20px] md:text-[24px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-4 font-['Poppins',sans-serif]">
               {contactInfo.title}
             </h2>
@@ -131,19 +106,11 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
               {/* Email */}
               <div className="flex items-start gap-3 group">
                 <div className="flex items-center justify-center w-10 h-10 bg-[#1E7A6E]/10 dark:bg-[#1E7A6E]/20 rounded-lg group-hover:bg-[#1E7A6E] dark:group-hover:bg-[#1E7A6E] transition-all duration-300 flex-shrink-0">
-                  <Mail
-                    size={18}
-                    className="text-[#1E7A6E] dark:text-[#4FD1C5] group-hover:text-white transition-colors duration-300"
-                  />
+                  <Mail size={18} className="text-[#1E7A6E] dark:text-[#4FD1C5] group-hover:text-white transition-colors duration-300" />
                 </div>
                 <div>
-                  <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] mb-0.5 uppercase tracking-wide">
-                    Email
-                  </p>
-                  <a
-                    href="mailto:info.lakhilraj@gmail.com"
-                    className="text-[14px] font-semibold text-[#111827] dark:text-[#E5E7EB] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors font-['Inter',sans-serif]"
-                  >
+                  <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] mb-0.5 uppercase tracking-wide">Email</p>
+                  <a href="mailto:info@sambhavngo.org" className="text-[14px] font-semibold text-[#111827] dark:text-[#E5E7EB] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors font-['Inter',sans-serif]">
                     {contactInfo.email}
                   </a>
                 </div>
@@ -152,19 +119,11 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
               {/* Phone */}
               <div className="flex items-start gap-3 group">
                 <div className="flex items-center justify-center w-10 h-10 bg-[#F4B400]/10 dark:bg-[#F4B400]/20 rounded-lg group-hover:bg-[#F4B400] transition-all duration-300 flex-shrink-0">
-                  <Phone
-                    size={18}
-                    className="text-[#F4B400] group-hover:text-white transition-colors duration-300"
-                  />
+                  <Phone size={18} className="text-[#F4B400] group-hover:text-white transition-colors duration-300" />
                 </div>
                 <div>
-                  <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] mb-0.5 uppercase tracking-wide">
-                    Phone
-                  </p>
-                  <a
-                    href="tel:+911234567890"
-                    className="text-[14px] font-semibold text-[#111827] dark:text-[#E5E7EB] hover:text-[#F4B400] transition-colors font-['Inter',sans-serif]"
-                  >
+                  <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] mb-0.5 uppercase tracking-wide">Phone</p>
+                  <a href="tel:+911234567890" className="text-[14px] font-semibold text-[#111827] dark:text-[#E5E7EB] hover:text-[#F4B400] transition-colors font-['Inter',sans-serif]">
                     {contactInfo.phone}
                   </a>
                 </div>
@@ -173,15 +132,10 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
               {/* Address */}
               <div className="flex items-start gap-3 group">
                 <div className="flex items-center justify-center w-10 h-10 bg-[#1E7A6E]/10 dark:bg-[#1E7A6E]/20 rounded-lg group-hover:bg-[#1E7A6E] dark:group-hover:bg-[#1E7A6E] transition-all duration-300 flex-shrink-0">
-                  <MapPin
-                    size={18}
-                    className="text-[#1E7A6E] dark:text-[#4FD1C5] group-hover:text-white transition-colors duration-300"
-                  />
+                  <MapPin size={18} className="text-[#1E7A6E] dark:text-[#4FD1C5] group-hover:text-white transition-colors duration-300" />
                 </div>
                 <div>
-                  <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] mb-0.5 uppercase tracking-wide">
-                    Address
-                  </p>
+                  <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] mb-0.5 uppercase tracking-wide">Address</p>
                   <p className="text-[14px] font-semibold text-[#111827] dark:text-[#E5E7EB] font-['Inter',sans-serif] leading-snug">
                     {contactInfo.address}
                   </p>
@@ -190,9 +144,7 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
 
               {/* Office Hours */}
               <div className="bg-[#F9FAFB] dark:bg-[#112F2B] rounded-lg p-3 border border-[#E5E7EB] dark:border-[#374151]">
-                <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] mb-1 uppercase tracking-wide">
-                  Office Hours
-                </p>
+                <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] mb-1 uppercase tracking-wide">Office Hours</p>
                 <p className="text-[13px] text-[#111827] dark:text-[#E5E7EB] font-['Inter',sans-serif] leading-snug">
                   {contactInfo.hours}
                 </p>
@@ -220,19 +172,14 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
           </div>
 
           {/* Right: Contact Form */}
-          <div
-            className={`transition-all duration-700 delay-200 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
-            }`}
-          >
+          <div className={`transition-all duration-700 delay-200 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
+          }`}>
             <div className="bg-[#F9FAFB] dark:bg-[#112F2B] rounded-xl p-5 md:p-6 border border-[#E5E7EB] dark:border-[#374151] shadow-lg">
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Name */}
                 <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5 font-['Inter',sans-serif]"
-                  >
+                  <label htmlFor="name" className="block text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5 font-['Inter',sans-serif]">
                     {form.name}
                   </label>
                   <input
@@ -249,10 +196,7 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
 
                 {/* Email */}
                 <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5 font-['Inter',sans-serif]"
-                  >
+                  <label htmlFor="email" className="block text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5 font-['Inter',sans-serif]">
                     {form.email}
                   </label>
                   <input
@@ -269,10 +213,7 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
 
                 {/* Phone */}
                 <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5 font-['Inter',sans-serif]"
-                  >
+                  <label htmlFor="phone" className="block text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5 font-['Inter',sans-serif]">
                     {form.phone}
                   </label>
                   <input
@@ -288,10 +229,7 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
 
                 {/* Message */}
                 <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5 font-['Inter',sans-serif]"
-                  >
+                  <label htmlFor="message" className="block text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1.5 font-['Inter',sans-serif]">
                     {form.message}
                   </label>
                   <textarea
