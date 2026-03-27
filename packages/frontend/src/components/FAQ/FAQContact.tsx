@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { MessageCircle, ArrowRight } from 'lucide-react';
 
@@ -14,8 +12,8 @@ export function FAQContact({ title, description, button }: FAQContactProps) {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -33,16 +31,11 @@ export function FAQContact({ title, description, button }: FAQContactProps) {
   }, []);
 
   return (
-    <section
-      id="faq-contact"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-6 md:py-8 transition-colors duration-200"
-    >
+    <section id="faq-contact" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-6 md:py-8 transition-colors duration-200">
       <div className="max-w-[900px] mx-auto px-6">
-        <div
-          className={`transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div className={`transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}>
           <div className="bg-gradient-to-br from-[#1E7A6E] to-[#0F5C52] dark:from-[#164D46] dark:to-[#0B3A33] rounded-xl p-6 md:p-8 text-center relative overflow-hidden shadow-lg">
             <div className="relative">
               {/* Icon */}
@@ -66,10 +59,7 @@ export function FAQContact({ title, description, button }: FAQContactProps) {
                 className="group inline-flex items-center gap-2 bg-white text-[#1E7A6E] px-6 py-2.5 rounded-full font-semibold text-[14px] font-['Inter',sans-serif] hover:bg-[#F4B400] hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
               >
                 <span>{button}</span>
-                <ArrowRight
-                  size={16}
-                  className="group-hover:translate-x-1 transition-transform duration-300"
-                />
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
               </a>
             </div>
           </div>
