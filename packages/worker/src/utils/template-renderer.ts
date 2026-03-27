@@ -38,6 +38,19 @@ const templates: Record<string, string> = {
     </body>
     </html>
   `,
+  'verify-email': `
+    <!DOCTYPE html>
+    <html>
+    <head><meta charset="UTF-8"></head>
+    <body style="font-family: Arial, sans-serif; padding: 20px;">
+      <h1>Verify your Email</h1>
+      <p>Hi {{name}},</p>
+      <p>Thank you for registering. Please verify your email by clicking the link below:</p>
+      <p><a href="{{verificationUrl}}">Verify Email</a></p>
+      <p>This link will expire in 24 hours.</p>
+    </body>
+    </html>
+  `,
 };
 
 export const renderTemplate = (templateName: string, data: Record<string, any>): string => {
