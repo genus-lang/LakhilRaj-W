@@ -1,10 +1,3 @@
-import ComingSoon from '../../views/ComingSoon';
+import Internship from '../../views/Internship';
 
-export default function Page() {
-  return (
-    <ComingSoon
-      title="Internship"
-      description="Gain hands-on experience while contributing to meaningful social impact work."
-    />
-  );
-}
+export default Internship;
