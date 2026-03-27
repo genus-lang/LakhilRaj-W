@@ -1,5 +1,4 @@
 'use client';
-
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ChatBot } from '../components/ChatBot';
@@ -14,14 +13,14 @@ import { partnersTranslations } from '../translations/partnersTranslations';
 
 export default function Partners() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => {
+  const t = (key: string) => {
     const keys = key.split('.');
     let value: any = partnersTranslations[language as keyof typeof partnersTranslations];
-
+    
     for (const k of keys) {
       value = value?.[k];
     }
-
+    
     return value || key;
   };
 
