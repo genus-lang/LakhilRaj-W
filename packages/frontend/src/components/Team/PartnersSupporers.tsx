@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Handshake, ArrowRight } from 'lucide-react';
 
@@ -30,8 +28,8 @@ export function PartnersSupporers({ sectionTitle, subtitle, cta }: PartnersCTAPr
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -49,30 +47,19 @@ export function PartnersSupporers({ sectionTitle, subtitle, cta }: PartnersCTAPr
   }, []);
 
   const getInitials = (name: string) => {
-    return name
-      .split(' ')
-      .map(word => word[0])
-      .join('')
-      .slice(0, 2);
+    return name.split(' ').map(word => word[0]).join('').slice(0, 2);
   };
 
   return (
-    <section
-      id="partners-supporters"
-      className="bg-white dark:bg-[#0B1F1D] py-16 md:py-24 transition-colors duration-200"
-    >
+    <section id="partners-supporters" className="bg-white dark:bg-[#0B1F1D] py-16 md:py-24 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
-        <div
-          className={`text-center mb-14 max-w-[700px] mx-auto transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-14 max-w-[700px] mx-auto transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <div className="inline-flex items-center gap-2 bg-[#F4B400] text-white px-5 py-2 rounded-full mb-4">
             <Handshake size={18} />
-            <span className="text-[13px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">
-              Partnerships
-            </span>
+            <span className="text-[13px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">Partnerships</span>
           </div>
           <h2 className="text-[32px] md:text-[40px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-4 font-['Poppins',sans-serif]">
             {sectionTitle}
@@ -94,9 +81,7 @@ export function PartnersSupporers({ sectionTitle, subtitle, cta }: PartnersCTAPr
             >
               <div className="group bg-[#F9FAFB] dark:bg-[#112F2B] rounded-xl p-8 flex items-center justify-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-[#E5E7EB] dark:border-[#374151] aspect-square">
                 {/* Logo Placeholder - Gradient Circle with Initials */}
-                <div
-                  className={`w-20 h-20 bg-gradient-to-br ${partner.color} rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}
-                >
+                <div className={`w-20 h-20 bg-gradient-to-br ${partner.color} rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                   <span className="text-white font-bold text-[20px] font-['Poppins',sans-serif]">
                     {getInitials(partner.name)}
                   </span>
@@ -111,11 +96,9 @@ export function PartnersSupporers({ sectionTitle, subtitle, cta }: PartnersCTAPr
         </div>
 
         {/* CTA Section */}
-        <div
-          className={`transition-all duration-700 delay-400 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div className={`transition-all duration-700 delay-400 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}>
           <div className="bg-gradient-to-br from-[#1E7A6E] to-[#0F5C52] dark:from-[#164D46] dark:to-[#0B3A33] rounded-3xl p-10 md:p-14 text-center relative overflow-hidden shadow-2xl">
             {/* Decorative Elements */}
             <div className="absolute inset-0 opacity-10">
@@ -142,21 +125,16 @@ export function PartnersSupporers({ sectionTitle, subtitle, cta }: PartnersCTAPr
               {/* CTA Button */}
               <button className="group inline-flex items-center gap-3 bg-white text-[#1E7A6E] px-8 py-4 rounded-full font-semibold text-[16px] font-['Inter',sans-serif] hover:bg-[#F4B400] hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105">
                 <span>{cta.button}</span>
-                <ArrowRight
-                  size={20}
-                  className="group-hover:translate-x-1 transition-transform duration-300"
-                />
+                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
               </button>
             </div>
           </div>
         </div>
 
         {/* Bottom Note */}
-        <div
-          className={`text-center mt-10 transition-all duration-700 delay-500 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mt-10 transition-all duration-700 delay-500 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <p className="text-[14px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] italic">
             Together, we're creating lasting change in communities across India.
           </p>
