@@ -1,5 +1,3 @@
-'use client';
-
 import { Users, Heart, MapPin } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
@@ -19,9 +17,7 @@ export function HeroSection() {
       <div className="max-w-[1200px] mx-auto px-6 py-16 md:py-20">
         <div className="grid md:grid-cols-2 gap-8 items-center">
           {/* Left Side - Content */}
-          <div
-            className={`space-y-6 transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
-          >
+          <div className={`space-y-6 transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
             {/* Eyebrow Text */}
             <div className="text-[11px] uppercase tracking-[0.15em] text-[#1E7A6E] dark:text-[#4FD1C5] font-semibold font-['Inter',sans-serif]">
               {t('hero.eyebrow')}
@@ -77,9 +73,7 @@ export function HeroSection() {
           </div>
 
           {/* Right Side - Image */}
-          <div
-            className={`relative transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-x-0 rotate-0' : 'opacity-0 translate-x-8 rotate-2'}`}
-          >
+          <div className={`relative transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-x-0 rotate-0' : 'opacity-0 translate-x-8 rotate-2'}`}>
             <div className="rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 group">
               <img
                 src="https://images.unsplash.com/flagged/photo-1574098335395-18cf525e45d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMGxlYXJuaW5nJTIwY2xhc3Nyb29tJTIwaW5kaWElMjB2b2x1bnRlZXJ8ZW58MXx8fHwxNzY5NzY0MDUwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
