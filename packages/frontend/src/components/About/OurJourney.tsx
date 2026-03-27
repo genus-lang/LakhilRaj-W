@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Circle } from 'lucide-react';
 
@@ -18,8 +16,8 @@ export function OurJourney({ sectionTitle, milestones }: OurJourneyProps) {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -37,17 +35,12 @@ export function OurJourney({ sectionTitle, milestones }: OurJourneyProps) {
   }, []);
 
   return (
-    <section
-      id="our-journey"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="our-journey" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Title */}
-        <div
-          className={`text-center mb-12 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-12 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[32px] md:text-[38px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif] leading-tight">
             {sectionTitle}
           </h2>
@@ -70,17 +63,13 @@ export function OurJourney({ sectionTitle, milestones }: OurJourneyProps) {
                   style={{ transitionDelay: `${index * 150}ms` }}
                 >
                   {/* Desktop: Alternating Layout */}
-                  <div
-                    className={`hidden md:flex items-center ${
-                      index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'
-                    }`}
-                  >
+                  <div className={`hidden md:flex items-center ${
+                    index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'
+                  }`}>
                     {/* Content */}
-                    <div
-                      className={`w-[calc(50%-40px)] ${
-                        index % 2 === 0 ? 'text-right pr-8' : 'text-left pl-8'
-                      }`}
-                    >
+                    <div className={`w-[calc(50%-40px)] ${
+                      index % 2 === 0 ? 'text-right pr-8' : 'text-left pl-8'
+                    }`}>
                       <div className="text-[24px] font-bold text-[#1E7A6E] dark:text-[#4FD1C5] mb-2 font-['Poppins',sans-serif]">
                         {milestone.year}
                       </div>
@@ -102,10 +91,7 @@ export function OurJourney({ sectionTitle, milestones }: OurJourneyProps) {
                   <div className="md:hidden flex items-start gap-4">
                     {/* Timeline Dot */}
                     <div className="flex-shrink-0 mt-1">
-                      <Circle
-                        size={12}
-                        className="text-[#1E7A6E] dark:text-[#4FD1C5] fill-current"
-                      />
+                      <Circle size={12} className="text-[#1E7A6E] dark:text-[#4FD1C5] fill-current" />
                     </div>
 
                     {/* Content */}
