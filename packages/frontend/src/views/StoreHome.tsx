@@ -1,6 +1,6 @@
 'use client';
-
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { storeTranslations } from '../translations/storeTranslations';
@@ -8,24 +8,12 @@ import { StoreNavbar } from '../components/Store/StoreNavbar';
 import { StoreFooter } from '../components/Store/StoreFooter';
 import { ProductCard } from '../components/Store/ProductCard';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
-import {
-  Sparkles,
-  Heart,
-  Tag,
-  ShoppingBag,
-  IndianRupee,
-  BookOpen,
-  Sprout,
-  CheckCircle,
-  Users,
-  Shield,
-  ExternalLink,
-  ArrowRight,
-} from 'lucide-react';
+import { Sparkles, Heart, Tag, ShoppingBag, IndianRupee, BookOpen, Sprout, CheckCircle, Users, Shield, ExternalLink, ArrowRight } from 'lucide-react';
 
 export default function StoreHome() {
   const { language } = useThemeLanguage();
-  const { isAuthenticated, user, isLoading } = useAuth();
+  const router = useRouter();
+  const { isAuthenticated, isLoading } = useAuth();
   const t = (key: string) => storeTranslations[key]?.[language] || key;
 
   const [isVisible, setIsVisible] = useState(false);
@@ -35,14 +23,12 @@ export default function StoreHome() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Redirect logged-in users to their appropriate home
+  // Redirect logged-in users to their personalized home
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      if (user?.isAdmin) {
-        window.location.href = '/admin';
-      }
+      router.push('/home-logged-in');
     }
-  }, [isAuthenticated, user, isLoading]);
+  }, [isLoading, isAuthenticated, router]);
 
   // Sample products
   const featuredProducts = [
@@ -50,85 +36,76 @@ export default function StoreHome() {
       id: '1',
       name: 'Natural Jute Tote Bag',
       price: 450,
-      image:
-        'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGp1dGUlMjBiYWclMjBuYXR1cmFsJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg3fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      badge: t('store.badge.handmade'),
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGp1dGUlMjBiYWclMjBuYXR1cmFsJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg3fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      badge: t('store.badge.handmade')
     },
     {
       id: '2',
       name: 'Eco-Friendly Canvas Bag',
       price: 380,
-      image:
-        'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHRvdGUlMjBiYWclMjBlY28lMjBmcmllbmRseXxlbnwxfHx8fDE3NzA1ODY0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      badge: t('store.badge.handmade'),
+      image: 'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHRvdGUlMjBiYWclMjBlY28lMjBmcmllbmRseXxlbnwxfHx8fDE3NzA1ODY0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      badge: t('store.badge.handmade')
     },
     {
       id: '3',
       name: 'Artisan Leather Pouch',
       price: 550,
-      image:
-        'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      badge: t('store.badge.handmade'),
+      image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      badge: t('store.badge.handmade')
     },
     {
       id: '4',
       name: 'Handwoven Fabric Accessories',
       price: 320,
-      image:
-        'https://images.unsplash.com/photo-1765384314198-364dd688efd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGZhYnJpYyUyMGFjY2Vzc29yaWVzJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      badge: t('store.badge.handmade'),
-    },
+      image: 'https://images.unsplash.com/photo-1765384314198-364dd688efd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGZhYnJpYyUyMGFjY2Vzc29yaWVzJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      badge: t('store.badge.handmade')
+    }
   ];
 
   const whyBuyCards = [
     { icon: Sparkles, title: t('store.why.title1'), desc: t('store.why.desc1') },
     { icon: Heart, title: t('store.why.title2'), desc: t('store.why.desc2') },
-    { icon: Tag, title: t('store.why.title3'), desc: t('store.why.desc3') },
+    { icon: Tag, title: t('store.why.title3'), desc: t('store.why.desc3') }
   ];
 
   const impactSteps = [
     { icon: ShoppingBag, title: t('store.impact.step1.title'), desc: t('store.impact.step1.desc') },
     { icon: IndianRupee, title: t('store.impact.step2.title'), desc: t('store.impact.step2.desc') },
     { icon: BookOpen, title: t('store.impact.step3.title'), desc: t('store.impact.step3.desc') },
-    { icon: Sprout, title: t('store.impact.step4.title'), desc: t('store.impact.step4.desc') },
+    { icon: Sprout, title: t('store.impact.step4.title'), desc: t('store.impact.step4.desc') }
   ];
 
   const categories = [
     {
       name: t('store.category.bags'),
-      image:
-        'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGp1dGUlMjBiYWclMjBuYXR1cmFsJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg3fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGp1dGUlMjBiYWclMjBuYXR1cmFsJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg3fDA&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
       name: t('store.category.accessories'),
-      image:
-        'https://images.unsplash.com/photo-1765384314198-364dd688efd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGZhYnJpYyUyMGFjY2Vzc29yaWVzJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: 'https://images.unsplash.com/photo-1765384314198-364dd688efd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGZhYnJpYyUyMGFjY2Vzc29yaWVzJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
       name: t('store.category.eco'),
-      image:
-        'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHRvdGUlMjBiYWclMjBlY28lMjBmcmllbmRseXxlbnwxfHx8fDE3NzA1ODY0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    },
+      image: 'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHRvdGUlMjBiYWclMjBlY28lMjBmcmllbmRseXxlbnwxfHx8fDE3NzA1ODY0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080'
+    }
   ];
 
   const trustItems = [
     { text: t('store.trust.handmade') },
     { text: t('store.trust.empowerment') },
     { text: t('store.trust.ethical') },
-    { text: t('store.trust.linked') },
+    { text: t('store.trust.linked') }
   ];
 
   return (
     <>
       <StoreNavbar cartCount={0} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F]">
         {/* SECTION 1: HERO */}
         <section className="py-16 md:py-20 px-4">
           <div className="max-w-[1400px] mx-auto">
-            <div
-              className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-            >
+            <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
               {/* Left: Text */}
               <div className="space-y-6">
                 <p className="text-[12px] uppercase tracking-widest text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold font-['Inter',sans-serif]">
@@ -141,16 +118,10 @@ export default function StoreHome() {
                   {t('store.hero.subtext')}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                  <a
-                    href="/shop"
-                    className="px-8 py-3.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[15px] hover:shadow-xl transition-all duration-300 hover:scale-[1.02] font-['Inter',sans-serif] text-center"
-                  >
+                  <a href="/shop" className="px-8 py-3.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[15px] hover:shadow-xl transition-all duration-300 hover:scale-[1.02] font-['Inter',sans-serif] text-center">
                     🛒 {t('store.hero.cta')}
                   </a>
-                  <a
-                    href="#artisans"
-                    className="flex items-center justify-center gap-2 px-8 py-3.5 text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold text-[15px] hover:gap-3 transition-all font-['Inter',sans-serif]"
-                  >
+                  <a href="#artisans" className="flex items-center justify-center gap-2 px-8 py-3.5 text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold text-[15px] hover:gap-3 transition-all font-['Inter',sans-serif]">
                     {t('store.hero.secondary')} <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -175,10 +146,7 @@ export default function StoreHome() {
           <div className="max-w-[1400px] mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {whyBuyCards.map((card, index) => (
-                <div
-                  key={index}
-                  className="flex flex-col items-center text-center p-6 bg-[#FAF9F7] dark:bg-[#0F0F0F] rounded-xl border border-[#E5E5E5] dark:border-[#3A3A3A] hover:shadow-md transition-all"
-                >
+                <div key={index} className="flex flex-col items-center text-center p-6 bg-[#FAF9F7] dark:bg-[#0F0F0F] rounded-xl border border-[#E5E5E5] dark:border-[#3A3A3A] hover:shadow-md transition-all">
                   <div className="w-12 h-12 mb-4 flex items-center justify-center rounded-full bg-[#7A4A2E]/10 dark:bg-[#4F7C6A]/10">
                     <card.icon className="w-6 h-6 text-[#7A4A2E] dark:text-[#4F7C6A]" />
                   </div>
@@ -201,15 +169,12 @@ export default function StoreHome() {
               {t('store.featured.heading')}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              {featuredProducts.map(product => (
+              {featuredProducts.map((product) => (
                 <ProductCard key={product.id} {...product} />
               ))}
             </div>
             <div className="text-center">
-              <a
-                href="/shop"
-                className="inline-flex items-center gap-2 text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold text-[15px] hover:gap-3 transition-all font-['Inter',sans-serif]"
-              >
+              <a href="/shop" className="inline-flex items-center gap-2 text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold text-[15px] hover:gap-3 transition-all font-['Inter',sans-serif]">
                 {t('store.featured.viewAll')} <ArrowRight className="w-4 h-4" />
               </a>
             </div>
@@ -228,7 +193,7 @@ export default function StoreHome() {
                   className="w-full aspect-[4/3] object-cover"
                 />
               </div>
-
+              
               {/* Text */}
               <div className="space-y-6">
                 <h2 className="text-[32px] md:text-[40px] font-bold text-[#1F1F1F] dark:text-[#FAF9F7] leading-tight font-['Playfair_Display',serif]">
@@ -237,10 +202,7 @@ export default function StoreHome() {
                 <p className="text-[15px] text-[#6B6B6B] dark:text-[#9CA3AF] leading-relaxed font-['Inter',sans-serif]">
                   {t('store.artisans.text')}
                 </p>
-                <a
-                  href="#artisans-page"
-                  className="inline-flex items-center gap-2 text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold text-[15px] hover:gap-3 transition-all font-['Inter',sans-serif]"
-                >
+                <a href="#artisans-page" className="inline-flex items-center gap-2 text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold text-[15px] hover:gap-3 transition-all font-['Inter',sans-serif]">
                   {t('store.artisans.cta')} <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
@@ -333,10 +295,7 @@ export default function StoreHome() {
             <h2 className="text-[32px] md:text-[44px] font-bold text-[#1F1F1F] dark:text-[#FAF9F7] mb-6 font-['Playfair_Display',serif]">
               {t('store.cta.text')}
             </h2>
-            <a
-              href="/shop"
-              className="inline-block px-10 py-4 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[16px] hover:shadow-xl transition-all duration-300 hover:scale-[1.02] font-['Inter',sans-serif]"
-            >
+            <a href="/shop" className="inline-block px-10 py-4 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[16px] hover:shadow-xl transition-all duration-300 hover:scale-[1.02] font-['Inter',sans-serif]">
               🛒 {t('store.cta.button')}
             </a>
           </div>
