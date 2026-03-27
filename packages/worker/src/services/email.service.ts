@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import { logger } from '../utils/logger';
 import { renderTemplate } from '../utils/template-renderer';
 
@@ -9,41 +9,36 @@ interface EmailOptions {
   data: Record<string, any>;
 }
 
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST || 'smtp.gmail.com',
-  port: parseInt(process.env.SMTP_PORT || '587'),
-  secure: false,
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASSWORD,
-  },
-});
+const resend = new Resend(process.env.RESEND_API_KEY || 're_test');
 
 export const sendEmail = async ({ to, subject, template, data }: EmailOptions) => {
   try {
     const html = renderTemplate(template, data);
 
-    const info = await transporter.sendMail({
-      from: process.env.EMAIL_FROM || 'noreply@ngo-platform.com',
-      to,
+    const { data: resendData, error } = await resend.emails.send({
+      from: process.env.EMAIL_FROM || 'noreply@resend.dev',
+      to: [to],
       subject,
       html,
     });
 
-    logger.info(`Email sent: ${info.messageId}`);
-    return info;
+    if (error) {
+      throw error;
+    }
+
+    logger.info(`Email sent via Resend: ${resendData?.id}`);
+    return resendData;
   } catch (error) {
-    logger.error('Failed to send email:', error);
+    logger.error('Failed to send email via Resend:', error);
     throw error;
   }
 };
 
 // Verify email configuration on startup
 export const verifyEmailConfig = async () => {
-  try {
-    await transporter.verify();
-    logger.info('Email configuration verified');
-  } catch (error) {
-    logger.error('Email configuration error:', error);
+  if (!process.env.RESEND_API_KEY) {
+    logger.error('RESEND_API_KEY is not set');
+  } else {
+    logger.info('Resend API Key found');
   }
 };
