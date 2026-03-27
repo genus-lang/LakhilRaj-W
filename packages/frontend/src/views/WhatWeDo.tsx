@@ -1,5 +1,4 @@
 'use client';
-
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ChatBot } from '../components/ChatBot';
@@ -16,14 +15,14 @@ import { whatWeDoTranslations } from '../translations/whatWeDoTranslations';
 
 export default function WhatWeDo() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => {
+  const t = (key: string) => {
     const keys = key.split('.');
     let value: any = whatWeDoTranslations[language as keyof typeof whatWeDoTranslations];
-
+    
     for (const k of keys) {
       value = value?.[k];
     }
-
+    
     return value || key;
   };
 
@@ -115,7 +114,10 @@ export default function WhatWeDo() {
         />
 
         {/* 7. CTA Banner */}
-        <CTABanner text={t('cta.text')} buttonText={t('cta.button')} />
+        <CTABanner
+          text={t('cta.text')}
+          buttonText={t('cta.button')}
+        />
       </main>
 
       {/* Footer - Same as Home */}
