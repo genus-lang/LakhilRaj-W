@@ -1,5 +1,4 @@
 'use client';
-
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { ChatBot } from '../components/ChatBot';
@@ -12,14 +11,14 @@ import { faqTranslations } from '../translations/faqTranslations';
 
 export default function FAQ() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => {
+  const t = (key: string) => {
     const keys = key.split('.');
     let value: any = faqTranslations[language as keyof typeof faqTranslations];
-
+    
     for (const k of keys) {
       value = value?.[k];
     }
-
+    
     return value || key;
   };
 
