@@ -1,8 +1,6 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
-import { useAuth } from '../contexts/AuthContext';
 import { accountTranslations } from '../translations/accountTranslations';
 import { StoreNavbar } from '../components/Store/StoreNavbar';
 import { StoreFooter } from '../components/Store/StoreFooter';
@@ -10,19 +8,7 @@ import { Check, Building2 } from 'lucide-react';
 
 export default function BulkOrders() {
   const { language } = useThemeLanguage();
-  const { user, isAuthenticated, isLoading } = useAuth();
-  const t = (key: any) => accountTranslations[key]?.[language] || key;
-
-  // Require login; redirect admins to dashboard
-  useEffect(() => {
-    if (!isLoading) {
-      if (!isAuthenticated) {
-        window.location.href = '/login';
-      } else if (user?.isAdmin) {
-        window.location.href = '/admin';
-      }
-    }
-  }, [isLoading, isAuthenticated, user]);
+  const t = (key: string) => accountTranslations[key]?.[language] || key;
 
   const [formData, setFormData] = useState({
     companyName: '',
@@ -31,7 +17,7 @@ export default function BulkOrders() {
     phone: '',
     productName: '',
     quantity: '',
-    message: '',
+    message: ''
   });
 
   useEffect(() => {
@@ -49,7 +35,7 @@ export default function BulkOrders() {
       phone: '',
       productName: '',
       quantity: '',
-      message: '',
+      message: ''
     });
   };
 
@@ -57,13 +43,13 @@ export default function BulkOrders() {
     'Discounted pricing for bulk quantities',
     'GST invoice provided',
     'Dedicated account manager',
-    'Priority shipping and handling',
+    'Priority shipping and handling'
   ];
 
   return (
     <>
       <StoreNavbar cartCount={0} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] py-12 px-4">
         <div className="max-w-[1200px] mx-auto">
           {/* Header */}
@@ -124,7 +110,7 @@ export default function BulkOrders() {
                   <input
                     type="text"
                     value={formData.companyName}
-                    onChange={e => setFormData({ ...formData, companyName: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                     required
                     className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                   />
@@ -137,7 +123,7 @@ export default function BulkOrders() {
                   <input
                     type="text"
                     value={formData.contactPerson}
-                    onChange={e => setFormData({ ...formData, contactPerson: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
                     required
                     className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                   />
@@ -151,7 +137,7 @@ export default function BulkOrders() {
                     <input
                       type="email"
                       value={formData.email}
-                      onChange={e => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       required
                       className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                     />
@@ -163,7 +149,7 @@ export default function BulkOrders() {
                     <input
                       type="tel"
                       value={formData.phone}
-                      onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       required
                       className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                     />
@@ -177,7 +163,7 @@ export default function BulkOrders() {
                   <input
                     type="text"
                     value={formData.productName}
-                    onChange={e => setFormData({ ...formData, productName: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, productName: e.target.value })}
                     required
                     placeholder="e.g., Natural Jute Tote Bag or product URL"
                     className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
@@ -191,7 +177,7 @@ export default function BulkOrders() {
                   <input
                     type="number"
                     value={formData.quantity}
-                    onChange={e => setFormData({ ...formData, quantity: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
                     required
                     placeholder="e.g., 100"
                     min="10"
@@ -205,7 +191,7 @@ export default function BulkOrders() {
                   </label>
                   <textarea
                     value={formData.message}
-                    onChange={e => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={4}
                     placeholder="Additional details or customization requirements..."
                     className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A] resize-none"
