@@ -12,7 +12,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Acheter des Produits Artisanaux',
     de: 'Handgefertigte Produkte Kaufen',
     pt: 'Comprar Produtos Artesanais',
-    zh: '购买手工产品',
+    zh: '购买手工产品'
   },
   'shop.subtext': {
     en: 'Ethically made products that support women artisans and communities.',
@@ -21,7 +21,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Produits fabriqués de manière éthique qui soutiennent les artisanes et les communautés.',
     de: 'Ethisch hergestellte Produkte, die Handwerkerinnen und Gemeinschaften unterstützen.',
     pt: 'Produtos feitos eticamente que apoiam artesãs e comunidades.',
-    zh: '道德制造的产品，支持女工匠和社区。',
+    zh: '道德制造的产品，支持女工匠和社区。'
   },
   'shop.badge': {
     en: 'Handmade • Women-Led • Ethical',
@@ -30,7 +30,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Artisanal • Dirigé par des Femmes • Éthique',
     de: 'Handgefertigt • Von Frauen Geführt • Ethisch',
     pt: 'Artesanal • Liderado por Mulheres • Ético',
-    zh: '手工 • 女性主导 • 道德',
+    zh: '手工 • 女性主导 • 道德'
   },
 
   // Filters
@@ -41,7 +41,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Filtrer et Trier',
     de: 'Filtern und Sortieren',
     pt: 'Filtrar e Ordenar',
-    zh: '筛选和排序',
+    zh: '筛选和排序'
   },
   'shop.filter.category': {
     en: 'Category',
@@ -50,7 +50,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Catégorie',
     de: 'Kategorie',
     pt: 'Categoria',
-    zh: '类别',
+    zh: '类别'
   },
   'shop.filter.price': {
     en: 'Price Range',
@@ -59,7 +59,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Gamme de Prix',
     de: 'Preisspanne',
     pt: 'Faixa de Preço',
-    zh: '价格范围',
+    zh: '价格范围'
   },
   'shop.filter.sort': {
     en: 'Sort By',
@@ -68,7 +68,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Trier par',
     de: 'Sortieren nach',
     pt: 'Ordenar por',
-    zh: '排序方式',
+    zh: '排序方式'
   },
   'shop.filter.all': {
     en: 'All Products',
@@ -77,7 +77,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Tous les Produits',
     de: 'Alle Produkte',
     pt: 'Todos os Produtos',
-    zh: '所有产品',
+    zh: '所有产品'
   },
   'shop.filter.bags': {
     en: 'Handmade Bags',
@@ -86,7 +86,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Sacs Artisanaux',
     de: 'Handgefertigte Taschen',
     pt: 'Bolsas Artesanais',
-    zh: '手工包',
+    zh: '手工包'
   },
   'shop.filter.accessories': {
     en: 'Accessories',
@@ -95,7 +95,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Accessoires',
     de: 'Accessoires',
     pt: 'Acessórios',
-    zh: '配件',
+    zh: '配件'
   },
   'shop.filter.eco': {
     en: 'Eco-Friendly Products',
@@ -104,7 +104,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Produits Écologiques',
     de: 'Umweltfreundliche Produkte',
     pt: 'Produtos Ecológicos',
-    zh: '环保产品',
+    zh: '环保产品'
   },
   'shop.filter.price1': {
     en: 'Under ₹500',
@@ -113,7 +113,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Moins de ₹500',
     de: 'Unter ₹500',
     pt: 'Abaixo de ₹500',
-    zh: '₹500以下',
+    zh: '₹500以下'
   },
   'shop.filter.price2': {
     en: '₹500 – ₹1000',
@@ -122,7 +122,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: '₹500 – ₹1000',
     de: '₹500 – ₹1000',
     pt: '₹500 – ₹1000',
-    zh: '₹500 – ₹1000',
+    zh: '₹500 – ₹1000'
   },
   'shop.filter.price3': {
     en: 'Above ₹1000',
@@ -131,7 +131,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Plus de ₹1000',
     de: 'Über ₹1000',
     pt: 'Acima de ₹1000',
-    zh: '₹1000以上',
+    zh: '₹1000以上'
   },
   'shop.sort.newest': {
     en: 'Newest',
@@ -140,7 +140,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Le Plus Récent',
     de: 'Neueste',
     pt: 'Mais Novo',
-    zh: '最新',
+    zh: '最新'
   },
   'shop.sort.priceLow': {
     en: 'Price: Low to High',
@@ -149,7 +149,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Prix: Croissant',
     de: 'Preis: Niedrig bis Hoch',
     pt: 'Preço: Menor para Maior',
-    zh: '价格：从低到高',
+    zh: '价格：从低到高'
   },
   'shop.sort.priceHigh': {
     en: 'Price: High to Low',
@@ -158,7 +158,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Prix: Décroissant',
     de: 'Preis: Hoch bis Niedrig',
     pt: 'Preço: Maior para Menor',
-    zh: '价格：从高到低',
+    zh: '价格：从高到低'
   },
   'shop.filter.apply': {
     en: 'Apply',
@@ -167,7 +167,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Appliquer',
     de: 'Anwenden',
     pt: 'Aplicar',
-    zh: '应用',
+    zh: '应用'
   },
   'shop.filter.reset': {
     en: 'Reset',
@@ -176,7 +176,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Réinitialiser',
     de: 'Zurücksetzen',
     pt: 'Redefinir',
-    zh: '重置',
+    zh: '重置'
   },
 
   // Impact Reminder
@@ -187,7 +187,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Chaque produit que vous achetez soutient les artisanes et leurs familles.',
     de: 'Jedes Produkt, das Sie kaufen, unterstützt Handwerkerinnen und ihre Familien.',
     pt: 'Cada produto que você compra apoia as artesãs e suas famílias.',
-    zh: '您购买的每件产品都支持女工匠及其家人。',
+    zh: '您购买的每件产品都支持女工匠及其家人。'
   },
   'shop.impact.link': {
     en: 'Learn how',
@@ -196,7 +196,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Apprendre comment',
     de: 'Erfahren Sie wie',
     pt: 'Saiba como',
-    zh: '了解如何',
+    zh: '了解如何'
   },
 
   // Pagination
@@ -207,7 +207,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Charger Plus de Produits',
     de: 'Weitere Produkte Laden',
     pt: 'Carregar Mais Produtos',
-    zh: '加载更多产品',
+    zh: '加载更多产品'
   },
   'shop.showing': {
     en: 'Showing',
@@ -216,7 +216,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Affichage',
     de: 'Anzeigen',
     pt: 'Mostrando',
-    zh: '显示',
+    zh: '显示'
   },
   'shop.of': {
     en: 'of',
@@ -225,7 +225,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'de',
     de: 'von',
     pt: 'de',
-    zh: '的',
+    zh: '的'
   },
   'shop.products': {
     en: 'products',
@@ -234,7 +234,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'produits',
     de: 'Produkte',
     pt: 'produtos',
-    zh: '产品',
+    zh: '产品'
   },
 
   // Badges
@@ -245,7 +245,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Artisanal',
     de: 'Handgefertigt',
     pt: 'Artesanal',
-    zh: '手工制作',
+    zh: '手工制作'
   },
   'shop.badge.womenMade': {
     en: 'Women-Made',
@@ -254,7 +254,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Fait par des Femmes',
     de: 'Von Frauen Gemacht',
     pt: 'Feito por Mulheres',
-    zh: '女性制作',
+    zh: '女性制作'
   },
 
   // Size Categories
@@ -265,7 +265,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Petits Sacs',
     de: 'Kleine Taschen',
     pt: 'Bolsas Pequenas',
-    zh: '小包',
+    zh: '小包'
   },
   'shop.size.medium': {
     en: 'Medium Bags',
@@ -274,7 +274,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Sacs Moyens',
     de: 'Mittlere Taschen',
     pt: 'Bolsas Médias',
-    zh: '中包',
+    zh: '中包'
   },
   'shop.size.large': {
     en: 'Large Bags',
@@ -283,7 +283,7 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Grands Sacs',
     de: 'Große Taschen',
     pt: 'Bolsas Grandes',
-    zh: '大包',
+    zh: '大包'
   },
   'shop.shopBy': {
     en: 'Shop by Size',
@@ -292,6 +292,6 @@ export const shopTranslations: Record<string, Record<Language, string>> = {
     fr: 'Acheter par Taille',
     de: 'Nach Größe Einkaufen',
     pt: 'Comprar por Tamanho',
-    zh: '按尺寸购买',
-  },
+    zh: '按尺寸购买'
+  }
 };
