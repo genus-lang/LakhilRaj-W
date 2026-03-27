@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Monitor, Compass, Shield, Leaf } from 'lucide-react';
 
@@ -24,8 +22,8 @@ export function WhatWeDoCards({ sectionTitle, cards }: WhatWeDoCardsProps) {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -67,7 +65,7 @@ export function WhatWeDoCards({ sectionTitle, cards }: WhatWeDoCardsProps) {
 
   const getIcon = (iconType: string) => {
     const iconProps = { size: 32, className: 'text-[#1E7A6E] dark:text-[#4FD1C5]' };
-
+    
     switch (iconType) {
       case 'digital':
         return <Monitor {...iconProps} />;
@@ -83,17 +81,12 @@ export function WhatWeDoCards({ sectionTitle, cards }: WhatWeDoCardsProps) {
   };
 
   return (
-    <section
-      id="what-we-do-cards"
-      className="bg-white dark:bg-[#0B1F1D] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="what-we-do-cards" className="bg-white dark:bg-[#0B1F1D] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Title */}
-        <div
-          className={`text-center mb-10 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-10 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[32px] md:text-[38px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif] leading-tight">
             {sectionTitle}
           </h2>
@@ -110,7 +103,9 @@ export function WhatWeDoCards({ sectionTitle, cards }: WhatWeDoCardsProps) {
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               {/* Icon */}
-              <div className="mb-4">{getIcon(card.icon)}</div>
+              <div className="mb-4">
+                {getIcon(card.icon)}
+              </div>
 
               {/* Title */}
               <h3 className="text-[18px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-2 font-['Poppins',sans-serif]">
