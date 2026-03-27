@@ -4,9 +4,9 @@ export const visionMissionTranslations = {
     hero: {
       eyebrow: 'Our Direction',
       heading: 'Vision & Mission',
-      subtext: 'What drives LAKHIL RAJ WELFARE FOUNDATION and where we are headed.',
+      subtext: 'What drives Sambhav and where we are headed.',
     },
-
+    
     // Vision & Mission
     visionMission: {
       vision: {
@@ -24,7 +24,7 @@ export const visionMissionTranslations = {
         ],
       },
     },
-
+    
     // How Vision Turns Into Action
     action: {
       sectionTitle: 'How Our Vision Turns Into Action',
@@ -41,7 +41,7 @@ export const visionMissionTranslations = {
         text: 'Building confidence and life skills.',
       },
     },
-
+    
     // Guiding Principles
     principles: {
       sectionTitle: 'Guiding Principles',
@@ -62,7 +62,7 @@ export const visionMissionTranslations = {
         text: 'Long-term change over short-term fixes.',
       },
     },
-
+    
     // Alignment With Our Work
     alignment: {
       sectionTitle: 'Alignment With Our Work',
@@ -73,14 +73,14 @@ export const visionMissionTranslations = {
         'Communities participate in decision-making',
       ],
     },
-
+    
     // CTA Section
     cta: {
       text: 'Join us in building a future full of possibilities.',
-      button: 'Join LAKHIL RAJ WELFARE FOUNDATION',
+      button: 'Join Sambhav',
     },
   },
-
+  
   hi: {
     // Page Hero
     hero: {
@@ -88,7 +88,7 @@ export const visionMissionTranslations = {
       heading: 'दृष्टिकोण और मिशन',
       subtext: 'क्या संभव को प्रेरित करता है और हम कहाँ जा रहे हैं।',
     },
-
+    
     // Vision & Mission
     visionMission: {
       vision: {
@@ -106,7 +106,7 @@ export const visionMissionTranslations = {
         ],
       },
     },
-
+    
     // How Vision Turns Into Action
     action: {
       sectionTitle: 'हमारा दृष्टिकोण कैसे कार्य में बदलता है',
@@ -123,7 +123,7 @@ export const visionMissionTranslations = {
         text: 'आत्मविश्वास और जीवन कौशल का निर्माण।',
       },
     },
-
+    
     // Guiding Principles
     principles: {
       sectionTitle: 'मार्गदर्शक सिद्धांत',
@@ -144,7 +144,7 @@ export const visionMissionTranslations = {
         text: 'अल्पकालिक सुधारों पर दीर्घकालिक परिवर्तन।',
       },
     },
-
+    
     // Alignment With Our Work
     alignment: {
       sectionTitle: 'हमारे काम के साथ संरेखण',
@@ -155,28 +155,27 @@ export const visionMissionTranslations = {
         'समुदाय निर्णय लेने में भाग लेते हैं',
       ],
     },
-
+    
     // CTA Section
     cta: {
       text: 'संभावनाओं से भरे भविष्य के निर्माण में हमसे जुड़ें।',
       button: 'संभव में शामिल हों',
     },
   },
-
+  
   es: {
     // Page Hero
     hero: {
       eyebrow: 'Nuestra Dirección',
       heading: 'Visión y Misión',
-      subtext: 'Lo que impulsa a LAKHIL RAJ WELFARE FOUNDATION y hacia dónde nos dirigimos.',
+      subtext: 'Lo que impulsa a Sambhav y hacia dónde nos dirigimos.',
     },
-
+    
     // Vision & Mission
     visionMission: {
       vision: {
         heading: 'Nuestra Visión',
-        statement:
-          'Una sociedad donde cada niño tenga igual acceso a la educación y las oportunidades.',
+        statement: 'Una sociedad donde cada niño tenga igual acceso a la educación y las oportunidades.',
       },
       mission: {
         heading: 'Nuestra Misión',
@@ -189,7 +188,7 @@ export const visionMissionTranslations = {
         ],
       },
     },
-
+    
     // How Vision Turns Into Action
     action: {
       sectionTitle: 'Cómo Nuestra Visión Se Convierte en Acción',
@@ -206,7 +205,7 @@ export const visionMissionTranslations = {
         text: 'Construyendo confianza y habilidades para la vida.',
       },
     },
-
+    
     // Guiding Principles
     principles: {
       sectionTitle: 'Principios Rectores',
@@ -227,7 +226,7 @@ export const visionMissionTranslations = {
         text: 'Cambio a largo plazo sobre soluciones a corto plazo.',
       },
     },
-
+    
     // Alignment With Our Work
     alignment: {
       sectionTitle: 'Alineación Con Nuestro Trabajo',
@@ -238,28 +237,27 @@ export const visionMissionTranslations = {
         'Las comunidades participan en la toma de decisiones',
       ],
     },
-
+    
     // CTA Section
     cta: {
       text: 'Únete a nosotros en la construcción de un futuro lleno de posibilidades.',
-      button: 'Únete a LAKHIL RAJ WELFARE FOUNDATION',
+      button: 'Únete a Sambhav',
     },
   },
-
+  
   fr: {
     // Page Hero
     hero: {
       eyebrow: 'Notre Direction',
       heading: 'Vision et Mission',
-      subtext: 'Ce qui motive LAKHIL RAJ WELFARE FOUNDATION et où nous allons.',
+      subtext: 'Ce qui motive Sambhav et où nous allons.',
     },
-
+    
     // Vision & Mission
     visionMission: {
       vision: {
         heading: 'Notre Vision',
-        statement:
-          "Une société où chaque enfant a un accès égal à l'éducation et aux opportunités.",
+        statement: 'Une société où chaque enfant a un accès égal à l\'éducation et aux opportunités.',
       },
       mission: {
         heading: 'Notre Mission',
@@ -272,13 +270,13 @@ export const visionMissionTranslations = {
         ],
       },
     },
-
+    
     // How Vision Turns Into Action
     action: {
       sectionTitle: 'Comment Notre Vision Se Transforme en Action',
       education: {
         title: 'Éducation',
-        text: "Apporter l'apprentissage au-delà des salles de classe.",
+        text: 'Apporter l\'apprentissage au-delà des salles de classe.',
       },
       awareness: {
         title: 'Sensibilisation',
@@ -289,13 +287,13 @@ export const visionMissionTranslations = {
         text: 'Construire la confiance et les compétences de vie.',
       },
     },
-
+    
     // Guiding Principles
     principles: {
       sectionTitle: 'Principes Directeurs',
       childCentric: {
-        title: "Centré sur l'Enfant",
-        text: "Chaque décision commence avec l'enfant.",
+        title: 'Centré sur l\'Enfant',
+        text: 'Chaque décision commence avec l\'enfant.',
       },
       communityDriven: {
         title: 'Piloté par la Communauté',
@@ -303,14 +301,14 @@ export const visionMissionTranslations = {
       },
       inclusive: {
         title: 'Inclusif',
-        text: "L'éducation pour tous, sans barrières.",
+        text: 'L\'éducation pour tous, sans barrières.',
       },
       sustainable: {
         title: 'Impact Durable',
         text: 'Changement à long terme plutôt que solutions à court terme.',
       },
     },
-
+    
     // Alignment With Our Work
     alignment: {
       sectionTitle: 'Alignement Avec Notre Travail',
@@ -321,28 +319,27 @@ export const visionMissionTranslations = {
         'Les communautés participent à la prise de décision',
       ],
     },
-
+    
     // CTA Section
     cta: {
       text: 'Rejoignez-nous pour construire un avenir plein de possibilités.',
-      button: 'Rejoindre LAKHIL RAJ WELFARE FOUNDATION',
+      button: 'Rejoindre Sambhav',
     },
   },
-
+  
   de: {
     // Page Hero
     hero: {
       eyebrow: 'Unsere Richtung',
       heading: 'Vision und Mission',
-      subtext: 'Was LAKHIL RAJ WELFARE FOUNDATION antreibt und wohin wir gehen.',
+      subtext: 'Was Sambhav antreibt und wohin wir gehen.',
     },
-
+    
     // Vision & Mission
     visionMission: {
       vision: {
         heading: 'Unsere Vision',
-        statement:
-          'Eine Gesellschaft, in der jedes Kind gleichen Zugang zu Bildung und Chancen hat.',
+        statement: 'Eine Gesellschaft, in der jedes Kind gleichen Zugang zu Bildung und Chancen hat.',
       },
       mission: {
         heading: 'Unsere Mission',
@@ -355,7 +352,7 @@ export const visionMissionTranslations = {
         ],
       },
     },
-
+    
     // How Vision Turns Into Action
     action: {
       sectionTitle: 'Wie Unsere Vision In Handlung Umgesetzt Wird',
@@ -372,7 +369,7 @@ export const visionMissionTranslations = {
         text: 'Selbstvertrauen und Lebenskompetenzen aufbauen.',
       },
     },
-
+    
     // Guiding Principles
     principles: {
       sectionTitle: 'Leitprinzipien',
@@ -393,7 +390,7 @@ export const visionMissionTranslations = {
         text: 'Langfristige Veränderung statt kurzfristige Lösungen.',
       },
     },
-
+    
     // Alignment With Our Work
     alignment: {
       sectionTitle: 'Ausrichtung Mit Unserer Arbeit',
@@ -404,22 +401,22 @@ export const visionMissionTranslations = {
         'Gemeinschaften nehmen an Entscheidungen teil',
       ],
     },
-
+    
     // CTA Section
     cta: {
       text: 'Schließen Sie sich uns an, um eine Zukunft voller Möglichkeiten aufzubauen.',
-      button: 'LAKHIL RAJ WELFARE FOUNDATION Beitreten',
+      button: 'Sambhav Beitreten',
     },
   },
-
+  
   pt: {
     // Page Hero
     hero: {
       eyebrow: 'Nossa Direção',
       heading: 'Visão e Missão',
-      subtext: 'O que impulsiona LAKHIL RAJ WELFARE FOUNDATION e para onde estamos indo.',
+      subtext: 'O que impulsiona Sambhav e para onde estamos indo.',
     },
-
+    
     // Vision & Mission
     visionMission: {
       vision: {
@@ -437,7 +434,7 @@ export const visionMissionTranslations = {
         ],
       },
     },
-
+    
     // How Vision Turns Into Action
     action: {
       sectionTitle: 'Como Nossa Visão Se Transforma em Ação',
@@ -454,7 +451,7 @@ export const visionMissionTranslations = {
         text: 'Construindo confiança e habilidades para a vida.',
       },
     },
-
+    
     // Guiding Principles
     principles: {
       sectionTitle: 'Princípios Orientadores',
@@ -475,7 +472,7 @@ export const visionMissionTranslations = {
         text: 'Mudança a longo prazo sobre soluções a curto prazo.',
       },
     },
-
+    
     // Alignment With Our Work
     alignment: {
       sectionTitle: 'Alinhamento Com Nosso Trabalho',
@@ -486,22 +483,22 @@ export const visionMissionTranslations = {
         'Comunidades participam na tomada de decisões',
       ],
     },
-
+    
     // CTA Section
     cta: {
       text: 'Junte-se a nós na construção de um futuro cheio de possibilidades.',
-      button: 'Junte-se a LAKHIL RAJ WELFARE FOUNDATION',
+      button: 'Junte-se a Sambhav',
     },
   },
-
+  
   zh: {
     // Page Hero
     hero: {
       eyebrow: '我们的方向',
       heading: '愿景与使命',
-      subtext: '驱动LAKHIL RAJ WELFARE FOUNDATION的力量以及我们的前进方向。',
+      subtext: '驱动Sambhav的力量以及我们的前进方向。',
     },
-
+    
     // Vision & Mission
     visionMission: {
       vision: {
@@ -519,7 +516,7 @@ export const visionMissionTranslations = {
         ],
       },
     },
-
+    
     // How Vision Turns Into Action
     action: {
       sectionTitle: '我们的愿景如何转化为行动',
@@ -536,7 +533,7 @@ export const visionMissionTranslations = {
         text: '建立信心和生活技能。',
       },
     },
-
+    
     // Guiding Principles
     principles: {
       sectionTitle: '指导原则',
@@ -557,7 +554,7 @@ export const visionMissionTranslations = {
         text: '长期变革优于短期解决方案。',
       },
     },
-
+    
     // Alignment With Our Work
     alignment: {
       sectionTitle: '与我们工作的一致性',
@@ -568,11 +565,11 @@ export const visionMissionTranslations = {
         '社区参与决策',
       ],
     },
-
+    
     // CTA Section
     cta: {
       text: '加入我们，共同建设充满可能性的未来。',
-      button: '加入LAKHIL RAJ WELFARE FOUNDATION',
+      button: '加入Sambhav',
     },
   },
 };
