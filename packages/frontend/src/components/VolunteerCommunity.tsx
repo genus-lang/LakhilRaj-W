@@ -1,5 +1,3 @@
-'use client';
-
 import { GraduationCap, Code, Megaphone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
@@ -14,8 +12,8 @@ export function VolunteerCommunity() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -53,18 +51,13 @@ export function VolunteerCommunity() {
   ];
 
   return (
-    <section
-      id="volunteer-section"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="volunteer-section" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           {/* Left - Content */}
-          <div
-            className={`space-y-6 transition-all duration-700 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
-            }`}
-          >
+          <div className={`space-y-6 transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
+          }`}>
             <h2 className="text-[32px] md:text-[38px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif] leading-tight">
               {t('volunteer.heading')}
             </h2>
@@ -105,11 +98,9 @@ export function VolunteerCommunity() {
           </div>
 
           {/* Right - Image */}
-          <div
-            className={`transition-all duration-700 delay-300 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
-            }`}
-          >
+          <div className={`transition-all duration-700 delay-300 ${
+            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
+          }`}>
             <div className="rounded-[16px] overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
               <ImageWithFallback
                 src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2b2x1bnRlZXJzJTIwd29ya2luZyUyMHRvZ2V0aGVyfGVufDF8fHx8MTc2OTc2NDYyMHww&ixlib=rb-4.1.0&q=80&w=1080"
