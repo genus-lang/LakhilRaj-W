@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { GraduationCap, Shield, Users, Heart, Eye, Leaf } from 'lucide-react';
 
@@ -14,22 +12,22 @@ interface OurValuesProps {
   sustainability: { title: string; description: string };
 }
 
-export function OurValues({
-  sectionTitle,
+export function OurValues({ 
+  sectionTitle, 
   subtitle,
-  educationFirst,
-  integrity,
-  community,
-  inclusion,
-  transparency,
-  sustainability,
+  educationFirst, 
+  integrity, 
+  community, 
+  inclusion, 
+  transparency, 
+  sustainability 
 }: OurValuesProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -86,17 +84,12 @@ export function OurValues({
   ];
 
   return (
-    <section
-      id="our-values"
-      className="bg-white dark:bg-[#0B1F1D] py-14 md:py-18 transition-colors duration-200"
-    >
+    <section id="our-values" className="bg-white dark:bg-[#0B1F1D] py-14 md:py-18 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
-        <div
-          className={`text-center mb-12 max-w-[700px] mx-auto transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-12 max-w-[700px] mx-auto transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[30px] md:text-[36px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-3 font-['Poppins',sans-serif]">
             {sectionTitle}
           </h2>
@@ -116,10 +109,10 @@ export function OurValues({
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               {/* Icon */}
-              <div
-                className={`w-16 h-16 bg-gradient-to-br ${value.gradient} rounded-2xl flex items-center justify-center mb-5 shadow-lg`}
-              >
-                <div className="text-white">{value.icon}</div>
+              <div className={`w-16 h-16 bg-gradient-to-br ${value.gradient} rounded-2xl flex items-center justify-center mb-5 shadow-lg`}>
+                <div className="text-white">
+                  {value.icon}
+                </div>
               </div>
 
               {/* Title */}
