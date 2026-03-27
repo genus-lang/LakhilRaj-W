@@ -1,8 +1,17 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { Search, Plus, MoreVertical, Edit, Copy, Eye, Power, Trash2, Filter } from 'lucide-react';
+import {
+  Search,
+  Plus,
+  MoreVertical,
+  Edit,
+  Copy,
+  Eye,
+  Power,
+  Trash2,
+  Filter
+} from 'lucide-react';
 
 interface Product {
   id: string;
@@ -15,81 +24,72 @@ interface Product {
   image: string;
 }
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-
 export default function AdminProducts() {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
-  const [loadingData, setLoadingData] = useState(true);
-
-  useEffect(() => {
-    if (!isLoading && (!isAuthenticated || !user?.isAdmin)) {
-      window.location.href = '/login';
+  const [products, setProducts] = useState<Product[]>([
+    {
+      id: '1',
+      name: 'Natural Jute Tote Bag',
+      sku: 'NJTB-001',
+      price: 450,
+      stock: 24,
+      status: 'active',
+      updatedAt: '2h ago',
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?w=100'
+    },
+    {
+      id: '2',
+      name: 'Artisan Leather Pouch',
+      sku: 'ALP-002',
+      price: 550,
+      stock: 12,
+      status: 'active',
+      updatedAt: '5h ago',
+      image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?w=100'
+    },
+    {
+      id: '3',
+      name: 'Handwoven Cotton Scarf',
+      sku: 'HCS-003',
+      price: 380,
+      stock: 5,
+      status: 'active',
+      updatedAt: '1d ago',
+      image: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=100'
+    },
+    {
+      id: '4',
+      name: 'Eco-Friendly Canvas Bag',
+      sku: 'EFCB-004',
+      price: 380,
+      stock: 0,
+      status: 'disabled',
+      updatedAt: '2d ago',
+      image: 'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?w=100'
     }
-  }, [isAuthenticated, user, isLoading]);
-
-  const [products, setProducts] = useState<Product[]>([]);
+  ]);
 
   useEffect(() => {
-    if (isAuthenticated && user?.isAdmin) {
-      fetchProducts();
+    if (!isAuthenticated || !user?.isAdmin) {
+      window.location.href = '/login';
     }
   }, [isAuthenticated, user]);
 
-  const fetchProducts = async () => {
-    try {
-      setLoadingData(true);
-      const token = localStorage.getItem('accessToken');
-      const res = await fetch(`${API}/products?limit=50`, {
-        headers: { Authorization: `Bearer ${token}` },
-        credentials: 'include',
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const mapped = (data.products ?? []).map((p: any) => ({
-          id: p.id,
-          name: p.name,
-          sku: p.id.slice(0, 8).toUpperCase(),
-          price: p.price,
-          stock: p.stock,
-          status: p.isActive ? (p.stock > 0 ? 'active' : 'disabled') : 'disabled',
-          updatedAt: new Date(p.updatedAt).toLocaleDateString('en-IN', {
-            day: 'numeric',
-            month: 'short',
-          }),
-          image: p.image ?? '',
-        }));
-        setProducts(mapped);
-      }
-    } catch (err) {
-      console.error('Failed to fetch products:', err);
-    } finally {
-      setLoadingData(false);
-    }
-  };
-
-  const filteredProducts = products.filter(p => {
-    if (!searchQuery.trim()) return true;
-    const q = searchQuery.toLowerCase();
-    return p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
-  });
-
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active':
-        return 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300';
-      case 'draft':
-        return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
-      case 'disabled':
-        return 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300';
-      default:
-        return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
+      case 'active': return 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300';
+      case 'draft': return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
+      case 'disabled': return 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
 
   const toggleProductSelection = (id: string) => {
-    setSelectedProducts(prev => (prev.includes(id) ? prev.filter(p => p !== id) : [...prev, id]));
+    setSelectedProducts(prev =>
+      prev.includes(id) ? prev.filter(p => p !== id) : [...prev, id]
+    );
   };
 
   const toggleAllProducts = () => {
@@ -106,11 +106,11 @@ export default function AdminProducts() {
     setSelectedProducts([]);
   };
 
-  const handleProductAction = async (action: string, productId: string) => {
-    const token = localStorage.getItem('accessToken');
+  const handleProductAction = (action: string, productId: string) => {
+    console.log('Product action:', action, productId);
     switch (action) {
       case 'view':
-        window.open(`/product/${productId}`, '_blank');
+        window.open('/product', '_blank');
         break;
       case 'edit':
         window.location.href = `/admin/products/${productId}/edit`;
@@ -120,67 +120,57 @@ export default function AdminProducts() {
         break;
       case 'disable':
         if (confirm('Disable this product?')) {
-          try {
-            await fetch(`${API}/products/${productId}`, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-              credentials: 'include',
-              body: JSON.stringify({ isActive: false }),
-            });
-            setProducts(prev =>
-              prev.map(p => (p.id === productId ? { ...p, status: 'disabled' } : p))
-            );
-          } catch (err) {
-            console.error(err);
-          }
+          setProducts(prev =>
+            prev.map(p => p.id === productId ? { ...p, status: 'disabled' } : p)
+          );
         }
         break;
       case 'delete':
         if (confirm('Delete this product permanently?')) {
-          try {
-            await fetch(`${API}/products/${productId}`, {
-              method: 'DELETE',
-              headers: { Authorization: `Bearer ${token}` },
-              credentials: 'include',
-            });
-            setProducts(prev => prev.filter(p => p.id !== productId));
-          } catch (err) {
-            console.error(err);
-          }
+          setProducts(prev => prev.filter(p => p.id !== productId));
         }
         break;
     }
   };
 
-  if (isLoading) return null;
-
   return (
-    <div>
-      {/* Search + Actions */}
-      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
-        <div className="flex items-center justify-end px-4 md:px-6 py-3 gap-3">
-          {/* Search */}
-          <div className="hidden md:flex items-center gap-2 px-3 py-2 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg">
-            <Search className="w-4 h-4 text-[#6B7280] dark:text-[#9CA3AF]" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search SKU / Name"
-              className="bg-transparent border-none outline-none text-[13px] w-[200px]"
-            />
+    <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0F0F0F]">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-50 bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
+        <div className="flex items-center justify-between px-4 md:px-6 py-4">
+          <div className="flex items-center gap-4">
+            <a href="/admin" className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E]">
+              ← Dashboard
+            </a>
+            <h1 className="text-[20px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
+              Products
+            </h1>
           </div>
 
-          {/* Add Product Button */}
-          <button
-            onClick={() => (window.location.href = '/admin/products/add')}
-            className="flex items-center gap-2 px-4 py-2 bg-[#1E7A6E] text-white rounded-lg text-[13px] font-semibold hover:bg-[#176559] transition-all"
-          >
-            <Plus className="w-4 h-4" />
-            <span className="hidden md:inline">Add Product</span>
-          </button>
+          <div className="flex items-center gap-3">
+            {/* Search */}
+            <div className="hidden md:flex items-center gap-2 px-3 py-2 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg">
+              <Search className="w-4 h-4 text-[#6B7280] dark:text-[#9CA3AF]" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search SKU / Name"
+                className="bg-transparent border-none outline-none text-[13px] w-[200px]"
+              />
+            </div>
+
+            {/* Add Product Button */}
+            <button
+              onClick={() => window.location.href = '/admin/products/new'}
+              className="flex items-center gap-2 px-4 py-2 bg-[#1E7A6E] text-white rounded-lg text-[13px] font-semibold hover:bg-[#176559] transition-all"
+            >
+              <Plus className="w-4 h-4" />
+              <span className="hidden md:inline">Add Product</span>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       {/* Filters & Bulk Actions */}
       <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
@@ -265,11 +255,8 @@ export default function AdminProducts() {
                 </tr>
               </thead>
               <tbody>
-                {filteredProducts.map(product => (
-                  <tr
-                    key={product.id}
-                    className="border-t border-[#E5E7EB] dark:border-[#374151] hover:bg-[#F9FAFB] dark:hover:bg-[#0F0F0F]"
-                  >
+                {products.map((product) => (
+                  <tr key={product.id} className="border-t border-[#E5E7EB] dark:border-[#374151] hover:bg-[#F9FAFB] dark:hover:bg-[#0F0F0F]">
                     <td className="px-4 py-3">
                       <input
                         type="checkbox"
@@ -297,16 +284,12 @@ export default function AdminProducts() {
                       ₹{product.price}
                     </td>
                     <td className="px-4 py-3">
-                      <span
-                        className={`text-[13px] font-semibold ${product.stock < 10 ? 'text-red-600' : 'text-[#1F1F1F] dark:text-[#FFFFFF]'}`}
-                      >
+                      <span className={`text-[13px] font-semibold ${product.stock < 10 ? 'text-red-600' : 'text-[#1F1F1F] dark:text-[#FFFFFF]'}`}>
                         {product.stock}
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <span
-                        className={`px-2 py-1 rounded-full text-[11px] font-semibold ${getStatusColor(product.status)}`}
-                      >
+                      <span className={`px-2 py-1 rounded-full text-[11px] font-semibold ${getStatusColor(product.status)}`}>
                         {product.status.charAt(0).toUpperCase() + product.status.slice(1)}
                       </span>
                     </td>
