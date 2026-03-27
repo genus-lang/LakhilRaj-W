@@ -118,8 +118,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const register = async (name: string, email: string, password: string) => {
     const { data } = await api.post('/auth/register', { name, email, password });
-    localStorage.setItem('accessToken', data.accessToken);
-    setUser({ ...data.user, isAdmin: data.user.role === 'ADMIN' || data.user.role === 'admin' });
+    // We do NOT log the user in immediately. They need to verify their email.
+    return data;
   };
 
   const logout = async () => {
