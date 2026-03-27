@@ -1,5 +1,4 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { supportTranslations } from '../translations/supportTranslations';
@@ -9,7 +8,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 
 export default function ShippingReturns() {
   const { language } = useThemeLanguage();
-  const t = (key: any) => supportTranslations[key]?.[language] || key;
+  const t = (key: string) => supportTranslations[key]?.[language] || key;
 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -20,35 +19,30 @@ export default function ShippingReturns() {
   const faqs = [
     {
       question: 'When will my order arrive?',
-      answer:
-        'Orders are processed within 24-48 hours and delivered within 3-7 business days depending on your location.',
+      answer: 'Orders are processed within 24-48 hours and delivered within 3-7 business days depending on your location.'
     },
     {
       question: 'How do I initiate a return?',
-      answer:
-        'Contact us within 7 days of delivery with your order ID. Our team will guide you through the return process.',
+      answer: 'Contact us within 7 days of delivery with your order ID. Our team will guide you through the return process.'
     },
     {
       question: 'When will I get my refund?',
-      answer:
-        'Refunds are processed within 5-7 business days after we receive the returned item. The amount will be credited to your original payment method.',
+      answer: 'Refunds are processed within 5-7 business days after we receive the returned item. The amount will be credited to your original payment method.'
     },
     {
       question: 'Is Cash on Delivery available?',
-      answer:
-        'Yes, Cash on Delivery is available on eligible locations. You can select this option during checkout.',
+      answer: 'Yes, Cash on Delivery is available on eligible locations. You can select this option during checkout.'
     },
     {
       question: 'Do you ship internationally?',
-      answer:
-        'Currently, we ship across India only. International shipping will be available soon.',
-    },
+      answer: 'Currently, we ship across India only. International shipping will be available soon.'
+    }
   ];
 
   return (
     <>
       <StoreNavbar cartCount={0} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] py-12 px-4">
         <div className="max-w-[900px] mx-auto">
           {/* Header */}
@@ -89,7 +83,7 @@ export default function ShippingReturns() {
                   <span>Orders are shipped via trusted courier partners.</span>
                 </li>
               </ul>
-
+              
               <div className="mt-6 pt-6 border-t border-[#E5E5E5] dark:border-[#3A3A3A]">
                 <p className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 font-['Inter',sans-serif]">
                   Delivery Coverage
