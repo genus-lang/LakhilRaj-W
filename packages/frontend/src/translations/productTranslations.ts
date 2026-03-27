@@ -12,7 +12,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Marque',
     de: 'Marke',
     pt: 'Marca',
-    zh: '品牌',
+    zh: '品牌'
   },
   'product.ratings': {
     en: 'ratings',
@@ -21,7 +21,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'évaluations',
     de: 'Bewertungen',
     pt: 'avaliações',
-    zh: '评分',
+    zh: '评分'
   },
   'product.mrp': {
     en: 'MRP',
@@ -30,7 +30,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'PVC',
     de: 'UVP',
     pt: 'PVP',
-    zh: '建议零售价',
+    zh: '建议零售价'
   },
   'product.off': {
     en: 'off',
@@ -39,7 +39,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'réduction',
     de: 'Rabatt',
     pt: 'desconto',
-    zh: '折扣',
+    zh: '折扣'
   },
   'product.inclusive': {
     en: 'Inclusive of all taxes',
@@ -48,7 +48,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Taxes incluses',
     de: 'Inklusive aller Steuern',
     pt: 'Impostos inclusos',
-    zh: '含所有税费',
+    zh: '含所有税费'
   },
   'product.size': {
     en: 'Size',
@@ -57,7 +57,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Taille',
     de: 'Größe',
     pt: 'Tamanho',
-    zh: '尺寸',
+    zh: '尺寸'
   },
   'product.color': {
     en: 'Color',
@@ -66,7 +66,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Couleur',
     de: 'Farbe',
     pt: 'Cor',
-    zh: '颜色',
+    zh: '颜色'
   },
   'product.addToCart': {
     en: 'Add to Cart',
@@ -75,7 +75,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Ajouter au Panier',
     de: 'In den Warenkorb',
     pt: 'Adicionar ao Carrinho',
-    zh: '添加到购物车',
+    zh: '添加到购物车'
   },
   'product.buyNow': {
     en: 'Buy Now',
@@ -84,7 +84,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Acheter Maintenant',
     de: 'Jetzt Kaufen',
     pt: 'Comprar Agora',
-    zh: '立即购买',
+    zh: '立即购买'
   },
   'product.wishlist': {
     en: 'Wishlist',
@@ -93,7 +93,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Liste de Souhaits',
     de: 'Wunschliste',
     pt: 'Lista de Desejos',
-    zh: '心愿单',
+    zh: '心愿单'
   },
 
   // Highlights
@@ -104,7 +104,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Points Clés',
     de: 'Hauptmerkmale',
     pt: 'Destaques Principais',
-    zh: '主要亮点',
+    zh: '主要亮点'
   },
 
   // Offers & Delivery
@@ -115,7 +115,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Offres',
     de: 'Angebote',
     pt: 'Ofertas',
-    zh: '优惠',
+    zh: '优惠'
   },
   'product.delivery': {
     en: 'Delivery',
@@ -124,7 +124,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livraison',
     de: 'Lieferung',
     pt: 'Entrega',
-    zh: '配送',
+    zh: '配送'
   },
   'product.enterPincode': {
     en: 'Enter Pincode',
@@ -133,7 +133,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Entrez le Code Postal',
     de: 'Postleitzahl Eingeben',
     pt: 'Digite o CEP',
-    zh: '输入邮编',
+    zh: '输入邮编'
   },
   'product.check': {
     en: 'Check',
@@ -142,7 +142,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Vérifier',
     de: 'Prüfen',
     pt: 'Verificar',
-    zh: '检查',
+    zh: '检查'
   },
   'product.deliveryBy': {
     en: 'Delivery by',
@@ -151,7 +151,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livraison le',
     de: 'Lieferung bis',
     pt: 'Entrega até',
-    zh: '送达日期',
+    zh: '送达日期'
   },
   'product.freeShipping': {
     en: 'Free Shipping',
@@ -160,7 +160,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Livraison Gratuite',
     de: 'Kostenloser Versand',
     pt: 'Frete Grátis',
-    zh: '免费送货',
+    zh: '免费送货'
   },
   'product.replacement': {
     en: '7 Days Replacement',
@@ -169,7 +169,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: '7 Jours de Remplacement',
     de: '7 Tage Ersatz',
     pt: '7 Dias de Substituição',
-    zh: '7天更换',
+    zh: '7天更换'
   },
 
   // Description
@@ -180,7 +180,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Description du Produit',
     de: 'Produktbeschreibung',
     pt: 'Descrição do Produto',
-    zh: '产品描述',
+    zh: '产品描述'
   },
   'product.readMore': {
     en: 'Read More',
@@ -189,7 +189,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Lire Plus',
     de: 'Mehr Lesen',
     pt: 'Leia Mais',
-    zh: '阅读更多',
+    zh: '阅读更多'
   },
   'product.readLess': {
     en: 'Read Less',
@@ -198,7 +198,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Lire Moins',
     de: 'Weniger Lesen',
     pt: 'Leia Menos',
-    zh: '收起',
+    zh: '收起'
   },
 
   // Specifications
@@ -209,7 +209,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Spécifications',
     de: 'Spezifikationen',
     pt: 'Especificações',
-    zh: '规格',
+    zh: '规格'
   },
 
   // Reviews
@@ -220,7 +220,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Avis et Évaluations',
     de: 'Bewertungen und Rezensionen',
     pt: 'Avaliações e Classificações',
-    zh: '评论和评分',
+    zh: '评论和评分'
   },
   'product.basedOn': {
     en: 'Based on',
@@ -229,7 +229,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Basé sur',
     de: 'Basierend auf',
     pt: 'Baseado em',
-    zh: '基于',
+    zh: '基于'
   },
   'product.verifiedPurchase': {
     en: 'Verified Purchase',
@@ -238,7 +238,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Achat Vérifié',
     de: 'Verifizierter Kauf',
     pt: 'Compra Verificada',
-    zh: '已验证购买',
+    zh: '已验证购买'
   },
   'product.writeReview': {
     en: 'Write a Review',
@@ -247,7 +247,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Écrire un Avis',
     de: 'Bewertung Schreiben',
     pt: 'Escrever uma Avaliação',
-    zh: '写评论',
+    zh: '写评论'
   },
   'product.yourRating': {
     en: 'Your Rating',
@@ -256,7 +256,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Votre Évaluation',
     de: 'Ihre Bewertung',
     pt: 'Sua Avaliação',
-    zh: '您的评分',
+    zh: '您的评分'
   },
   'product.yourReview': {
     en: 'Your Review',
@@ -265,16 +265,16 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Votre Avis',
     de: 'Ihre Bewertung',
     pt: 'Sua Avaliação',
-    zh: '您的评论',
+    zh: '您的评论'
   },
   'product.submitReview': {
     en: 'Submit Review',
     hi: 'समीक्षा सबमिट करें',
     es: 'Enviar Reseña',
-    fr: "Soumettre l'Avis",
+    fr: 'Soumettre l\'Avis',
     de: 'Bewertung Absenden',
     pt: 'Enviar Avaliação',
-    zh: '提交评论',
+    zh: '提交评论'
   },
 
   // Q&A
@@ -285,7 +285,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Questions et Réponses',
     de: 'Fragen und Antworten',
     pt: 'Perguntas e Respostas',
-    zh: '问答',
+    zh: '问答'
   },
   'product.askQuestion': {
     en: 'Ask a Question',
@@ -294,7 +294,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Poser une Question',
     de: 'Frage Stellen',
     pt: 'Fazer uma Pergunta',
-    zh: '提问',
+    zh: '提问'
   },
 
   // Similar Products
@@ -305,7 +305,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Produits Similaires',
     de: 'Ähnliche Produkte',
     pt: 'Produtos Similares',
-    zh: '类似产品',
+    zh: '类似产品'
   },
 
   // Impact Message
@@ -316,7 +316,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Cet achat soutient les artisanes et leurs familles',
     de: 'Dieser Kauf unterstützt Handwerkerinnen und ihre Familien',
     pt: 'Esta compra apoia artesãs e suas famílias',
-    zh: '此次购买支持女工匠及其家人',
+    zh: '此次购买支持女工匠及其家人'
   },
 
   // Size Options
@@ -327,7 +327,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Petit',
     de: 'Klein',
     pt: 'Pequeno',
-    zh: '小',
+    zh: '小'
   },
   'product.size.medium': {
     en: 'Medium',
@@ -336,7 +336,7 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Moyen',
     de: 'Mittel',
     pt: 'Médio',
-    zh: '中',
+    zh: '中'
   },
   'product.size.large': {
     en: 'Large',
@@ -345,6 +345,6 @@ export const productTranslations: Record<string, Record<Language, string>> = {
     fr: 'Grand',
     de: 'Groß',
     pt: 'Grande',
-    zh: '大',
-  },
+    zh: '大'
+  }
 };
