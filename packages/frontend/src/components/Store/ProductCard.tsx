@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { useThemeLanguage } from '../../contexts/ThemeLanguageContext';
 import { storeTranslations } from '../../translations/storeTranslations';
@@ -15,8 +13,8 @@ interface ProductCardProps {
 
 export function ProductCard({ id, name, price, image, badge }: ProductCardProps) {
   const { language } = useThemeLanguage();
-  const t = (key: any) => storeTranslations[key]?.[language] || key;
-
+  const t = (key: string) => storeTranslations[key]?.[language] || key;
+  
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -37,9 +35,7 @@ export function ProductCard({ id, name, price, image, badge }: ProductCardProps)
         />
         {badge && (
           <div className="absolute top-3 right-3 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white px-3 py-1 rounded-full">
-            <span className="text-[10px] font-bold uppercase font-['Inter',sans-serif]">
-              {badge}
-            </span>
+            <span className="text-[10px] font-bold uppercase font-['Inter',sans-serif]">{badge}</span>
           </div>
         )}
       </div>
