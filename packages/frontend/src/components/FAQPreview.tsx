@@ -1,5 +1,3 @@
-'use client';
-
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
@@ -14,8 +12,8 @@ export function FAQPreview() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -42,17 +40,12 @@ export function FAQPreview() {
   ];
 
   return (
-    <section
-      id="faq-section"
-      className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="faq-section" className="bg-[#F9FAFB] dark:bg-[#112F2B] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[900px] mx-auto px-6">
         {/* Heading */}
-        <div
-          className={`text-center mb-10 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-10 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[32px] md:text-[38px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif] leading-tight">
             {t('faq.heading')}
           </h2>
@@ -101,11 +94,9 @@ export function FAQPreview() {
         </div>
 
         {/* CTA Button */}
-        <div
-          className={`text-center transition-all duration-700 delay-400 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center transition-all duration-700 delay-400 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <button className="border-2 border-[#1E7A6E] dark:border-[#4FD1C5] text-[#1E7A6E] dark:text-[#4FD1C5] px-8 py-3 rounded-lg hover:bg-[#1E7A6E] hover:text-white dark:hover:bg-[#4FD1C5] dark:hover:text-[#0B1F1D] hover:scale-105 active:scale-95 transition-all duration-200 font-semibold">
             {t('faq.cta')}
           </button>
