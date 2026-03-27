@@ -1,5 +1,4 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -41,32 +40,31 @@ export default function ProductDetail() {
       'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
       'https://images.unsplash.com/photo-1662555200162-22fc64c1bd25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGp1dGUlMjBiYWclMjBkZXRhaWwlMjBjbG9zZSUyMHVwfGVufDF8fHx8MTc3MDU4NzUxMnww&ixlib=rb-4.1.0&q=80&w=1080',
       'https://images.unsplash.com/photo-1653182791582-e6bd5ed9917b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpc2FuJTIwYmFnJTIwdGV4dHVyZSUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfHx8fDE3NzA1ODc1MTR8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      'https://images.unsplash.com/photo-1605050714263-e8b7d424d945?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlY28lMjBiYWclMjBsaWZlc3R5bGUlMjBwcm9kdWN0JTIwc2hvdHxlbnwxfHx8fDE3NzA1ODc1MTN8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      'https://images.unsplash.com/photo-1605050714263-e8b7d424d945?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlY28lMjBiYWclMjBsaWZlc3R5bGUlMjBwcm9kdWN0JTIwc2hvdHxlbnwxfHx8fDE3NzA1ODc1MTN8MA&ixlib=rb-4.1.0&q=80&w=1080'
     ],
     highlights: [
       '100% Natural Jute Fiber',
       'Handwoven by Women Artisans',
       'Eco-Friendly & Biodegradable',
       'Strong & Durable Construction',
-      'Spacious Interior (15L capacity)',
+      'Spacious Interior (15L capacity)'
     ],
-    description:
-      'This beautiful handmade jute tote bag is crafted with care by skilled women artisans. Made from 100% natural jute fiber, it combines traditional weaving techniques with modern design. Perfect for daily use, shopping, or beach trips. Each bag is unique and supports sustainable livelihoods.',
+    description: 'This beautiful handmade jute tote bag is crafted with care by skilled women artisans. Made from 100% natural jute fiber, it combines traditional weaving techniques with modern design. Perfect for daily use, shopping, or beach trips. Each bag is unique and supports sustainable livelihoods.',
     specifications: {
-      Material: '100% Natural Jute',
-      Dimensions: '38cm x 32cm x 12cm',
-      Capacity: '15 Liters',
+      'Material': '100% Natural Jute',
+      'Dimensions': '38cm x 32cm x 12cm',
+      'Capacity': '15 Liters',
       'Handle Length': '60cm',
-      Weight: '280g',
-      Care: 'Spot clean only',
-    },
+      'Weight': '280g',
+      'Care': 'Spot clean only'
+    }
   };
 
   const sizes = ['small', 'medium', 'large'];
   const colors = [
     { id: 'natural', name: 'Natural', hex: '#D4C4A8' },
     { id: 'brown', name: 'Brown', hex: '#7A4A2E' },
-    { id: 'green', name: 'Green', hex: '#4F7C6A' },
+    { id: 'green', name: 'Green', hex: '#4F7C6A' }
   ];
 
   const reviews = [
@@ -76,7 +74,7 @@ export default function ProductDetail() {
       rating: 5,
       text: 'Absolutely love this bag! The quality is excellent and I feel good knowing it supports women artisans.',
       verified: true,
-      date: '2 days ago',
+      date: '2 days ago'
     },
     {
       id: '2',
@@ -84,7 +82,7 @@ export default function ProductDetail() {
       rating: 4,
       text: 'Great bag, very sturdy. Perfect size for groceries. Slightly wish the handles were a bit longer.',
       verified: true,
-      date: '5 days ago',
+      date: '5 days ago'
     },
     {
       id: '3',
@@ -92,8 +90,8 @@ export default function ProductDetail() {
       rating: 5,
       text: 'Beautiful craftsmanship! The natural look is gorgeous and it holds a lot. Highly recommend!',
       verified: true,
-      date: '1 week ago',
-    },
+      date: '1 week ago'
+    }
   ];
 
   const similarProducts = [
@@ -101,34 +99,30 @@ export default function ProductDetail() {
       id: '2',
       name: 'Eco-Friendly Canvas Bag',
       price: 380,
-      image:
-        'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHRvdGUlMjBiYWclMjBlY28lMjBmcmllbmRseXxlbnwxfHx8fDE3NzA1ODY0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      badge: 'Handmade',
+      image: 'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHRvdGUlMjBiYWclMjBlY28lMjBmcmllbmRseXxlbnwxfHx8fDE3NzA1ODY0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      badge: 'Handmade'
     },
     {
       id: '3',
       name: 'Artisan Leather Pouch',
       price: 550,
-      image:
-        'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      badge: 'Women-Made',
+      image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      badge: 'Women-Made'
     },
     {
       id: '4',
       name: 'Handwoven Fabric Accessories',
       price: 320,
-      image:
-        'https://images.unsplash.com/photo-1765384314198-364dd688efd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGZhYnJpYyUyMGFjY2Vzc29yaWVzJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      badge: 'Handmade',
+      image: 'https://images.unsplash.com/photo-1765384314198-364dd688efd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGZhYnJpYyUyMGFjY2Vzc29yaWVzJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      badge: 'Handmade'
     },
     {
       id: '5',
       name: 'Organic Cotton Tote',
       price: 420,
-      image:
-        'https://images.unsplash.com/photo-1709303014108-5d988f63864f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlY28lMjBmcmllbmRseSUyMGNvdHRvbiUyMGJhZyUyMG5hdHVyYWx8ZW58MXx8fHwxNzcwNTg3MDIzfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      badge: 'Women-Made',
-    },
+      image: 'https://images.unsplash.com/photo-1709303014108-5d988f63864f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlY28lMjBmcmllbmRseSUyMGNvdHRvbiUyMGJhZyUyMG5hdHVyYWx8ZW58MXx8fHwxNzcwNTg3MDIzfDA&ixlib=rb-4.1.0&q=80&w=1080',
+      badge: 'Women-Made'
+    }
   ];
 
   const handleSubmitReview = () => {
@@ -142,7 +136,7 @@ export default function ProductDetail() {
   const renderStars = (rating: number, interactive = false, onRate?: (rating: number) => void) => {
     return (
       <div className="flex gap-0.5">
-        {[1, 2, 3, 4, 5].map(star => (
+        {[1, 2, 3, 4, 5].map((star) => (
           <Star
             key={star}
             className={`w-4 h-4 ${
@@ -160,7 +154,7 @@ export default function ProductDetail() {
   return (
     <>
       <StoreNavbar cartCount={0} />
-
+      
       <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F]">
         {/* SECTION 1: PRODUCT OVERVIEW */}
         <section className="py-8 px-4">
@@ -251,7 +245,7 @@ export default function ProductDetail() {
                     {t('product.size')}
                   </label>
                   <div className="flex gap-3">
-                    {sizes.map(size => (
+                    {sizes.map((size) => (
                       <button
                         key={size}
                         onClick={() => setSelectedSize(size)}
@@ -273,7 +267,7 @@ export default function ProductDetail() {
                     {t('product.color')}
                   </label>
                   <div className="flex gap-3">
-                    {colors.map(color => (
+                    {colors.map((color) => (
                       <button
                         key={color.id}
                         onClick={() => setSelectedColor(color.id)}
@@ -291,16 +285,10 @@ export default function ProductDetail() {
 
                 {/* CTAs */}
                 <div className="flex gap-3 pt-4">
-                  <a
-                    href={isAuthenticated ? '/cart' : '/login'}
-                    className="flex-1 px-6 py-3.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[15px] hover:shadow-lg transition-all font-['Inter',sans-serif] text-center"
-                  >
+                  <a href="/cart" className="flex-1 px-6 py-3.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[15px] hover:shadow-lg transition-all font-['Inter',sans-serif] text-center">
                     {t('product.addToCart')}
                   </a>
-                  <a
-                    href={isAuthenticated ? '/checkout' : '/login'}
-                    className="flex-1 px-6 py-3.5 bg-white dark:bg-[#1A1A1A] text-[#7A4A2E] dark:text-[#4F7C6A] border-2 border-[#7A4A2E] dark:border-[#4F7C6A] rounded-lg font-semibold text-[15px] hover:bg-[#7A4A2E] hover:text-white dark:hover:bg-[#4F7C6A] dark:hover:text-white transition-all font-['Inter',sans-serif] text-center"
-                  >
+                  <a href={isAuthenticated ? '/checkout' : '/login'} className="flex-1 px-6 py-3.5 bg-white dark:bg-[#1A1A1A] text-[#7A4A2E] dark:text-[#4F7C6A] border-2 border-[#7A4A2E] dark:border-[#4F7C6A] rounded-lg font-semibold text-[15px] hover:bg-[#7A4A2E] hover:text-white dark:hover:bg-[#4F7C6A] dark:hover:text-white transition-all font-['Inter',sans-serif] text-center">
                     {t('product.buyNow')}
                   </a>
                   {isAuthenticated && (
@@ -308,9 +296,7 @@ export default function ProductDetail() {
                       onClick={() => setIsWishlisted(!isWishlisted)}
                       className="px-4 py-3.5 bg-white dark:bg-[#1A1A1A] border-2 border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg hover:border-[#7A4A2E] dark:hover:border-[#4F7C6A] transition-all"
                     >
-                      <Heart
-                        className={`w-5 h-5 ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-[#6B6B6B] dark:text-[#9CA3AF]'}`}
-                      />
+                      <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-[#6B6B6B] dark:text-[#9CA3AF]'}`} />
                     </button>
                   )}
                 </div>
@@ -327,10 +313,7 @@ export default function ProductDetail() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {product.highlights.map((highlight, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-2 p-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] rounded-lg"
-                >
+                <div key={index} className="flex items-center gap-2 p-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] rounded-lg">
                   <Check className="w-4 h-4 text-[#4F7C6A] flex-shrink-0" />
                   <span className="text-[13px] text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif]">
                     {highlight}
@@ -401,9 +384,7 @@ export default function ProductDetail() {
               {t('product.description')}
             </h2>
             <div className="space-y-3">
-              <p
-                className={`text-[14px] text-[#1F1F1F] dark:text-[#FAF9F7] leading-relaxed font-['Inter',sans-serif] ${!isDescriptionExpanded ? 'line-clamp-3' : ''}`}
-              >
+              <p className={`text-[14px] text-[#1F1F1F] dark:text-[#FAF9F7] leading-relaxed font-['Inter',sans-serif] ${!isDescriptionExpanded ? 'line-clamp-3' : ''}`}>
                 {product.description}
               </p>
               <button
@@ -411,11 +392,7 @@ export default function ProductDetail() {
                 className="flex items-center gap-1 text-[13px] text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold hover:gap-2 transition-all font-['Inter',sans-serif]"
               >
                 {isDescriptionExpanded ? t('product.readLess') : t('product.readMore')}
-                {isDescriptionExpanded ? (
-                  <ChevronUp className="w-4 h-4" />
-                ) : (
-                  <ChevronDown className="w-4 h-4" />
-                )}
+                {isDescriptionExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
             </div>
           </div>
@@ -431,10 +408,7 @@ export default function ProductDetail() {
               <table className="w-full">
                 <tbody>
                   {Object.entries(product.specifications).map(([key, value], index) => (
-                    <tr
-                      key={key}
-                      className={index % 2 === 0 ? 'bg-[#FAF9F7] dark:bg-[#0F0F0F]' : ''}
-                    >
+                    <tr key={key} className={index % 2 === 0 ? 'bg-[#FAF9F7] dark:bg-[#0F0F0F]' : ''}>
                       <td className="px-4 py-3 text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] w-1/3 font-['Inter',sans-serif]">
                         {key}
                       </td>
@@ -473,11 +447,8 @@ export default function ProductDetail() {
 
             {/* User Reviews */}
             <div className="space-y-4 mb-8">
-              {reviews.map(review => (
-                <div
-                  key={review.id}
-                  className="p-4 bg-[#FAF9F7] dark:bg-[#0F0F0F] rounded-lg border border-[#E5E5E5] dark:border-[#3A3A3A]"
-                >
+              {reviews.map((review) => (
+                <div key={review.id} className="p-4 bg-[#FAF9F7] dark:bg-[#0F0F0F] rounded-lg border border-[#E5E5E5] dark:border-[#3A3A3A]">
                   <div className="flex items-start justify-between mb-2">
                     <div>
                       <p className="text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif]">
@@ -507,47 +478,33 @@ export default function ProductDetail() {
               <h3 className="text-[16px] font-bold text-[#1F1F1F] dark:text-[#FAF9F7] mb-4 font-['Playfair_Display',serif]">
                 {t('product.writeReview')}
               </h3>
-              {isAuthenticated ? (
-                <div className="space-y-4">
-                  <div>
-                    <label className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 block font-['Inter',sans-serif]">
-                      {t('product.yourRating')}
-                    </label>
-                    {renderStars(userRating, true, setUserRating)}
-                  </div>
-                  <div>
-                    <label className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 block font-['Inter',sans-serif]">
-                      {t('product.yourReview')}
-                    </label>
-                    <textarea
-                      value={reviewText}
-                      onChange={e => setReviewText(e.target.value)}
-                      rows={4}
-                      className="w-full px-3 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
-                      placeholder="Share your experience with this product..."
-                    />
-                  </div>
-                  <button
-                    onClick={handleSubmitReview}
-                    disabled={userRating === 0 || !reviewText.trim()}
-                    className="px-6 py-2.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[14px] hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed font-['Inter',sans-serif]"
-                  >
-                    {t('product.submitReview')}
-                  </button>
+              <div className="space-y-4">
+                <div>
+                  <label className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 block font-['Inter',sans-serif]">
+                    {t('product.yourRating')}
+                  </label>
+                  {renderStars(userRating, true, setUserRating)}
                 </div>
-              ) : (
-                <div className="text-center py-4">
-                  <p className="text-[14px] text-[#6B6B6B] dark:text-[#9CA3AF] mb-3 font-['Inter',sans-serif]">
-                    Please log in to write a review.
-                  </p>
-                  <a
-                    href="/login"
-                    className="inline-block px-6 py-2.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[14px] hover:shadow-lg transition-all font-['Inter',sans-serif]"
-                  >
-                    Login to Review
-                  </a>
+                <div>
+                  <label className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 block font-['Inter',sans-serif]">
+                    {t('product.yourReview')}
+                  </label>
+                  <textarea
+                    value={reviewText}
+                    onChange={(e) => setReviewText(e.target.value)}
+                    rows={4}
+                    className="w-full px-3 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
+                    placeholder="Share your experience with this product..."
+                  />
                 </div>
-              )}
+                <button
+                  onClick={handleSubmitReview}
+                  disabled={userRating === 0 || !reviewText.trim()}
+                  className="px-6 py-2.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[14px] hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed font-['Inter',sans-serif]"
+                >
+                  {t('product.submitReview')}
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -581,7 +538,7 @@ export default function ProductDetail() {
               {t('product.similar')}
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {similarProducts.map(product => (
+              {similarProducts.map((product) => (
                 <ProductCard key={product.id} {...product} />
               ))}
             </div>
@@ -599,10 +556,7 @@ export default function ProductDetail() {
                 ₹{product.price}
               </p>
             </div>
-            <a
-              href={isAuthenticated ? '/cart' : '/login'}
-              className="flex-1 px-6 py-3 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[14px] font-['Inter',sans-serif] text-center"
-            >
+            <a href="/cart" className="flex-1 px-6 py-3 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[14px] font-['Inter',sans-serif] text-center">
               {t('product.addToCart')}
             </a>
           </div>
