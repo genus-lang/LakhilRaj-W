@@ -1,5 +1,4 @@
 'use client';
-
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -18,7 +17,7 @@ export default function RegistrationPage() {
     registrationNo: t('registration.data.registrationNo'),
     year: t('registration.data.year'),
     address: t('registration.data.address'),
-    certificateUrl: '/documents/LAKHIL RAJ WELFARE FOUNDATION-ngo-registration-certificate.pdf',
+    certificateUrl: '/documents/sambhav-ngo-registration-certificate.pdf',
     labels: {
       ngoName: t('registration.labels.ngoName'),
       registrationNo: t('registration.labels.registrationNo'),
@@ -36,7 +35,10 @@ export default function RegistrationPage() {
         heading={t('registration.hero.heading')}
         subtext={t('registration.hero.subtext')}
       />
-      <VerificationBadges sectionTitle={t('registration.badges.title')} badges={[]} />
+      <VerificationBadges
+        sectionTitle={t('registration.badges.title')}
+        badges={[]}
+      />
       <RegistrationTable
         data={registrationData}
         sectionTitle={t('registration.table.title')}
