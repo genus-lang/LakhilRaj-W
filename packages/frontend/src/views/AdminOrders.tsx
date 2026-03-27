@@ -1,5 +1,4 @@
 'use client';
-
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { Search, X, Package, User, CreditCard, MapPin, FileDown, RefreshCw } from 'lucide-react';
@@ -12,10 +11,16 @@ interface Order {
   amount: number;
   paymentMethod: string;
   paymentStatus: string;
-  status: string;
+  status: 'pending' | 'paid' | 'shipped' | 'delivered' | 'cancelled' | 'returned';
   date: string;
   items: OrderItem[];
-  shippingAddress: any;
+  shippingAddress: {
+    name: string;
+    address: string;
+    city: string;
+    state: string;
+    pincode: string;
+  };
   courier?: string;
   trackingId?: string;
 }
@@ -26,71 +31,80 @@ interface OrderItem {
   price: number;
 }
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-
 export default function AdminOrders() {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
-  const [loadingData, setLoadingData] = useState(true);
+  const [orders, setOrders] = useState<Order[]>([
+    {
+      id: '#ORD789456',
+      customer: 'Meghram Meena',
+      email: 'meghram@email.com',
+      phone: '8058060375',
+      amount: 450,
+      paymentMethod: 'COD',
+      paymentStatus: 'Pending',
+      status: 'paid',
+      date: '8 Feb 2026',
+      items: [{ name: 'Natural Jute Tote Bag', quantity: 1, price: 450 }],
+      shippingAddress: {
+        name: 'Meghram Meena',
+        address: 'IIIT Bhagalpur',
+        city: 'Bhagalpur',
+        state: 'Bihar',
+        pincode: '813210'
+      }
+    },
+    {
+      id: '#ORD789457',
+      customer: 'Priya Sharma',
+      email: 'priya@email.com',
+      phone: '+91 98XXXXXXXX',
+      amount: 850,
+      paymentMethod: 'UPI',
+      paymentStatus: 'Paid',
+      status: 'shipped',
+      date: '8 Feb 2026',
+      items: [{ name: 'Artisan Leather Pouch', quantity: 1, price: 550 }, { name: 'Canvas Bag', quantity: 1, price: 300 }],
+      shippingAddress: {
+        name: 'Priya Sharma',
+        address: '123 Main Street',
+        city: 'Mumbai',
+        state: 'Maharashtra',
+        pincode: '400001'
+      },
+      courier: 'Delhivery',
+      trackingId: 'DL123456789'
+    },
+    {
+      id: '#ORD789458',
+      customer: 'Rajesh Kumar',
+      email: 'rajesh@email.com',
+      phone: '+91 97XXXXXXXX',
+      amount: 1200,
+      paymentMethod: 'Card',
+      paymentStatus: 'Paid',
+      status: 'delivered',
+      date: '7 Feb 2026',
+      items: [{ name: 'Handwoven Scarf', quantity: 3, price: 400 }],
+      shippingAddress: {
+        name: 'Rajesh Kumar',
+        address: '456 Park Avenue',
+        city: 'Delhi',
+        state: 'Delhi',
+        pincode: '110001'
+      },
+      courier: 'BlueDart',
+      trackingId: 'BD987654321'
+    }
+  ]);
 
   useEffect(() => {
-    if (!isLoading && (!isAuthenticated || !user?.isAdmin)) {
+    if (!isAuthenticated || !user?.isAdmin) {
       window.location.href = '/login';
     }
-  }, [isAuthenticated, user, isLoading]);
-
-  const [orders, setOrders] = useState<Order[]>([]);
-
-  useEffect(() => {
-    if (isAuthenticated && user?.isAdmin) {
-      fetchOrders();
-    }
   }, [isAuthenticated, user]);
-
-  const fetchOrders = async () => {
-    try {
-      setLoadingData(true);
-      const token = localStorage.getItem('accessToken');
-      const res = await fetch(`${API}/orders?limit=50`, {
-        headers: { Authorization: `Bearer ${token}` },
-        credentials: 'include',
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const mapped = (data.orders ?? []).map((o: any) => ({
-          id: `#${o.orderNumber}`,
-          customer: o.customerName || 'N/A',
-          email: o.customerEmail || '',
-          phone: o.customerPhone || '',
-          amount: o.totalAmount,
-          paymentMethod:
-            o.paymentMethod?.toUpperCase() === 'COD' ? 'COD' : (o.paymentMethod ?? '—'),
-          paymentStatus: o.paymentStatus ?? 'pending',
-          status: o.status.toLowerCase(),
-          date: new Date(o.createdAt).toLocaleDateString('en-IN', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-          }),
-          items: (o.items ?? []).map((i: any) => ({
-            name: i.name,
-            quantity: i.quantity,
-            price: i.price,
-          })),
-          shippingAddress: o.shippingAddress ?? {},
-          trackingId: o.trackingNumber ?? undefined,
-          _rawId: o.id,
-        }));
-        setOrders(mapped);
-      }
-    } catch (err) {
-      console.error('Failed to fetch orders:', err);
-    } finally {
-      setLoadingData(false);
-    }
-  };
 
   const statusFilters = [
     { label: 'All', value: 'all' },
@@ -99,93 +113,49 @@ export default function AdminOrders() {
     { label: 'Shipped', value: 'shipped' },
     { label: 'Delivered', value: 'delivered' },
     { label: 'Cancelled', value: 'cancelled' },
-    { label: 'Returned', value: 'returned' },
+    { label: 'Returned', value: 'returned' }
   ];
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'pending':
-        return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
-      case 'paid':
-        return 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300';
-      case 'shipped':
-        return 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300';
-      case 'delivered':
-        return 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300';
-      case 'cancelled':
-        return 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300';
-      case 'returned':
-        return 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300';
-      default:
-        return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
+      case 'pending': return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
+      case 'paid': return 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300';
+      case 'shipped': return 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300';
+      case 'delivered': return 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300';
+      case 'cancelled': return 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300';
+      case 'returned': return 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
 
-  const filteredOrders = orders
-    .filter(o => statusFilter === 'all' || o.status === statusFilter)
-    .filter(o => {
-      if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase();
-      return (
-        o.id.toLowerCase().includes(q) ||
-        o.customer.toLowerCase().includes(q) ||
-        o.email.toLowerCase().includes(q)
-      );
-    });
+  const filteredOrders = statusFilter === 'all'
+    ? orders
+    : orders.filter(o => o.status === statusFilter);
 
   const selectedOrder = orders.find(o => o.id === selectedOrderId);
 
-  const handleMarkShipped = async (orderId: string) => {
-    const order = orders.find(o => o.id === orderId) as any;
-    if (!order?._rawId) return;
-    const trackingNumber = prompt('Enter tracking ID:');
-    if (!trackingNumber) return;
-
-    try {
-      const token = localStorage.getItem('accessToken');
-      const res = await fetch(`${API}/orders/${order._rawId}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        credentials: 'include',
-        body: JSON.stringify({ status: 'SHIPPED', trackingNumber }),
-      });
-      if (res.ok) {
-        setOrders(prev =>
-          prev.map(o =>
-            o.id === orderId ? { ...o, status: 'shipped', trackingId: trackingNumber } : o
-          )
-        );
-        alert('Order marked as shipped!');
-      } else {
-        alert('Failed to update order status');
-      }
-    } catch (err) {
-      console.error(err);
-      alert('Failed to update order status');
+  const handleMarkShipped = (orderId: string) => {
+    const courier = prompt('Enter courier name:');
+    const trackingId = prompt('Enter tracking ID:');
+    
+    if (courier && trackingId) {
+      setOrders(prev =>
+        prev.map(o =>
+          o.id === orderId
+            ? { ...o, status: 'shipped', courier, trackingId }
+            : o
+        )
+      );
+      alert('Order marked as shipped!');
     }
   };
 
-  const handleCancelOrder = async (orderId: string) => {
-    const order = orders.find(o => o.id === orderId) as any;
-    if (!order?._rawId) return;
-    if (!confirm('Cancel this order?')) return;
-
-    try {
-      const token = localStorage.getItem('accessToken');
-      const res = await fetch(`${API}/orders/${order._rawId}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        credentials: 'include',
-        body: JSON.stringify({ status: 'CANCELLED' }),
-      });
-      if (res.ok) {
-        setOrders(prev => prev.map(o => (o.id === orderId ? { ...o, status: 'cancelled' } : o)));
-        setSelectedOrderId(null);
-      } else {
-        alert('Failed to cancel order');
-      }
-    } catch (err) {
-      console.error(err);
+  const handleCancelOrder = (orderId: string) => {
+    if (confirm('Cancel this order?')) {
+      setOrders(prev =>
+        prev.map(o => o.id === orderId ? { ...o, status: 'cancelled' } : o)
+      );
+      setSelectedOrderId(null);
     }
   };
 
@@ -195,30 +165,38 @@ export default function AdminOrders() {
     }
   };
 
-  if (isLoading) return null;
-
   return (
-    <div>
-      {/* Search Bar */}
-      <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
-        <div className="flex items-center justify-end px-4 md:px-6 py-3">
+    <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0F0F0F]">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-50 bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
+        <div className="flex items-center justify-between px-4 md:px-6 py-4">
+          <div className="flex items-center gap-4">
+            <a href="/admin" className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E]">
+              ← Dashboard
+            </a>
+            <h1 className="text-[20px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
+              Orders
+            </h1>
+          </div>
+
+          {/* Search */}
           <div className="flex items-center gap-2 px-3 py-2 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg">
             <Search className="w-4 h-4 text-[#6B7280] dark:text-[#9CA3AF]" />
             <input
               type="text"
               value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
+              onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Order ID / Customer"
               className="bg-transparent border-none outline-none text-[13px] w-[200px]"
             />
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Status Filter Strip */}
       <div className="bg-white dark:bg-[#1A1A1A] border-b border-[#E5E7EB] dark:border-[#374151]">
         <div className="px-4 md:px-6 py-3 flex gap-2 overflow-x-auto">
-          {statusFilters.map(filter => (
+          {statusFilters.map((filter) => (
             <button
               key={filter.value}
               onClick={() => setStatusFilter(filter.value)}
@@ -236,9 +214,7 @@ export default function AdminOrders() {
 
       <div className="flex">
         {/* Orders Table */}
-        <div
-          className={`flex-1 p-4 md:p-6 ${selectedOrderId ? 'lg:pr-[450px]' : ''} transition-all`}
-        >
+        <div className={`flex-1 p-4 md:p-6 ${selectedOrderId ? 'lg:pr-[450px]' : ''} transition-all`}>
           <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-[#E5E7EB] dark:border-[#374151] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
@@ -268,7 +244,7 @@ export default function AdminOrders() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredOrders.map(order => (
+                  {filteredOrders.map((order) => (
                     <tr
                       key={order.id}
                       className={`border-t border-[#E5E7EB] dark:border-[#374151] hover:bg-[#F9FAFB] dark:hover:bg-[#0F0F0F] cursor-pointer ${
@@ -289,9 +265,7 @@ export default function AdminOrders() {
                         {order.paymentMethod}
                       </td>
                       <td className="px-4 py-3">
-                        <span
-                          className={`px-2 py-1 rounded-full text-[11px] font-semibold ${getStatusColor(order.status)}`}
-                        >
+                        <span className={`px-2 py-1 rounded-full text-[11px] font-semibold ${getStatusColor(order.status)}`}>
                           {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
                         </span>
                       </td>
@@ -331,9 +305,7 @@ export default function AdminOrders() {
               {/* Order Summary */}
               <div className="p-4 bg-[#F9FAFB] dark:bg-[#0F0F0F] rounded-lg">
                 <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-1">Order ID</p>
-                <p className="text-[16px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF] mb-3">
-                  {selectedOrder.id}
-                </p>
+                <p className="text-[16px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF] mb-3">{selectedOrder.id}</p>
                 <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF]">
                   Placed: {selectedOrder.date}
                 </p>
@@ -343,28 +315,18 @@ export default function AdminOrders() {
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <User className="w-4 h-4 text-[#6B7280] dark:text-[#9CA3AF]" />
-                  <h3 className="text-[14px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    Customer
-                  </h3>
+                  <h3 className="text-[14px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">Customer</h3>
                 </div>
-                <p className="text-[14px] text-[#1F1F1F] dark:text-[#FFFFFF] mb-1">
-                  {selectedOrder.customer}
-                </p>
-                <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-1">
-                  {selectedOrder.email}
-                </p>
-                <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF]">
-                  {selectedOrder.phone}
-                </p>
+                <p className="text-[14px] text-[#1F1F1F] dark:text-[#FFFFFF] mb-1">{selectedOrder.customer}</p>
+                <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-1">{selectedOrder.email}</p>
+                <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF]">{selectedOrder.phone}</p>
               </div>
 
               {/* Items */}
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <Package className="w-4 h-4 text-[#6B7280] dark:text-[#9CA3AF]" />
-                  <h3 className="text-[14px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    Items
-                  </h3>
+                  <h3 className="text-[14px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">Items</h3>
                 </div>
                 <div className="space-y-2">
                   {selectedOrder.items.map((item, idx) => (
@@ -384,44 +346,27 @@ export default function AdminOrders() {
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <CreditCard className="w-4 h-4 text-[#6B7280] dark:text-[#9CA3AF]" />
-                  <h3 className="text-[14px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    Payment
-                  </h3>
+                  <h3 className="text-[14px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">Payment</h3>
                 </div>
-                <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-1">
-                  Method: {selectedOrder.paymentMethod}
-                </p>
-                <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-2">
-                  Status: {selectedOrder.paymentStatus}
-                </p>
-                <p className="text-[16px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                  ₹{selectedOrder.amount}
-                </p>
+                <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-1">Method: {selectedOrder.paymentMethod}</p>
+                <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF] mb-2">Status: {selectedOrder.paymentStatus}</p>
+                <p className="text-[16px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">₹{selectedOrder.amount}</p>
               </div>
 
               {/* Shipping */}
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <MapPin className="w-4 h-4 text-[#6B7280] dark:text-[#9CA3AF]" />
-                  <h3 className="text-[14px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    Shipping Address
-                  </h3>
+                  <h3 className="text-[14px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">Shipping Address</h3>
                 </div>
-                <p className="text-[13px] text-[#1F1F1F] dark:text-[#FFFFFF]">
-                  {selectedOrder.shippingAddress.name}
-                </p>
+                <p className="text-[13px] text-[#1F1F1F] dark:text-[#FFFFFF]">{selectedOrder.shippingAddress.name}</p>
                 <p className="text-[13px] text-[#6B7280] dark:text-[#9CA3AF]">
-                  {selectedOrder.shippingAddress.address}, {selectedOrder.shippingAddress.city},{' '}
-                  {selectedOrder.shippingAddress.state} - {selectedOrder.shippingAddress.pincode}
+                  {selectedOrder.shippingAddress.address}, {selectedOrder.shippingAddress.city}, {selectedOrder.shippingAddress.state} - {selectedOrder.shippingAddress.pincode}
                 </p>
                 {selectedOrder.courier && (
                   <div className="mt-3 p-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] rounded">
-                    <p className="text-[12px] text-[#6B7280] dark:text-[#9CA3AF] mb-1">
-                      Courier: {selectedOrder.courier}
-                    </p>
-                    <p className="text-[12px] text-[#6B7280] dark:text-[#9CA3AF]">
-                      Tracking: {selectedOrder.trackingId}
-                    </p>
+                    <p className="text-[12px] text-[#6B7280] dark:text-[#9CA3AF] mb-1">Courier: {selectedOrder.courier}</p>
+                    <p className="text-[12px] text-[#6B7280] dark:text-[#9CA3AF]">Tracking: {selectedOrder.trackingId}</p>
                   </div>
                 )}
               </div>
@@ -437,7 +382,7 @@ export default function AdminOrders() {
                     Mark as Shipped
                   </button>
                 )}
-
+                
                 {selectedOrder.status === 'pending' && (
                   <button
                     onClick={() => handleCancelOrder(selectedOrder.id)}
