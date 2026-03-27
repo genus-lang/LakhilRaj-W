@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import { useThemeLanguage } from '../../contexts/ThemeLanguageContext';
 import { shopTranslations } from '../../translations/shopTranslations';
@@ -17,12 +15,12 @@ export interface FilterState {
 
 export function FilterBar({ onFilterChange }: FilterBarProps) {
   const { language } = useThemeLanguage();
-  const t = (key: any) => shopTranslations[key]?.[language] || key;
+  const t = (key: string) => shopTranslations[key]?.[language] || key;
 
   const [filters, setFilters] = useState<FilterState>({
     category: 'all',
     priceRange: 'all',
-    sortBy: 'newest',
+    sortBy: 'newest'
   });
 
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
@@ -31,20 +29,20 @@ export function FilterBar({ onFilterChange }: FilterBarProps) {
     { value: 'all', label: t('shop.filter.all') },
     { value: 'bags', label: t('shop.filter.bags') },
     { value: 'accessories', label: t('shop.filter.accessories') },
-    { value: 'eco', label: t('shop.filter.eco') },
+    { value: 'eco', label: t('shop.filter.eco') }
   ];
 
   const priceRanges = [
     { value: 'all', label: t('shop.filter.all') },
     { value: 'under500', label: t('shop.filter.price1') },
     { value: '500-1000', label: t('shop.filter.price2') },
-    { value: 'above1000', label: t('shop.filter.price3') },
+    { value: 'above1000', label: t('shop.filter.price3') }
   ];
 
   const sortOptions = [
     { value: 'newest', label: t('shop.sort.newest') },
     { value: 'priceLow', label: t('shop.sort.priceLow') },
-    { value: 'priceHigh', label: t('shop.sort.priceHigh') },
+    { value: 'priceHigh', label: t('shop.sort.priceHigh') }
   ];
 
   const handleFilterChange = (key: keyof FilterState, value: string) => {
@@ -76,13 +74,11 @@ export function FilterBar({ onFilterChange }: FilterBarProps) {
             </label>
             <select
               value={filters.category}
-              onChange={e => handleFilterChange('category', e.target.value)}
+              onChange={(e) => handleFilterChange('category', e.target.value)}
               className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
             >
               {categories.map(cat => (
-                <option key={cat.value} value={cat.value}>
-                  {cat.label}
-                </option>
+                <option key={cat.value} value={cat.value}>{cat.label}</option>
               ))}
             </select>
           </div>
@@ -94,13 +90,11 @@ export function FilterBar({ onFilterChange }: FilterBarProps) {
             </label>
             <select
               value={filters.priceRange}
-              onChange={e => handleFilterChange('priceRange', e.target.value)}
+              onChange={(e) => handleFilterChange('priceRange', e.target.value)}
               className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
             >
               {priceRanges.map(range => (
-                <option key={range.value} value={range.value}>
-                  {range.label}
-                </option>
+                <option key={range.value} value={range.value}>{range.label}</option>
               ))}
             </select>
           </div>
@@ -112,13 +106,11 @@ export function FilterBar({ onFilterChange }: FilterBarProps) {
             </label>
             <select
               value={filters.sortBy}
-              onChange={e => handleFilterChange('sortBy', e.target.value)}
+              onChange={(e) => handleFilterChange('sortBy', e.target.value)}
               className="w-full px-3 py-2 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[13px] text-[#1F1F1F] dark:text-[#FAF9F7] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
             >
               {sortOptions.map(option => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
+                <option key={option.value} value={option.value}>{option.label}</option>
               ))}
             </select>
           </div>
