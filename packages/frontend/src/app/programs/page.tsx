@@ -1,10 +1,3 @@
-import ComingSoon from '../../views/ComingSoon';
+import Programs from '../../views/Programs';
 
-export default function Page() {
-  return (
-    <ComingSoon
-      title="Our Programs"
-      description="Explore all our programs aimed at education, empowerment, health, and sustainable development."
-    />
-  );
-}
+export default Programs;
