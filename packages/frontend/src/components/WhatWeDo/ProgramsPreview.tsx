@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
@@ -20,8 +18,8 @@ export function ProgramsPreview({ sectionTitle, learnMore, programs }: ProgramsP
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -41,42 +39,33 @@ export function ProgramsPreview({ sectionTitle, learnMore, programs }: ProgramsP
   const programData = [
     {
       name: programs.digitalEducation,
-      image:
-        'https://images.unsplash.com/photo-1597743622436-c6b5661731e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMGNvbXB1dGVyJTIwbGVhcm5pbmclMjBpbmRpYSUyMGNsYXNzcm9vbXxlbnwxfHx8fDE3Njk3Njk1NDN8MA&ixlib=rb-4.1.0&q=80&w=800',
+      image: 'https://images.unsplash.com/photo-1597743622436-c6b5661731e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMGNvbXB1dGVyJTIwbGVhcm5pbmclMjBpbmRpYSUyMGNsYXNzcm9vbXxlbnwxfHx8fDE3Njk3Njk1NDN8MA&ixlib=rb-4.1.0&q=80&w=800',
       link: '/programs/digital-education',
     },
     {
       name: programs.careerAwareness,
-      image:
-        'https://images.unsplash.com/photo-1756885375569-f04400d99cee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGNhcmVlciUyMGd1aWRhbmNlJTIwY291bnNlbGluZyUyMGluZGlhfGVufDF8fHx8MTc2OTc2OTU0NHww&ixlib=rb-4.1.0&q=80&w=800',
+      image: 'https://images.unsplash.com/photo-1756885375569-f04400d99cee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGNhcmVlciUyMGd1aWRhbmNlJTIwY291bnNlbGluZyUyMGluZGlhfGVufDF8fHx8MTc2OTc2OTU0NHww&ixlib=rb-4.1.0&q=80&w=800',
       link: '/programs/career-awareness',
     },
     {
       name: programs.cyberSafety,
-      image:
-        'https://images.unsplash.com/photo-1674049406486-4b1f6e1845fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbnRlcm5ldCUyMHNhZmV0eSUyMGVkdWNhdGlvbiUyMGNoaWxkcmVufGVufDF8fHx8MTc2OTc2OTU0NHww&ixlib=rb-4.1.0&q=80&w=800',
+      image: 'https://images.unsplash.com/photo-1674049406486-4b1f6e1845fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbnRlcm5ldCUyMHNhZmV0eSUyMGVkdWNhdGlvbiUyMGNoaWxkcmVufGVufDF8fHx8MTc2OTc2OTU0NHww&ixlib=rb-4.1.0&q=80&w=800',
       link: '/programs/cyber-safety',
     },
     {
       name: programs.environmental,
-      image:
-        'https://images.unsplash.com/photo-1729530201160-9cabda7efa54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbnZpcm9ubWVudGFsJTIwZWR1Y2F0aW9uJTIwY2hpbGRyZW4lMjBuYXR1cmUlMjBpbmRpYXxlbnwxfHx8fDE3Njk3Njk1NDR8MA&ixlib=rb-4.1.0&q=80&w=800',
+      image: 'https://images.unsplash.com/photo-1729530201160-9cabda7efa54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbnZpcm9ubWVudGFsJTIwZWR1Y2F0aW9uJTIwY2hpbGRyZW4lMjBuYXR1cmUlMjBpbmRpYXxlbnwxfHx8fDE3Njk3Njk1NDR8MA&ixlib=rb-4.1.0&q=80&w=800',
       link: '/programs/environmental',
     },
   ];
 
   return (
-    <section
-      id="programs-preview"
-      className="bg-white dark:bg-[#0B1F1D] py-12 md:py-16 transition-colors duration-200"
-    >
+    <section id="programs-preview" className="bg-white dark:bg-[#0B1F1D] py-12 md:py-16 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Title */}
-        <div
-          className={`text-center mb-10 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-10 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[32px] md:text-[38px] font-bold text-[#111827] dark:text-[#E5E7EB] font-['Poppins',sans-serif] leading-tight">
             {sectionTitle}
           </h2>
