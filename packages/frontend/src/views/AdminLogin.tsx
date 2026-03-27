@@ -1,11 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../contexts/AuthContext';
 import { Shield, Eye, EyeOff } from 'lucide-react';
 
 export default function AdminLogin() {
-  const { login, isAuthenticated, user } = useAuth();
+  const router = useRouter();
+  const { login, isAuthenticated, user, isLoading } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
@@ -15,10 +17,18 @@ export default function AdminLogin() {
 
   useEffect(() => {
     // Redirect if already authenticated as admin
-    if (isAuthenticated && user?.isAdmin) {
-      window.location.href = '/admin';
+    if (!isLoading && isAuthenticated && user?.isAdmin) {
+      router.push('/admin');
     }
-  }, [isAuthenticated, user]);
+  }, [isLoading, isAuthenticated, user, router]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0F0F0F] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#7A4A2E]"></div>
+      </div>
+    );
+  }
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
