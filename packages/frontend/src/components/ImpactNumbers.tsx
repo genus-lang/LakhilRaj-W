@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { homePageTranslations } from '../translations/homePageTranslations';
@@ -12,8 +10,8 @@ export function ImpactNumbers() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -40,17 +38,12 @@ export function ImpactNumbers() {
   ];
 
   return (
-    <section
-      id="impact-numbers-section"
-      className="bg-gradient-to-br from-[#1E7A6E] to-[#176b60] dark:from-[#1F4D47] dark:to-[#0B1F1D] py-12 md:py-16 text-white transition-colors duration-200"
-    >
+    <section id="impact-numbers-section" className="bg-gradient-to-br from-[#1E7A6E] to-[#176b60] dark:from-[#1F4D47] dark:to-[#0B1F1D] py-12 md:py-16 text-white transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Heading */}
-        <div
-          className={`text-center mb-10 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-10 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <h2 className="text-[32px] md:text-[38px] font-bold font-['Poppins',sans-serif] leading-tight mb-4">
             {t('impactNumbers.heading')}
           </h2>
@@ -77,11 +70,9 @@ export function ImpactNumbers() {
         </div>
 
         {/* Description */}
-        <div
-          className={`text-center max-w-[800px] mx-auto transition-all duration-700 delay-300 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center max-w-[800px] mx-auto transition-all duration-700 delay-300 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <p className="text-[16px] text-white/90 leading-relaxed mb-6 font-['Inter',sans-serif]">
             {t('impactNumbers.desc')}
           </p>
