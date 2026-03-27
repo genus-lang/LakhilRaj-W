@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Building2, Globe, Heart, Handshake } from 'lucide-react';
 
@@ -20,8 +18,8 @@ export function PartnersGrid({ sectionTitle, subtitle, partners }: PartnersGridP
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
           }
@@ -39,11 +37,7 @@ export function PartnersGrid({ sectionTitle, subtitle, partners }: PartnersGridP
   }, []);
 
   const getInitials = (name: string) => {
-    return name
-      .split(' ')
-      .map(word => word[0])
-      .join('')
-      .slice(0, 2);
+    return name.split(' ').map(word => word[0]).join('').slice(0, 2);
   };
 
   const getCategoryColor = (category: string) => {
@@ -73,22 +67,15 @@ export function PartnersGrid({ sectionTitle, subtitle, partners }: PartnersGridP
   };
 
   return (
-    <section
-      id="partners-grid"
-      className="bg-white dark:bg-[#0B1F1D] py-16 md:py-24 transition-colors duration-200"
-    >
+    <section id="partners-grid" className="bg-white dark:bg-[#0B1F1D] py-16 md:py-24 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
-        <div
-          className={`text-center mb-14 max-w-[700px] mx-auto transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mb-14 max-w-[700px] mx-auto transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <div className="inline-flex items-center gap-2 bg-[#F4B400] text-white px-5 py-2 rounded-full mb-4">
             <Handshake size={18} />
-            <span className="text-[13px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">
-              Our Partners
-            </span>
+            <span className="text-[13px] font-semibold uppercase tracking-wide font-['Inter',sans-serif]">Our Partners</span>
           </div>
           <h2 className="text-[32px] md:text-[40px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-4 font-['Poppins',sans-serif]">
             {sectionTitle}
@@ -110,9 +97,7 @@ export function PartnersGrid({ sectionTitle, subtitle, partners }: PartnersGridP
             >
               <div className="group bg-[#F9FAFB] dark:bg-[#112F2B] rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-[#E5E7EB] dark:border-[#374151] h-full flex flex-col">
                 {/* Logo Placeholder */}
-                <div
-                  className={`w-16 h-16 bg-gradient-to-br ${getCategoryColor(partner.category)} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 mb-4`}
-                >
+                <div className={`w-16 h-16 bg-gradient-to-br ${getCategoryColor(partner.category)} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 mb-4`}>
                   <span className="text-white font-bold text-[18px] font-['Poppins',sans-serif]">
                     {getInitials(partner.name)}
                   </span>
@@ -134,11 +119,9 @@ export function PartnersGrid({ sectionTitle, subtitle, partners }: PartnersGridP
         </div>
 
         {/* Bottom Note */}
-        <div
-          className={`text-center mt-12 transition-all duration-700 delay-300 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center mt-12 transition-all duration-700 delay-300 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           <p className="text-[14px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] italic">
             Together, we're creating lasting change in communities across India.
           </p>
