@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 
 interface PageHeroProps {
@@ -19,11 +17,9 @@ export function PageHero({ eyebrow, heading, subtext }: PageHeroProps) {
   return (
     <section className="bg-[#F9FAFB] dark:bg-[#112F2B] py-16 md:py-20 transition-colors duration-200">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div
-          className={`text-center max-w-[800px] mx-auto transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+        <div className={`text-center max-w-[800px] mx-auto transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}>
           {/* Eyebrow */}
           <p className="text-[13px] font-semibold text-[#1E7A6E] dark:text-[#4FD1C5] mb-3 tracking-wide uppercase font-['Inter',sans-serif]">
             {eyebrow}
