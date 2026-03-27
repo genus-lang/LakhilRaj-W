@@ -1,55 +1,25 @@
 'use client';
-
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../contexts/AuthContext';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { StoreNavbar } from '../components/Store/StoreNavbar';
 import { StoreFooter } from '../components/Store/StoreFooter';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
-import {
-  Package,
-  Heart,
-  Bell,
-  FileText,
-  MapPin,
-  Search,
-  Star,
-  ShoppingBag,
-  Smartphone,
-  Shirt,
-  Home as HomeIcon,
-  Headphones,
-} from 'lucide-react';
+import { Package, Heart, Bell, FileText, MapPin, Search, Star, ShoppingBag, Smartphone, Shirt, Home as HomeIcon, Headphones } from 'lucide-react';
 
 export default function HomeLoggedIn() {
+  const router = useRouter();
   const { user, isAuthenticated, isLoading } = useAuth();
   const { language } = useThemeLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [deliveryLocation, setDeliveryLocation] = useState('Bhagalpur 813210');
 
   useEffect(() => {
-    // Wait for auth to load before redirecting
-    if (!isLoading) {
-      if (!isAuthenticated) {
-        window.location.href = '/login';
-      } else if (user?.isAdmin) {
-        // Redirect admins to their dashboard
-        window.location.href = '/admin';
-      }
+    if (!isLoading && !isAuthenticated) {
+      router.push('/login');
     }
-  }, [isAuthenticated, isLoading, user]);
-
-  // Show loading while checking authentication
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#0F0F0F] flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[#7A4A2E] dark:border-[#4F7C6A] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-[#6B6B6B] dark:text-[#9CA3AF]">Loading...</p>
-        </div>
-      </div>
-    );
-  }
+  }, [isAuthenticated, isLoading, router]);
 
   // Get time-based greeting
   const getGreeting = () => {
@@ -63,7 +33,7 @@ export default function HomeLoggedIn() {
     { icon: Package, label: 'Orders', href: '/my-account', color: 'text-blue-600' },
     { icon: Heart, label: 'Wishlist', href: '/wishlist', color: 'text-red-500' },
     { icon: Bell, label: 'Notifications', href: '/notifications', color: 'text-orange-500' },
-    { icon: FileText, label: 'Invoices', href: '/my-account', color: 'text-green-600' },
+    { icon: FileText, label: 'Invoices', href: '/my-account', color: 'text-green-600' }
   ];
 
   const continueItems = [
@@ -71,10 +41,9 @@ export default function HomeLoggedIn() {
       id: '1',
       name: 'Natural Jute Tote Bag',
       price: 450,
-      image:
-        'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      viewedAt: '2 hours ago',
-    },
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      viewedAt: '2 hours ago'
+    }
   ];
 
   const recommendedProducts = [
@@ -84,8 +53,7 @@ export default function HomeLoggedIn() {
       price: 450,
       rating: 4.5,
       reviews: 2348,
-      image:
-        'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: 'https://images.unsplash.com/photo-1758487424832-a53ae6cdefdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmFsJTIwaGFuZG1hZGUlMjBwcm9kdWN0cyUyMGNyYWZ0JTIwZGlzcGxheXxlbnwxfHx8fDE3NzA1ODY0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
       id: '2',
@@ -93,8 +61,7 @@ export default function HomeLoggedIn() {
       price: 550,
       rating: 4.8,
       reviews: 1876,
-      image:
-        'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: 'https://images.unsplash.com/photo-1722963296065-d5f164b46d8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGxlYXRoZXIlMjBiYWclMjBhcnRpc2FuJTIwY3JhZnR8ZW58MXx8fHwxNzcwNTg2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
       id: '3',
@@ -102,8 +69,7 @@ export default function HomeLoggedIn() {
       price: 380,
       rating: 4.2,
       reviews: 945,
-      image:
-        'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kd292ZW4lMjBzY2FyZiUyMGFydGlzYW58ZW58MXx8fHwxNzM5MTcxMDkxfDA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kd292ZW4lMjBzY2FyZiUyMGFydGlzYW58ZW58MXx8fHwxNzM5MTcxMDkxfDA&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
       id: '4',
@@ -111,21 +77,20 @@ export default function HomeLoggedIn() {
       price: 380,
       rating: 4.6,
       reviews: 1234,
-      image:
-        'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHRvdGUlMjBiYWclMjBlY28lMjBmcmllbmRseXxlbnwxfHx8fDE3NzA1ODY0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    },
+      image: 'https://images.unsplash.com/photo-1576192350050-d9e08ee1f122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHRvdGUlMjBiYWclMjBlY28lMjBmcmllbmRseXxlbnwxfHx8fDE3NzA1ODY0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080'
+    }
   ];
 
   const deals = [
     { id: '1', title: 'Up to 20% off on Handmade Bags', href: '/shop?category=bags' },
-    { id: '2', title: 'New Arrivals - Eco-Friendly Products', href: '/shop?filter=new' },
+    { id: '2', title: 'New Arrivals - Eco-Friendly Products', href: '/shop?filter=new' }
   ];
 
   const categories = [
     { icon: ShoppingBag, label: 'Bags', href: '/shop?category=bags' },
     { icon: Shirt, label: 'Fashion', href: '/shop?category=fashion' },
     { icon: HomeIcon, label: 'Home', href: '/shop?category=home' },
-    { icon: Headphones, label: 'Accessories', href: '/shop?category=accessories' },
+    { icon: Headphones, label: 'Accessories', href: '/shop?category=accessories' }
   ];
 
   const addToCart = (productId: string) => {
@@ -156,7 +121,7 @@ export default function HomeLoggedIn() {
                   <input
                     type="text"
                     value={searchQuery}
-                    onChange={e => setSearchQuery(e.target.value)}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search for products, brands and more"
                     className="w-full pl-10 pr-4 py-2.5 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                   />
@@ -180,7 +145,7 @@ export default function HomeLoggedIn() {
 
           {/* Quick Action Strip */}
           <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
-            {quickActions.map(action => (
+            {quickActions.map((action) => (
               <a
                 key={action.label}
                 href={action.href}
@@ -232,7 +197,7 @@ export default function HomeLoggedIn() {
               Recommended for you
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {recommendedProducts.map(product => (
+              {recommendedProducts.map((product) => (
                 <div
                   key={product.id}
                   className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-[#E5E5E5] dark:border-[#3A3A3A] overflow-hidden hover:shadow-md transition-all"
@@ -282,7 +247,7 @@ export default function HomeLoggedIn() {
               Today's deals for you
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {deals.map(deal => (
+              {deals.map((deal) => (
                 <a
                   key={deal.id}
                   href={deal.href}
@@ -305,7 +270,7 @@ export default function HomeLoggedIn() {
               Shop by category
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {categories.map(category => (
+              {categories.map((category) => (
                 <a
                   key={category.label}
                   href={category.href}
@@ -324,11 +289,9 @@ export default function HomeLoggedIn() {
         {/* Mobile Bottom Navigation */}
         <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-[#1A1A1A] border-t border-[#E5E5E5] dark:border-[#3A3A3A] z-50">
           <div className="flex justify-around items-center py-3">
-            <a href="/" className="flex flex-col items-center gap-1">
+            <a href="/home-logged-in" className="flex flex-col items-center gap-1">
               <HomeIcon className="w-5 h-5 text-[#7A4A2E] dark:text-[#4F7C6A]" />
-              <span className="text-[11px] text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold">
-                Home
-              </span>
+              <span className="text-[11px] text-[#7A4A2E] dark:text-[#4F7C6A] font-semibold">Home</span>
             </a>
             <a href="/shop" className="flex flex-col items-center gap-1">
               <Search className="w-5 h-5 text-[#6B6B6B] dark:text-[#9CA3AF]" />
