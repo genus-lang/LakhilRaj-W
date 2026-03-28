@@ -25,7 +25,7 @@ export default function AdminSettings() {
 
   const [storeSettings, setStoreSettings] = useState({
     storeName: 'Lakhil Raj Handmade Store',
-    supportEmail: 'support@lakhilraj.org',
+    supportEmail: 'tech.lakhilraj@gmail.com',
     supportPhone: '+91 98XXXXXXXX',
     currency: 'INR',
     timezone: 'Asia/Kolkata'
