@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import Gallery from '../../../views/Gallery';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="Gallery"
-      description="Photos and videos from our programs, events, and community activities."
-    />
-  );
+  return <Gallery />;
 }
