@@ -1,4 +1,4 @@
-// Comprehensive Navigation Translations for Sambhav NGO
+// Comprehensive Navigation Translations for Lakhil Raj Welfare Foundation NGO
 // Supports 7 languages: English, Hindi, Spanish, French, German, Portuguese, Chinese (Simplified)
 
 type Language = 'en' | 'hi' | 'es' | 'fr' | 'de' | 'pt' | 'zh';
@@ -88,7 +88,7 @@ export const navTranslations: Record<string, Record<Language, string>> = {
   },
 
   // ABOUT US Dropdown
-  'nav.about.aboutSambhav': { 
+  'nav.about.aboutLakhil Raj Welfare Foundation': { 
     en: 'About Lakhil Raj Welfare Foundation', 
     hi: 'लखिल राज वेलफेयर फाउंडेशन के बारे में', 
     es: 'Sobre Lakhil Raj Welfare Foundation', 
@@ -133,7 +133,7 @@ export const navTranslations: Record<string, Record<Language, string>> = {
     pt: 'Nossos Valores', 
     zh: '我们的价值观' 
   },
-  'nav.about.teamSambhav': { 
+  'nav.about.teamLakhil Raj Welfare Foundation': { 
     en: 'Our Team', 
     hi: 'हमारी टीम', 
     es: 'Nuestro Equipo', 
@@ -549,13 +549,13 @@ export const navTranslations: Record<string, Record<Language, string>> = {
     zh: '申请研讨会' 
   },
   'nav.contact.inviteSchool': { 
-    en: 'Invite Sambhav to Your School', 
+    en: 'Invite Lakhil Raj Welfare Foundation to Your School', 
     hi: 'संभव को अपने स्कूल में आमंत्रित करें', 
-    es: 'Invita a Sambhav a tu Escuela', 
-    fr: 'Invitez Sambhav dans votre École', 
-    de: 'Sambhav in Ihre Schule Einladen', 
-    pt: 'Convide Sambhav para sua Escola', 
-    zh: '邀请Sambhav到您的学校' 
+    es: 'Invita a Lakhil Raj Welfare Foundation a tu Escuela', 
+    fr: 'Invitez Lakhil Raj Welfare Foundation dans votre École', 
+    de: 'Lakhil Raj Welfare Foundation in Ihre Schule Einladen', 
+    pt: 'Convide Lakhil Raj Welfare Foundation para sua Escola', 
+    zh: '邀请Lakhil Raj Welfare Foundation到您的学校' 
   },
   'nav.contact.location': { 
     en: 'Location & Reach', 
