@@ -77,7 +77,7 @@ export const partnersTranslations = {
     
     // Partnership Benefits
     benefits: {
-      sectionTitle: 'Why Partner with Sambhav?',
+      sectionTitle: 'Why Partner with Lakhil Raj Welfare Foundation?',
       subtitle: 'Join us in creating meaningful impact and building stronger communities together.',
       benefits: [
         {
@@ -115,7 +115,7 @@ export const partnersTranslations = {
     
     // CTA Section
     cta: {
-      title: 'Ready to Partner with Sambhav?',
+      title: 'Ready to Partner with Lakhil Raj Welfare Foundation?',
       description: 'We are always looking for meaningful partnerships that help us expand our impact and reach more communities.',
       button: 'Get in Touch',
     },
@@ -314,7 +314,7 @@ export const partnersTranslations = {
     },
     
     benefits: {
-      sectionTitle: '¿Por qué asociarse con Sambhav?',
+      sectionTitle: '¿Por qué asociarse con Lakhil Raj Welfare Foundation?',
       subtitle: 'Únete a nosotros para crear un impacto significativo y construir comunidades más fuertes juntos.',
       benefits: [
         {
@@ -351,7 +351,7 @@ export const partnersTranslations = {
     },
     
     cta: {
-      title: '¿Listo para asociarse con Sambhav?',
+      title: '¿Listo para asociarse con Lakhil Raj Welfare Foundation?',
       description: 'Siempre buscamos asociaciones significativas que nos ayuden a expandir nuestro impacto y llegar a más comunidades.',
       button: 'Ponerse en Contacto',
     },
@@ -432,7 +432,7 @@ export const partnersTranslations = {
     },
     
     benefits: {
-      sectionTitle: 'Pourquoi s\'associer avec Sambhav?',
+      sectionTitle: 'Pourquoi s\'associer avec Lakhil Raj Welfare Foundation?',
       subtitle: 'Rejoignez-nous pour créer un impact significatif et construire ensemble des communautés plus fortes.',
       benefits: [
         {
@@ -469,7 +469,7 @@ export const partnersTranslations = {
     },
     
     cta: {
-      title: 'Prêt à s\'associer avec Sambhav?',
+      title: 'Prêt à s\'associer avec Lakhil Raj Welfare Foundation?',
       description: 'Nous recherchons toujours des partenariats significatifs qui nous aident à étendre notre impact et à atteindre plus de communautés.',
       button: 'Nous Contacter',
     },
@@ -550,7 +550,7 @@ export const partnersTranslations = {
     },
     
     benefits: {
-      sectionTitle: 'Warum mit Sambhav zusammenarbeiten?',
+      sectionTitle: 'Warum mit Lakhil Raj Welfare Foundation zusammenarbeiten?',
       subtitle: 'Schließen Sie sich uns an, um gemeinsam bedeutende Wirkung zu erzielen und stärkere Gemeinschaften aufzubauen.',
       benefits: [
         {
@@ -587,7 +587,7 @@ export const partnersTranslations = {
     },
     
     cta: {
-      title: 'Bereit, mit Sambhav zusammenzuarbeiten?',
+      title: 'Bereit, mit Lakhil Raj Welfare Foundation zusammenzuarbeiten?',
       description: 'Wir suchen immer nach bedeutungsvollen Partnerschaften, die uns helfen, unsere Wirkung zu erweitern und mehr Gemeinschaften zu erreichen.',
       button: 'Kontakt Aufnehmen',
     },
@@ -668,7 +668,7 @@ export const partnersTranslations = {
     },
     
     benefits: {
-      sectionTitle: 'Por que ser parceiro do Sambhav?',
+      sectionTitle: 'Por que ser parceiro do Lakhil Raj Welfare Foundation?',
       subtitle: 'Junte-se a nós para criar impacto significativo e construir comunidades mais fortes juntos.',
       benefits: [
         {
@@ -705,7 +705,7 @@ export const partnersTranslations = {
     },
     
     cta: {
-      title: 'Pronto para ser parceiro do Sambhav?',
+      title: 'Pronto para ser parceiro do Lakhil Raj Welfare Foundation?',
       description: 'Estamos sempre procurando parcerias significativas que nos ajudem a expandir nosso impacto e alcançar mais comunidades.',
       button: 'Entre em Contato',
     },
@@ -786,7 +786,7 @@ export const partnersTranslations = {
     },
     
     benefits: {
-      sectionTitle: '为什么与Sambhav合作？',
+      sectionTitle: '为什么与Lakhil Raj Welfare Foundation合作？',
       subtitle: '加入我们，共同创造有意义的影响，建设更强大的社区。',
       benefits: [
         {
@@ -823,7 +823,7 @@ export const partnersTranslations = {
     },
     
     cta: {
-      title: '准备好与Sambhav合作了吗？',
+      title: '准备好与Lakhil Raj Welfare Foundation合作了吗？',
       description: '我们一直在寻找有意义的合作伙伴关系，帮助我们扩大影响力，惠及更多社区。',
       button: '联系我们',
     },
