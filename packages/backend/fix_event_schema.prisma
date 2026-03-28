@@ -1,0 +1,11 @@
+model EventRegistration {
+  id        String   @id @default(cuid())
+  eventId   Int?     // Link to event ID if you have events stored in DB later, or just simple int. Since the UI has static list events[1], this handles it loosely.
+  eventName String
+  name      String
+  email     String
+  phone     String
+  message   String?  @db.Text
+  status    String   @default("REGISTERED") // REGISTERED, ATTENDED, CANCELLED
+  createdAt DateTime @default(now())
+}

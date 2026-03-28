@@ -6,6 +6,10 @@ import { StoreNavbar } from '../components/Store/StoreNavbar';
 import { StoreFooter } from '../components/Store/StoreFooter';
 import { Package, RotateCcw, CreditCard, FileText, Mail, Phone, Clock } from 'lucide-react';
 
+import axios from 'axios';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+const BASE_URL = API_URL.endsWith('/api/v1') ? API_URL : `${API_URL}/api/v1`;
+
 export default function ContactSupport() {
   const { language } = useThemeLanguage();
   const t = (key: string) => supportTranslations[key]?.[language] || key;
@@ -53,11 +57,16 @@ export default function ContactSupport() {
     { value: 'other', label: t('issue.other') }
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Handle form submission
-    alert('Message sent! We will respond within 24 hours.');
+    try {
+      await axios.post(`${BASE_URL}/contact`, formData);
+      alert('Message sent! We will respond within 24 hours.');
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert('Failed to send message. Please try again later.');
+      return;
+    }
     setFormData({
       name: '',
       email: '',
@@ -203,8 +212,8 @@ export default function ContactSupport() {
                       <p className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-1 font-['Inter',sans-serif]">
                         {t('contact.supportEmail')}
                       </p>
-                      <a href="mailto:support@lakhilrajfoundation.org" className="text-[14px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]">
-                        support@lakhilrajfoundation.org
+                      <a href="mailto:tech.lakhilraj@gmail.com" className="text-[14px] text-[#6B6B6B] dark:text-[#9CA3AF] hover:text-[#7A4A2E] dark:hover:text-[#4F7C6A] transition-colors font-['Inter',sans-serif]">
+                        tech.lakhilraj@gmail.com
                       </a>
                     </div>
                   </div>
