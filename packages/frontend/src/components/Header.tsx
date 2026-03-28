@@ -600,16 +600,9 @@ export function Header() {
               <div className="flex items-center">
                 <a
                   href="/login"
-                  className="flex items-center gap-1.5 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors px-3 py-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47]"
+                  className="flex items-center gap-1.5 text-[14px] text-[#1E7A6E] dark:text-[#4FD1C5] font-semibold hover:opacity-80 transition-colors px-3 py-2"
                 >
                   {t('Login')}
-                </a>
-                <span className="text-[#E5E7EB] dark:text-[#1F4D47]">|</span>
-                <a
-                  href="/signup"
-                  className="flex items-center gap-1.5 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors px-3 py-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47]"
-                >
-                  {t('Register')}
                 </a>
               </div>
             )}
@@ -1190,16 +1183,10 @@ export function Header() {
                 <a
                   href="/login"
                   onClick={closeMobileMenu}
-                  className="flex-1 flex items-center justify-center py-2.5 text-[14px] font-semibold text-[#1E7A6E] dark:text-[#4FD1C5] border border-[#1E7A6E] dark:border-[#4FD1C5] rounded-lg transition-colors"
+                  className="w-full flex items-center gap-2 text-[14px] font-semibold text-[#1E7A6E] dark:text-[#4FD1C5] py-3 hover:opacity-80 transition-colors"
                 >
+                  <LogIn size={16} />
                   {t('Login')}
-                </a>
-                <a
-                  href="/signup"
-                  onClick={closeMobileMenu}
-                  className="flex-1 flex items-center justify-center py-2.5 text-[14px] font-semibold text-white bg-[#1E7A6E] dark:bg-[#4FD1C5] dark:text-[#112F2B] rounded-lg transition-colors"
-                >
-                  {t('Register')}
                 </a>
               </div>
             )}
