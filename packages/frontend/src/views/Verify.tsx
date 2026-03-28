@@ -255,7 +255,7 @@ export default function Verify() {
                   <div className="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
                     <p className="text-sm text-yellow-800 dark:text-yellow-300">
                       <strong>Important:</strong> If you believe this is an error or if you have concerns about a certificate's authenticity, 
-                      please contact us at <a href="mailto:support@lrwf.org" className="underline font-semibold">support@lrwf.org</a>
+                      please contact us at <a href="mailto:tech.lakhilraj@gmail.com" className="underline font-semibold">tech.lakhilraj@gmail.com</a>
                     </p>
                   </div>
                 </div>
