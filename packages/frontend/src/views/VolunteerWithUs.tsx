@@ -6,6 +6,10 @@ import { Footer } from '../components/Footer';
 import { Heart, TrendingUp, Award, Users, Globe, Code, Megaphone, Palette, GraduationCap, ChevronDown, Send, ArrowRight, Rocket } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
+import axios from 'axios';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+const BASE_URL = API_URL.endsWith('/api/v1') ? API_URL : `${API_URL}/api/v1`;
+
 export default function VolunteerWithUs() {
   const { t } = useThemeLanguage();
   const [formData, setFormData] = useState({
@@ -32,8 +36,14 @@ export default function VolunteerWithUs() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    try {
+        await axios.post(`${BASE_URL}/forms/volunteer`, formData);
+      } catch (error) {
+        console.error('Error submitting form:', error);
+        alert('Failed to submit application. Please try again.');
+        setIsSubmitting(false);
+        return;
+      }
     
     setIsSubmitting(false);
     setSubmitSuccess(true);
@@ -425,7 +435,7 @@ export default function VolunteerWithUs() {
                       onChange={handleInputChange}
                       required
                       className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] dark:border-[#1F4D47] bg-white dark:bg-[#0D1F1C] text-[#111827] dark:text-white text-sm focus:outline-none focus:border-[#1E7A6E] dark:focus:border-[#4FD1C5] transition-colors"
-                      placeholder="+91 XXXXX XXXXX"
+                      placeholder="+91 94677 63541"
                     />
                   </div>
 
