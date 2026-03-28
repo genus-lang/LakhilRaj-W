@@ -271,13 +271,13 @@ const chatConfig = {
       messages: {
         en: [
           "You can reach us here 👇",
-          "📧 Email: info.lakhilrajwelfare@gmail.com",
-          "📞 Phone: +91 XXXXX XXXXX"
+          "📧 Email: tech.lakhilraj@gmail.com",
+          "📞 Phone: +91 94677 63541"
         ],
         hi: [
           "आप हमसे यहाँ संपर्क कर सकते हैं 👇",
-          "📧 ईमेल: info.lakhilrajwelfare@gmail.com",
-          "📞 फोन: +91 XXXXX XXXXX"
+          "📧 ईमेल: tech.lakhilraj@gmail.com",
+          "📞 फोन: +91 94677 63541"
         ]
       },
       quick_replies: [
