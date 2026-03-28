@@ -414,7 +414,7 @@ export function Header() {
                       href="/csr-collaboration"
                       className="block px-3 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] rounded transition-colors"
                     >
-                      🤝 {t('Csr Collaboration')}
+                      🤝 {t('CSR Collaboration')}
                     </a>
                     <a
                       href="/corporate-partnership"
@@ -597,12 +597,21 @@ export function Header() {
                 {t('Account') || 'Account'}
               </a>
             ) : (
-              <a
-                href="/login"
-                className="flex items-center gap-1.5 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors px-3 py-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47]"
-              >
-                {t('Login')}
-              </a>
+              <div className="flex items-center">
+                <a
+                  href="/login"
+                  className="flex items-center gap-1.5 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors px-3 py-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47]"
+                >
+                  {t('Login')}
+                </a>
+                <span className="text-[#E5E7EB] dark:text-[#1F4D47]">|</span>
+                <a
+                  href="/signup"
+                  className="flex items-center gap-1.5 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors px-3 py-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47]"
+                >
+                  {t('Register')}
+                </a>
+              </div>
             )}
           </div>
 
@@ -734,7 +743,7 @@ export function Header() {
                   onClick={closeMobileMenu}
                   className="block py-2 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
                 >
-                  🤝 {t('Csr Collaboration')}
+                  🤝 {t('CSR Collaboration')}
                 </a>
                 <a
                   href="/corporate-partnership"
@@ -1177,13 +1186,22 @@ export function Header() {
                 {t('Account') || 'Account'}
               </a>
             ) : (
-              <a
-                href="/login"
-                onClick={closeMobileMenu}
-                className="w-full flex items-center gap-2 text-[14px] font-semibold text-[#6B7280] dark:text-[#9CA3AF] py-3 hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
-              >
-                {t('Login')}
-              </a>
+              <div className="flex gap-4">
+                <a
+                  href="/login"
+                  onClick={closeMobileMenu}
+                  className="flex-1 flex items-center justify-center py-2.5 text-[14px] font-semibold text-[#1E7A6E] dark:text-[#4FD1C5] border border-[#1E7A6E] dark:border-[#4FD1C5] rounded-lg transition-colors"
+                >
+                  {t('Login')}
+                </a>
+                <a
+                  href="/signup"
+                  onClick={closeMobileMenu}
+                  className="flex-1 flex items-center justify-center py-2.5 text-[14px] font-semibold text-white bg-[#1E7A6E] dark:bg-[#4FD1C5] dark:text-[#112F2B] rounded-lg transition-colors"
+                >
+                  {t('Register')}
+                </a>
+              </div>
             )}
           </div>
         </nav>
