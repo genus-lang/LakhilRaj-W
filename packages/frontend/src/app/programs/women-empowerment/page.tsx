@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import WomenEmpowerment from '../../../views/WomenEmpowerment';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="Women Empowerment"
-      description="Supporting women through skill training, self-help groups, and economic independence initiatives."
-    />
-  );
+  return <WomenEmpowerment />;
 }
