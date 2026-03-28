@@ -75,7 +75,7 @@ export default function AdminLogin() {
                   setError('');
                 }}
                 required
-                placeholder="admin@lakhilraj.org"
+                placeholder="tech.lakhilraj@gmail.com"
                 className="w-full px-4 py-3 bg-[#F9FAFB] dark:bg-[#0F0F0F] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[14px] focus:outline-none focus:border-[#1E7A6E] dark:focus:border-[#1E7A6E]"
               />
             </div>
