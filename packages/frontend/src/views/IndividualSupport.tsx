@@ -44,7 +44,6 @@ export default function IndividualSupport() {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [showQR, setShowQR] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -97,17 +96,6 @@ export default function IndividualSupport() {
 
     // Hide success message after 5 seconds
     setTimeout(() => setSubmitSuccess(false), 5000);
-  };
-
-  const handleShowQR = () => {
-    const amount = selectedAmount || parseFloat(customAmount);
-    
-    if (!amount || amount <= 0) {
-      alert('Please select or enter a valid donation amount');
-      return;
-    }
-
-    setShowQR(true);
   };
 
   const scrollToDonation = () => {
@@ -509,36 +497,16 @@ export default function IndividualSupport() {
                       </>
                     )}
                   </button>
-                  <button
-                    type="button"
-                    onClick={handleShowQR}
+                  <a
+                    href="/donate/upi"
                     className="w-full bg-white dark:bg-[#0D1F1C] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] text-[#1E7A6E] dark:text-[#4FD1C5] border border-[#E5E7EB] dark:border-[#1F4D47] px-8 py-4 rounded-lg text-lg font-medium transition-all duration-200 flex items-center justify-center gap-2"
                   >
                     <QrCode size={20} />
                     👉 Donate via UPI QR
-                  </button>
+                  </a>
                 </div>
               </form>
 
-              {showQR && (
-                <div className="mt-6 p-6 border border-[#E5E7EB] dark:border-[#1F4D47] rounded-lg bg-[#F9FAFB] dark:bg-[#0D1F1C] text-center">
-                  <p className="text-base text-[#111827] dark:text-white mb-4">
-                    Scan this QR code to donate ₹{selectedAmount || customAmount} via UPI
-                  </p>
-                  <div className="w-64 h-64 mx-auto bg-white dark:bg-[#1F4D47] rounded-lg flex items-center justify-center border border-[#E5E7EB] dark:border-[#1F4D47]">
-                    <QrCode size={200} className="text-[#111827] dark:text-white" />
-                  </div>
-                  <p className="text-sm text-[#6B7280] dark:text-[#9CA3AF] mt-4">
-                    UPI ID: lakhilraj@sbi
-                  </p>
-                  <button
-                    onClick={() => setShowQR(false)}
-                    className="mt-4 text-[#1E7A6E] dark:text-[#4FD1C5] hover:underline"
-                  >
-                    Close QR Code
-                  </button>
-                </div>
-              )}
             </div>
           </div>
 
