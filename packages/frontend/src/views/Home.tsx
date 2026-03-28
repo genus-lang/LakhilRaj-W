@@ -3,7 +3,7 @@ import { Header } from '../components/Header';
 import { HeroSection } from '../components/HeroSection';
 import { WomenEmpowermentSection } from '../components/Home/WomenEmpowermentSection';
 import { TrustRecognitionStrip } from '../components/TrustRecognitionStrip';
-import { AboutSambhav } from '../components/AboutSambhav';
+import { AboutLRWF } from '../components/AboutLRWF';
 import { ProblemSection } from '../components/ProblemSection';
 import { ProgramsDetailed } from '../components/ProgramsDetailed';
 import { HowWeWork } from '../components/HowWeWork';
@@ -35,7 +35,7 @@ export default function Home() {
         <TrustRecognitionStrip />
 
         {/* 4. About Us (Story Section) */}
-        <AboutSambhav />
+        <AboutLRWF />
 
         {/* 5. Problem We Are Solving */}
         <ProblemSection />
