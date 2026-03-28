@@ -802,15 +802,12 @@ export function ThemeLanguageProvider({ children }: { children: ReactNode }) {
     // Get saved preferences
     const savedTheme = localStorage.getItem('lakhilraj-theme') as Theme | null;
     const savedLanguage = localStorage.getItem('lakhilraj-language') as Language | null;
-
-    // Detect system preference for theme
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     
     // Detect browser language
     const browserLanguage = detectBrowserLanguage();
 
-    // Apply theme (priority: saved > system > light)
-    const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+    // Apply theme (priority: saved > default to light)
+    const initialTheme = savedTheme || 'light';
     setTheme(initialTheme);
     document.documentElement.classList.toggle('dark', initialTheme === 'dark');
 
