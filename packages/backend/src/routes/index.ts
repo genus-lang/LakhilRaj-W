@@ -1,4 +1,4 @@
-﻿import { Router } from 'express';
+import { Router } from 'express';
 import authRoutes from './auth.routes';
 import productRoutes from './product.routes';
 import orderRoutes from './order.routes';
@@ -14,6 +14,7 @@ import newsletterRoutes from './newsletter.routes';
 import notificationRoutes from './notification.routes';
 import couponRoutes from './coupon.routes';
 import paymentRoutes from './payment.routes';
+import formsRoutes from './forms.routes';
 import { authenticate } from '../middleware/auth.middleware';
 
 const router: import('express').Router = Router();
@@ -33,6 +34,8 @@ router.use('/newsletter', newsletterRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/coupons', couponRoutes);
 router.use('/payments', paymentRoutes);
+router.use('/forms', formsRoutes);
 router.delete('/reviews/:id', authenticate, deleteReview);
 
 export default router;
+
