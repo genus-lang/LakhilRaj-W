@@ -68,12 +68,20 @@ export function StoreNavbar({ cartCount = 0 }: StoreNavbarProps) {
                 Account
               </a>
             ) : (
-              <a 
-                href="/login" 
-                className="hidden md:block px-4 py-2 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg text-[13px] font-semibold hover:shadow-lg transition-all font-['Inter',sans-serif]"
-              >
-                Login
-              </a>
+              <div className="hidden md:flex items-center gap-2">
+                <a 
+                  href="/login" 
+                  className="px-4 py-2 bg-transparent text-[#7A4A2E] dark:text-[#4F7C6A] rounded-lg text-[13px] font-bold hover:bg-[#F0EDE9] dark:hover:bg-[#2A2A2A] transition-all font-['Inter',sans-serif]"
+                >
+                  Login
+                </a>
+                <a 
+                  href="/signup" 
+                  className="px-4 py-2 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg text-[13px] font-semibold hover:shadow-lg transition-all font-['Inter',sans-serif]"
+                >
+                  Register
+                </a>
+              </div>
             )}
 
             {/* Cart */}
@@ -123,13 +131,22 @@ export function StoreNavbar({ cartCount = 0 }: StoreNavbarProps) {
                   My Account
                 </a>
               ) : (
-                <a
-                  href="/login"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="mt-2 px-4 py-2.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg text-[14px] font-semibold text-center font-['Inter',sans-serif]"
-                >
-                  Login / Sign Up
-                </a>
+                <div className="flex gap-2 mt-2">
+                  <a
+                    href="/login"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex-1 px-4 py-2.5 bg-transparent border border-[#7A4A2E] dark:border-[#4F7C6A] text-[#7A4A2E] dark:text-[#4F7C6A] rounded-lg text-[14px] font-semibold text-center font-['Inter',sans-serif]"
+                  >
+                    Login
+                  </a>
+                  <a
+                    href="/signup"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex-1 px-4 py-2.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg text-[14px] font-semibold text-center font-['Inter',sans-serif]"
+                  >
+                    Register 
+                  </a> 
+                </div>
               )}
             </div>
           </div>
