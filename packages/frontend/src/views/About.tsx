@@ -6,7 +6,7 @@ import { BackToTop } from '../components/BackToTop';
 import { AboutPageHero } from '../components/About/AboutPageHero';
 import { OurStory } from '../components/About/OurStory';
 import { OurJourney } from '../components/About/OurJourney';
-import { WhySambhavExists } from '../components/About/WhySambhavExists';
+import { WhyLRWFExists } from '../components/About/WhyLRWFExists';
 import { OurValues } from '../components/About/OurValues';
 import { HowWeAreDifferent } from '../components/About/HowWeAreDifferent';
 import { TeamSnapshot } from '../components/About/TeamSnapshot';
@@ -52,8 +52,8 @@ export default function About() {
           milestones={t('journey.milestones')}
         />
 
-        {/* 4. Why Sambhav Exists (Problem → Solution → Vision) */}
-        <WhySambhavExists
+        {/* 4. Why Lakhil Raj Welfare Foundation Exists (Problem → Solution → Vision) */}
+        <WhyLRWFExists
           sectionTitle={t('whyExists.sectionTitle')}
           problem={{
             title: t('whyExists.problem.title'),
