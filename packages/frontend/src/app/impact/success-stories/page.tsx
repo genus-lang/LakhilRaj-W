@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import SuccessStories from '../../../views/SuccessStories';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="Success Stories"
-      description="Real stories from real people whose lives have been transformed through our programs."
-    />
-  );
+  return <SuccessStories />;
 }
