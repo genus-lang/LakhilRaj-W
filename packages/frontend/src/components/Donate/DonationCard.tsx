@@ -461,7 +461,22 @@ export function DonationCard() {
 
         {/* Payment Methods */}
         <div className="border-t border-[#E5E7EB] dark:border-[#1F4D47] pt-3 space-y-2">
-          <div className="flex items-center justify-center gap-3 flex-wrap">
+          
+          <div className="flex flex-col items-center justify-center mb-6">
+             <span className="text-[13px] font-semibold text-[#1F2937] dark:text-[#F9FAFB] mb-3">Scan to Pay securely via UPI</span>
+             <div className="p-2 border-2 border-[#1E7A6E]/20 dark:border-[#4FD1C5]/20 rounded-xl bg-white shadow-sm mb-2">
+               <img 
+                 src="/images/upi-qr.png" 
+                 alt="Scan to pay via UPI" 
+                 className="w-40 h-40 rounded-lg object-contain"
+               />
+             </div>
+             <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] text-center max-w-[250px]">
+               After scanning and completing your payment, please submit this form to receive your certificate.
+             </p>
+          </div>
+
+          <div className="flex items-center justify-center gap-3 flex-wrap pt-2">
             <Smartphone className="w-5 h-5 text-[#6B7280] dark:text-[#9CA3AF]" />
             <CreditCard className="w-5 h-5 text-[#6B7280] dark:text-[#9CA3AF]" />
             <ShieldCheck className="w-5 h-5 text-[#6B7280] dark:text-[#9CA3AF]" />
