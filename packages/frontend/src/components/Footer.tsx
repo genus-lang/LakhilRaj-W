@@ -340,8 +340,8 @@ export function Footer() {
                 Terms & Conditions
               </a>
               <span className="text-[#9CA3AF]/50">|</span>
-              <a href="/refund" className="hover:text-[#F4B400] transition-colors duration-200">
-                {t('footer.refund')}
+              <a href="/refund-policy" className="hover:text-[#F4B400] transition-colors duration-200">
+                {t('footer.refund') || 'Refund Policy'}
               </a>
             </div>
           </div>
