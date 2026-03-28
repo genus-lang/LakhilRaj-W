@@ -471,7 +471,7 @@ export default function IndividualSupport() {
                         onChange={handleInputChange}
                         required
                         className="w-full px-4 py-3 rounded-lg border border-[#E5E7EB] dark:border-[#1F4D47] bg-white dark:bg-[#0D1F1C] text-[#111827] dark:text-white text-base focus:outline-none focus:border-[#1E7A6E] dark:focus:border-[#4FD1C5] transition-colors"
-                        placeholder="+91 XXXXX XXXXX"
+                        placeholder="+91 94677 63541"
                       />
                     </div>
 
@@ -529,7 +529,7 @@ export default function IndividualSupport() {
                     <QrCode size={200} className="text-[#111827] dark:text-white" />
                   </div>
                   <p className="text-sm text-[#6B7280] dark:text-[#9CA3AF] mt-4">
-                    UPI ID: lakhilrajwelfare@upi
+                    UPI ID: lakhilraj@sbi
                   </p>
                   <button
                     onClick={() => setShowQR(false)}
