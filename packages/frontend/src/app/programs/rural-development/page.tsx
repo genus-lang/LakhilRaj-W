@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import RuralDevelopment from '../../../views/RuralDevelopment';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="Rural Development"
-      description="Holistic rural development through infrastructure support, hygiene awareness, and community programs."
-    />
-  );
+  return <RuralDevelopment />;
 }
