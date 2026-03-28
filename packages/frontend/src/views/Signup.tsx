@@ -112,44 +112,6 @@ const [verificationSent, setVerificationSent] = useState(false);
 
           {/* Signup Form */}
           <div className="bg-white dark:bg-[#1A1A1A] rounded-lg p-8 border border-[#E5E5E5] dark:border-[#3A3A3A]">
-            {/* Google Signup */}
-            <button
-              type="button"
-              onClick={googleLogin}
-              className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-white dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] hover:bg-gray-50 dark:hover:bg-[#222] transition-all font-['Inter',sans-serif] mb-6"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 48 48">
-                <path
-                  fill="#4285F4"
-                  d="M44.5 20H24v8.5h11.8C34.7 33.9 29.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M6.3 14.7l7 5.1C15 16.1 19.2 13 24 13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2c-7.6 0-14.2 4.1-17.7 10.2z"
-                  transform="translate(0,1)"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M24 46c5.4 0 10.3-1.8 14.1-4.9l-6.5-5.3C29.6 37.5 27 38.5 24 38.5c-5 0-9.3-3.4-10.8-8l-7 5.4C9.7 41.8 16.5 46 24 46z"
-                  transform="translate(0,-1)"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M44.5 20H24v8.5h11.8c-.8 2.2-2.1 4-3.8 5.3l6.5 5.3c3.8-3.6 6-8.8 6-15.1 0-1.3-.2-2.7-.5-4z"
-                  transform="translate(0,0)"
-                />
-              </svg>
-              Sign up with Google
-            </button>
-
-            <div className="flex items-center gap-4 mb-6">
-              <div className="flex-1 border-t border-[#E5E5E5] dark:border-[#3A3A3A]" />
-              <span className="text-[12px] text-[#6B6B6B] dark:text-[#9CA3AF] font-['Inter',sans-serif]">
-                or
-              </span>
-              <div className="flex-1 border-t border-[#E5E5E5] dark:border-[#3A3A3A]" />
-            </div>
-
             <form onSubmit={handleSignup} className="space-y-5">
               <div>
                 <label className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 block font-['Inter',sans-serif]">
@@ -234,6 +196,43 @@ const [verificationSent, setVerificationSent] = useState(false);
                 {t('signup.terms')}
               </p>
             </form>
+
+            <div className="flex items-center gap-4 my-6">
+              <div className="flex-1 border-t border-[#E5E5E5] dark:border-[#3A3A3A]" />
+              <span className="text-[12px] text-[#6B6B6B] dark:text-[#9CA3AF] font-['Inter',sans-serif]">
+                or
+              </span>
+              <div className="flex-1 border-t border-[#E5E5E5] dark:border-[#3A3A3A]" />
+            </div>
+
+            <button
+              type="button"
+              onClick={googleLogin}
+              className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-white dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] hover:bg-gray-50 dark:hover:bg-[#222] transition-all font-['Inter',sans-serif] mb-6"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 48 48">
+                <path
+                  fill="#4285F4"
+                  d="M44.5 20H24v8.5h11.8C34.7 33.9 29.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M6.3 14.7l7 5.1C15 16.1 19.2 13 24 13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2c-7.6 0-14.2 4.1-17.7 10.2z"
+                  transform="translate(0,1)"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M24 46c5.4 0 10.3-1.8 14.1-4.9l-6.5-5.3C29.6 37.5 27 38.5 24 38.5c-5 0-9.3-3.4-10.8-8l-7 5.4C9.7 41.8 16.5 46 24 46z"
+                  transform="translate(0,-1)"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M44.5 20H24v8.5h11.8c-.8 2.2-2.1 4-3.8 5.3l6.5 5.3c3.8-3.6 6-8.8 6-15.1 0-1.3-.2-2.7-.5-4z"
+                  transform="translate(0,0)"
+                />
+              </svg>
+              Sign up with Google
+            </button>
 
             {/* Login Link */}
             <p className="text-[13px] text-center text-[#6B6B6B] dark:text-[#9CA3AF] mt-6 font-['Inter',sans-serif]">
