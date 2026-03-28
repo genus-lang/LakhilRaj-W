@@ -3,7 +3,7 @@ export const teamTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Meet Our People',
-      heading: 'Team Sambhav',
+      heading: 'Team Lakhil Raj Welfare Foundation',
       subtext: 'The dedicated people behind our mission to empower communities through education.',
     },
     
@@ -88,7 +88,7 @@ export const teamTranslations = {
       sectionTitle: 'Partners & Supporters',
       subtitle: 'Organizations and foundations that believe in our mission and support our work.',
       cta: {
-        title: 'Want to Partner with Sambhav?',
+        title: 'Want to Partner with Lakhil Raj Welfare Foundation?',
         description: 'We are always looking for meaningful partnerships that help us expand our impact and reach more communities.',
         button: 'Get in Touch',
       },
@@ -139,7 +139,7 @@ export const teamTranslations = {
   es: {
     hero: {
       eyebrow: 'Conoce a Nuestra Gente',
-      heading: 'Equipo Sambhav',
+      heading: 'Equipo Lakhil Raj Welfare Foundation',
       subtext: 'Las personas dedicadas detrás de nuestra misión de empoderar comunidades a través de la educación.',
     },
     team: {
@@ -170,7 +170,7 @@ export const teamTranslations = {
       sectionTitle: 'Socios y Partidarios',
       subtitle: 'Organizaciones y fundaciones que creen en nuestra misión y apoyan nuestro trabajo.',
       cta: {
-        title: '¿Quieres Asociarte con Sambhav?',
+        title: '¿Quieres Asociarte con Lakhil Raj Welfare Foundation?',
         description: 'Siempre buscamos asociaciones significativas que nos ayuden a expandir nuestro impacto y llegar a más comunidades.',
         button: 'Contáctanos',
       },
@@ -180,7 +180,7 @@ export const teamTranslations = {
   fr: {
     hero: {
       eyebrow: 'Rencontrez Notre Équipe',
-      heading: 'Équipe Sambhav',
+      heading: 'Équipe Lakhil Raj Welfare Foundation',
       subtext: 'Les personnes dévouées derrière notre mission d\'autonomiser les communautés par l\'éducation.',
     },
     team: {
@@ -211,7 +211,7 @@ export const teamTranslations = {
       sectionTitle: 'Partenaires et Soutiens',
       subtitle: 'Organisations et fondations qui croient en notre mission et soutiennent notre travail.',
       cta: {
-        title: 'Vous Souhaitez Vous Associer avec Sambhav?',
+        title: 'Vous Souhaitez Vous Associer avec Lakhil Raj Welfare Foundation?',
         description: 'Nous recherchons toujours des partenariats significatifs qui nous aident à élargir notre impact et à atteindre plus de communautés.',
         button: 'Contactez-nous',
       },
@@ -221,7 +221,7 @@ export const teamTranslations = {
   de: {
     hero: {
       eyebrow: 'Lernen Sie Unsere Menschen Kennen',
-      heading: 'Team Sambhav',
+      heading: 'Team Lakhil Raj Welfare Foundation',
       subtext: 'Die engagierten Menschen hinter unserer Mission, Gemeinschaften durch Bildung zu stärken.',
     },
     team: {
@@ -252,7 +252,7 @@ export const teamTranslations = {
       sectionTitle: 'Partner und Unterstützer',
       subtitle: 'Organisationen und Stiftungen, die an unsere Mission glauben und unsere Arbeit unterstützen.',
       cta: {
-        title: 'Möchten Sie mit Sambhav Partnern?',
+        title: 'Möchten Sie mit Lakhil Raj Welfare Foundation Partnern?',
         description: 'Wir suchen immer nach bedeutungsvollen Partnerschaften, die uns helfen, unsere Wirkung zu erweitern und mehr Gemeinschaften zu erreichen.',
         button: 'Kontaktieren Sie Uns',
       },
@@ -262,7 +262,7 @@ export const teamTranslations = {
   pt: {
     hero: {
       eyebrow: 'Conheça Nossa Equipe',
-      heading: 'Equipe Sambhav',
+      heading: 'Equipe Lakhil Raj Welfare Foundation',
       subtext: 'As pessoas dedicadas por trás de nossa missão de empoderar comunidades através da educação.',
     },
     team: {
@@ -293,7 +293,7 @@ export const teamTranslations = {
       sectionTitle: 'Parceiros e Apoiadores',
       subtitle: 'Organizações e fundações que acreditam em nossa missão e apoiam nosso trabalho.',
       cta: {
-        title: 'Quer Fazer Parceria com Sambhav?',
+        title: 'Quer Fazer Parceria com Lakhil Raj Welfare Foundation?',
         description: 'Estamos sempre procurando parcerias significativas que nos ajudem a expandir nosso impacto e alcançar mais comunidades.',
         button: 'Entre em Contato',
       },
@@ -303,7 +303,7 @@ export const teamTranslations = {
   zh: {
     hero: {
       eyebrow: '认识我们的团队',
-      heading: 'Sambhav团队',
+      heading: 'Lakhil Raj Welfare Foundation团队',
       subtext: '我们通过教育赋予社区力量的使命背后的敬业人士。',
     },
     team: {
@@ -334,7 +334,7 @@ export const teamTranslations = {
       sectionTitle: '合作伙伴和支持者',
       subtitle: '相信我们使命并支持我们工作的组织和基金会。',
       cta: {
-        title: '想与Sambhav合作？',
+        title: '想与Lakhil Raj Welfare Foundation合作？',
         description: '我们一直在寻找有意义的合作伙伴关系，帮助我们扩大影响并覆盖更多社区。',
         button: '联系我们',
       },
