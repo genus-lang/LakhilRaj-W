@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import News from '../../../views/News';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="News"
-      description="Latest updates, announcements, and news from Lakhil Raj Welfare Foundation."
-    />
-  );
+  return <News />;
 }
