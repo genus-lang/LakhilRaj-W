@@ -34,6 +34,7 @@ model User {
   addresses         Address[]
   notifications     Notification[]
   VerificationToken VerificationToken[]
+  PasswordResetToken PasswordResetToken[]
 
   @@index([email])
   @@index([googleId])
@@ -396,5 +397,123 @@ model VerificationToken {
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model OtpCode {
+  id        String   @id @default(uuid())
+  email     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+//
+// GET INVOLVED & PARTNERSHIPS
+//
+
+model InternshipApplication {
+  id             String   @id @default(cuid())
+  fullName       String
+  email          String
+  phone          String
+  college        String
+  courseYear     String
+  areaOfInterest String
+  why            String   @db.Text
+  experience     String?  @db.Text
+  status         String   @default("PENDING")
+  createdAt      DateTime @default(now())
+}
+
+model CampusAmbassadorApplication {
+  id             String   @id @default(cuid())
+  fullName       String
+  email          String
+  phone          String
+  collegeName    String
+  courseYear     String
+  city           String
+  areaOfInterest String?
+  why            String   @db.Text
+  experience     String?  @db.Text
+  status         String   @default("PENDING")
+  createdAt      DateTime @default(now())
+}
+
+model VolunteerApplication {
+  id             String   @id @default(cuid())
+  fullName       String
+  email          String
+  phone          String
+  city           String
+  areaOfInterest String
+  why            String   @db.Text
+  availability   String
+  status         String   @default("PENDING")
+  createdAt      DateTime @default(now())
+}
+
+model MentorApplication {
+  id                String   @id @default(cuid())
+  fullName          String
+  email             String
+  phone             String
+  professionCollege String
+  areaOfExpertise   String
+  experience        String
+  whyMentor         String   @db.Text
+  status            String   @default("PENDING")
+  createdAt         DateTime @default(now())
+}
+
+model PartnershipRequest {
+  id                  String   @id @default(cuid())
+  companyName         String
+  contactPerson       String
+  email               String
+  phone               String
+  industry            String
+  partnershipInterest String
+  message             String   @db.Text
+  status              String   @default("PENDING")
+  createdAt           DateTime @default(now())
+}
+
+model WorkshopRequest {
+  id               String   @id @default(cuid())
+  organizationName String
+  contactPerson    String
+  email            String
+  phone            String
+  location         String
+  workshopType     String
+  participants     String
+  preferredDate    String
+  message          String?  @db.Text
+  status           String   @default("PENDING")
+  createdAt        DateTime @default(now())
+}
+
+model EventRegistration {
+  id        String   @id @default(cuid())
+  eventId   Int? // Link to event ID if you have events stored in DB later, or just simple int. Since the UI has static list events[1], this handles it loosely.
+  eventName String
+  name      String
+  email     String
+  phone     String
+  message   String?  @db.Text
+  status    String   @default("REGISTERED") // REGISTERED, ATTENDED, CANCELLED
   createdAt DateTime @default(now())
 }
