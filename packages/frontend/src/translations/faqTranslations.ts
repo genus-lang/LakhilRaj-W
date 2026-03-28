@@ -8,18 +8,18 @@ export const faqTranslations = {
 
     accordion: {
       sectionTitle: 'Common Questions',
-      subtitle: 'Everything you need to know about Sambhav NGO and our work in communities.',
+      subtitle: 'Everything you need to know about Lakhil Raj Welfare Foundation NGO and our work in communities.',
       faqs: [
         {
-          question: 'What is Sambhav NGO and what do you do?',
-          answer: 'Sambhav NGO is a non-profit organization dedicated to empowering communities through education. We work primarily in rural and underserved areas, providing digital education, career awareness programs, cyber safety training, and community outreach initiatives to help children and youth reach their full potential.',
+          question: 'What is Lakhil Raj Welfare Foundation NGO and what do you do?',
+          answer: 'Lakhil Raj Welfare Foundation NGO is a non-profit organization dedicated to empowering communities through education. We work primarily in rural and underserved areas, providing digital education, career awareness programs, cyber safety training, and community outreach initiatives to help children and youth reach their full potential.',
         },
         {
-          question: 'How can I volunteer with Sambhav?',
+          question: 'How can I volunteer with Lakhil Raj Welfare Foundation?',
           answer: 'We welcome volunteers who are passionate about education and community development. You can join us as a teaching volunteer, program coordinator, or support various initiatives. Visit our volunteer page or contact us directly to learn about current opportunities and how to get started.',
         },
         {
-          question: 'Where does Sambhav operate?',
+          question: 'Where does Lakhil Raj Welfare Foundation operate?',
           answer: 'We primarily operate in rural and underserved communities across India, with a focus on areas where educational resources are limited. Our programs reach schools and community centers in multiple states, and we continue to expand our reach to serve more communities.',
         },
         {
@@ -27,15 +27,15 @@ export const faqTranslations = {
           answer: 'You can support our work through one-time or recurring donations via our website. We also accept in-kind donations of educational materials, computers, and learning resources. Every contribution, big or small, helps us create meaningful impact in the communities we serve.',
         },
         {
-          question: 'Are donations to Sambhav tax-deductible?',
-          answer: 'Yes, Sambhav NGO is registered under Section 80G of the Income Tax Act, making all donations tax-deductible. You will receive a donation receipt that can be used for tax purposes. Please consult your tax advisor for specific guidance.',
+          question: 'Are donations to Lakhil Raj Welfare Foundation tax-deductible?',
+          answer: 'Yes, Lakhil Raj Welfare Foundation NGO is registered under Section 80G of the Income Tax Act, making all donations tax-deductible. You will receive a donation receipt that can be used for tax purposes. Please consult your tax advisor for specific guidance.',
         },
         {
-          question: 'What impact has Sambhav created so far?',
+          question: 'What impact has Lakhil Raj Welfare Foundation created so far?',
           answer: 'Since our inception, we have reached over 10,000 students across 50+ communities, trained 500+ volunteers, and established digital learning centers in 25 locations. We measure our impact through student learning outcomes, community engagement, and long-term educational access improvements.',
         },
         {
-          question: 'Can my organization partner with Sambhav?',
+          question: 'Can my organization partner with Lakhil Raj Welfare Foundation?',
           answer: 'Absolutely! We actively seek partnerships with corporations, foundations, educational institutions, and other NGOs. Partnerships help us expand our reach and create greater impact. Visit our Partners page or contact us to explore collaboration opportunities.',
         },
         {
@@ -130,18 +130,18 @@ export const faqTranslations = {
 
     accordion: {
       sectionTitle: 'Preguntas Comunes',
-      subtitle: 'Todo lo que necesitas saber sobre Sambhav NGO y nuestro trabajo en las comunidades.',
+      subtitle: 'Todo lo que necesitas saber sobre Lakhil Raj Welfare Foundation NGO y nuestro trabajo en las comunidades.',
       faqs: [
         {
-          question: '¿Qué es Sambhav NGO y qué hacen?',
-          answer: 'Sambhav NGO es una organización sin fines de lucro dedicada a empoderar a las comunidades a través de la educación. Trabajamos principalmente en áreas rurales y desatendidas, brindando educación digital, programas de conciencia profesional, capacitación en seguridad cibernética e iniciativas de alcance comunitario para ayudar a niños y jóvenes a alcanzar su máximo potencial.',
+          question: '¿Qué es Lakhil Raj Welfare Foundation NGO y qué hacen?',
+          answer: 'Lakhil Raj Welfare Foundation NGO es una organización sin fines de lucro dedicada a empoderar a las comunidades a través de la educación. Trabajamos principalmente en áreas rurales y desatendidas, brindando educación digital, programas de conciencia profesional, capacitación en seguridad cibernética e iniciativas de alcance comunitario para ayudar a niños y jóvenes a alcanzar su máximo potencial.',
         },
         {
-          question: '¿Cómo puedo ser voluntario con Sambhav?',
+          question: '¿Cómo puedo ser voluntario con Lakhil Raj Welfare Foundation?',
           answer: 'Damos la bienvenida a voluntarios apasionados por la educación y el desarrollo comunitario. Puedes unirte a nosotros como voluntario de enseñanza, coordinador de programa o apoyar diversas iniciativas. Visita nuestra página de voluntarios o contáctanos directamente para conocer las oportunidades actuales y cómo comenzar.',
         },
         {
-          question: '¿Dónde opera Sambhav?',
+          question: '¿Dónde opera Lakhil Raj Welfare Foundation?',
           answer: 'Operamos principalmente en comunidades rurales y desatendidas en toda India, con un enfoque en áreas donde los recursos educativos son limitados. Nuestros programas llegan a escuelas y centros comunitarios en múltiples estados, y continuamos expandiendo nuestro alcance para servir a más comunidades.',
         },
         {
@@ -149,15 +149,15 @@ export const faqTranslations = {
           answer: 'Puedes apoyar nuestro trabajo a través de donaciones únicas o recurrentes a través de nuestro sitio web. También aceptamos donaciones en especie de materiales educativos, computadoras y recursos de aprendizaje. Cada contribución, grande o pequeña, nos ayuda a crear un impacto significativo en las comunidades que servimos.',
         },
         {
-          question: '¿Las donaciones a Sambhav son deducibles de impuestos?',
-          answer: 'Sí, Sambhav NGO está registrada bajo la Sección 80G de la Ley del Impuesto sobre la Renta, lo que hace que todas las donaciones sean deducibles de impuestos. Recibirás un recibo de donación que se puede usar para fines fiscales. Consulta a tu asesor fiscal para obtener orientación específica.',
+          question: '¿Las donaciones a Lakhil Raj Welfare Foundation son deducibles de impuestos?',
+          answer: 'Sí, Lakhil Raj Welfare Foundation NGO está registrada bajo la Sección 80G de la Ley del Impuesto sobre la Renta, lo que hace que todas las donaciones sean deducibles de impuestos. Recibirás un recibo de donación que se puede usar para fines fiscales. Consulta a tu asesor fiscal para obtener orientación específica.',
         },
         {
-          question: '¿Qué impacto ha creado Sambhav hasta ahora?',
+          question: '¿Qué impacto ha creado Lakhil Raj Welfare Foundation hasta ahora?',
           answer: 'Desde nuestra creación, hemos llegado a más de 10,000 estudiantes en más de 50 comunidades, capacitado a más de 500 voluntarios y establecido centros de aprendizaje digital en 25 ubicaciones. Medimos nuestro impacto a través de los resultados del aprendizaje de los estudiantes, el compromiso comunitario y las mejoras en el acceso educativo a largo plazo.',
         },
         {
-          question: '¿Mi organización puede asociarse con Sambhav?',
+          question: '¿Mi organización puede asociarse con Lakhil Raj Welfare Foundation?',
           answer: '¡Absolutamente! Buscamos activamente asociaciones con corporaciones, fundaciones, instituciones educativas y otras ONG. Las asociaciones nos ayudan a expandir nuestro alcance y crear un mayor impacto. Visita nuestra página de Socios o contáctanos para explorar oportunidades de colaboración.',
         },
         {
@@ -191,18 +191,18 @@ export const faqTranslations = {
 
     accordion: {
       sectionTitle: 'Questions Courantes',
-      subtitle: 'Tout ce que vous devez savoir sur Sambhav NGO et notre travail dans les communautés.',
+      subtitle: 'Tout ce que vous devez savoir sur Lakhil Raj Welfare Foundation NGO et notre travail dans les communautés.',
       faqs: [
         {
-          question: 'Qu\'est-ce que Sambhav NGO et que faites-vous?',
-          answer: 'Sambhav NGO est une organisation à but non lucratif dédiée à l\'autonomisation des communautés par l\'éducation. Nous travaillons principalement dans les zones rurales et mal desservies, en fournissant une éducation numérique, des programmes de sensibilisation à la carrière, une formation à la cybersécurité et des initiatives de sensibilisation communautaire pour aider les enfants et les jeunes à atteindre leur plein potentiel.',
+          question: 'Qu\'est-ce que Lakhil Raj Welfare Foundation NGO et que faites-vous?',
+          answer: 'Lakhil Raj Welfare Foundation NGO est une organisation à but non lucratif dédiée à l\'autonomisation des communautés par l\'éducation. Nous travaillons principalement dans les zones rurales et mal desservies, en fournissant une éducation numérique, des programmes de sensibilisation à la carrière, une formation à la cybersécurité et des initiatives de sensibilisation communautaire pour aider les enfants et les jeunes à atteindre leur plein potentiel.',
         },
         {
-          question: 'Comment puis-je faire du bénévolat avec Sambhav?',
+          question: 'Comment puis-je faire du bénévolat avec Lakhil Raj Welfare Foundation?',
           answer: 'Nous accueillons les bénévoles passionnés par l\'éducation et le développement communautaire. Vous pouvez nous rejoindre en tant que bénévole enseignant, coordinateur de programme ou soutenir diverses initiatives. Visitez notre page de bénévolat ou contactez-nous directement pour connaître les opportunités actuelles et comment commencer.',
         },
         {
-          question: 'Où opère Sambhav?',
+          question: 'Où opère Lakhil Raj Welfare Foundation?',
           answer: 'Nous opérons principalement dans les communautés rurales et mal desservies à travers l\'Inde, en mettant l\'accent sur les zones où les ressources éducatives sont limitées. Nos programmes atteignent les écoles et les centres communautaires dans plusieurs États, et nous continuons d\'étendre notre portée pour servir plus de communautés.',
         },
         {
@@ -210,15 +210,15 @@ export const faqTranslations = {
           answer: 'Vous pouvez soutenir notre travail par des dons uniques ou récurrents via notre site Web. Nous acceptons également les dons en nature de matériel éducatif, d\'ordinateurs et de ressources d\'apprentissage. Chaque contribution, grande ou petite, nous aide à créer un impact significatif dans les communautés que nous servons.',
         },
         {
-          question: 'Les dons à Sambhav sont-ils déductibles d\'impôt?',
-          answer: 'Oui, Sambhav NGO est enregistré en vertu de l\'article 80G de la loi de l\'impôt sur le revenu, rendant tous les dons déductibles d\'impôt. Vous recevrez un reçu de don qui peut être utilisé à des fins fiscales. Veuillez consulter votre conseiller fiscal pour des conseils spécifiques.',
+          question: 'Les dons à Lakhil Raj Welfare Foundation sont-ils déductibles d\'impôt?',
+          answer: 'Oui, Lakhil Raj Welfare Foundation NGO est enregistré en vertu de l\'article 80G de la loi de l\'impôt sur le revenu, rendant tous les dons déductibles d\'impôt. Vous recevrez un reçu de don qui peut être utilisé à des fins fiscales. Veuillez consulter votre conseiller fiscal pour des conseils spécifiques.',
         },
         {
-          question: 'Quel impact Sambhav a-t-il créé jusqu\'à présent?',
+          question: 'Quel impact Lakhil Raj Welfare Foundation a-t-il créé jusqu\'à présent?',
           answer: 'Depuis notre création, nous avons atteint plus de 10 000 étudiants dans plus de 50 communautés, formé plus de 500 bénévoles et établi des centres d\'apprentissage numériques dans 25 emplacements. Nous mesurons notre impact à travers les résultats d\'apprentissage des étudiants, l\'engagement communautaire et les améliorations de l\'accès éducatif à long terme.',
         },
         {
-          question: 'Mon organisation peut-elle s\'associer avec Sambhav?',
+          question: 'Mon organisation peut-elle s\'associer avec Lakhil Raj Welfare Foundation?',
           answer: 'Absolument! Nous recherchons activement des partenariats avec des entreprises, des fondations, des établissements d\'enseignement et d\'autres ONG. Les partenariats nous aident à étendre notre portée et à créer un impact plus important. Visitez notre page Partenaires ou contactez-nous pour explorer les opportunités de collaboration.',
         },
         {
@@ -252,18 +252,18 @@ export const faqTranslations = {
 
     accordion: {
       sectionTitle: 'Häufige Fragen',
-      subtitle: 'Alles, was Sie über Sambhav NGO und unsere Arbeit in Gemeinschaften wissen müssen.',
+      subtitle: 'Alles, was Sie über Lakhil Raj Welfare Foundation NGO und unsere Arbeit in Gemeinschaften wissen müssen.',
       faqs: [
         {
-          question: 'Was ist Sambhav NGO und was machen Sie?',
-          answer: 'Sambhav NGO ist eine gemeinnützige Organisation, die sich der Stärkung von Gemeinschaften durch Bildung widmet. Wir arbeiten hauptsächlich in ländlichen und unterversorgten Gebieten und bieten digitale Bildung, Karrierebewusstseinsprogramme, Cybersicherheitsschulungen und Gemeindearbeit, um Kindern und Jugendlichen zu helfen, ihr volles Potenzial zu erreichen.',
+          question: 'Was ist Lakhil Raj Welfare Foundation NGO und was machen Sie?',
+          answer: 'Lakhil Raj Welfare Foundation NGO ist eine gemeinnützige Organisation, die sich der Stärkung von Gemeinschaften durch Bildung widmet. Wir arbeiten hauptsächlich in ländlichen und unterversorgten Gebieten und bieten digitale Bildung, Karrierebewusstseinsprogramme, Cybersicherheitsschulungen und Gemeindearbeit, um Kindern und Jugendlichen zu helfen, ihr volles Potenzial zu erreichen.',
         },
         {
-          question: 'Wie kann ich mich freiwillig bei Sambhav engagieren?',
+          question: 'Wie kann ich mich freiwillig bei Lakhil Raj Welfare Foundation engagieren?',
           answer: 'Wir begrüßen Freiwillige, die sich für Bildung und Gemeindeentwicklung begeistern. Sie können uns als Unterrichtsfreiwilliger, Programmkoordinator beitreten oder verschiedene Initiativen unterstützen. Besuchen Sie unsere Freiwilligenseite oder kontaktieren Sie uns direkt, um mehr über aktuelle Möglichkeiten und den Einstieg zu erfahren.',
         },
         {
-          question: 'Wo ist Sambhav tätig?',
+          question: 'Wo ist Lakhil Raj Welfare Foundation tätig?',
           answer: 'Wir sind hauptsächlich in ländlichen und unterversorgten Gemeinschaften in ganz Indien tätig, mit Schwerpunkt auf Gebieten, in denen Bildungsressourcen begrenzt sind. Unsere Programme erreichen Schulen und Gemeindezentren in mehreren Bundesstaaten, und wir erweitern unsere Reichweite kontinuierlich, um mehr Gemeinschaften zu dienen.',
         },
         {
@@ -271,15 +271,15 @@ export const faqTranslations = {
           answer: 'Sie können unsere Arbeit durch einmalige oder wiederkehrende Spenden über unsere Website unterstützen. Wir akzeptieren auch Sachspenden von Bildungsmaterialien, Computern und Lernressourcen. Jeder Beitrag, groß oder klein, hilft uns, in den Gemeinschaften, denen wir dienen, einen bedeutenden Einfluss zu schaffen.',
         },
         {
-          question: 'Sind Spenden an Sambhav steuerlich absetzbar?',
-          answer: 'Ja, Sambhav NGO ist gemäß Abschnitt 80G des Einkommensteuergesetzes registriert, wodurch alle Spenden steuerlich absetzbar sind. Sie erhalten eine Spendenquittung, die für Steuerzwecke verwendet werden kann. Bitte konsultieren Sie Ihren Steuerberater für spezifische Beratung.',
+          question: 'Sind Spenden an Lakhil Raj Welfare Foundation steuerlich absetzbar?',
+          answer: 'Ja, Lakhil Raj Welfare Foundation NGO ist gemäß Abschnitt 80G des Einkommensteuergesetzes registriert, wodurch alle Spenden steuerlich absetzbar sind. Sie erhalten eine Spendenquittung, die für Steuerzwecke verwendet werden kann. Bitte konsultieren Sie Ihren Steuerberater für spezifische Beratung.',
         },
         {
-          question: 'Welchen Einfluss hat Sambhav bisher geschaffen?',
+          question: 'Welchen Einfluss hat Lakhil Raj Welfare Foundation bisher geschaffen?',
           answer: 'Seit unserer Gründung haben wir über 10.000 Schüler in über 50 Gemeinschaften erreicht, über 500 Freiwillige geschult und digitale Lernzentren an 25 Standorten eingerichtet. Wir messen unseren Einfluss durch Lernergebnisse der Schüler, Gemeindeengagement und langfristige Verbesserungen des Bildungszugangs.',
         },
         {
-          question: 'Kann meine Organisation mit Sambhav zusammenarbeiten?',
+          question: 'Kann meine Organisation mit Lakhil Raj Welfare Foundation zusammenarbeiten?',
           answer: 'Absolut! Wir suchen aktiv nach Partnerschaften mit Unternehmen, Stiftungen, Bildungseinrichtungen und anderen NGOs. Partnerschaften helfen uns, unsere Reichweite zu erweitern und größere Wirkung zu erzielen. Besuchen Sie unsere Partnerseite oder kontaktieren Sie uns, um Kooperationsmöglichkeiten zu erkunden.',
         },
         {
@@ -313,18 +313,18 @@ export const faqTranslations = {
 
     accordion: {
       sectionTitle: 'Perguntas Comuns',
-      subtitle: 'Tudo o que você precisa saber sobre Sambhav NGO e nosso trabalho nas comunidades.',
+      subtitle: 'Tudo o que você precisa saber sobre Lakhil Raj Welfare Foundation NGO e nosso trabalho nas comunidades.',
       faqs: [
         {
-          question: 'O que é Sambhav NGO e o que vocês fazem?',
-          answer: 'Sambhav NGO é uma organização sem fins lucrativos dedicada a capacitar comunidades através da educação. Trabalhamos principalmente em áreas rurais e carentes, fornecendo educação digital, programas de conscientização de carreira, treinamento em segurança cibernética e iniciativas de alcance comunitário para ajudar crianças e jovens a atingir seu pleno potencial.',
+          question: 'O que é Lakhil Raj Welfare Foundation NGO e o que vocês fazem?',
+          answer: 'Lakhil Raj Welfare Foundation NGO é uma organização sem fins lucrativos dedicada a capacitar comunidades através da educação. Trabalhamos principalmente em áreas rurais e carentes, fornecendo educação digital, programas de conscientização de carreira, treinamento em segurança cibernética e iniciativas de alcance comunitário para ajudar crianças e jovens a atingir seu pleno potencial.',
         },
         {
-          question: 'Como posso ser voluntário com Sambhav?',
+          question: 'Como posso ser voluntário com Lakhil Raj Welfare Foundation?',
           answer: 'Damos as boas-vindas a voluntários apaixonados por educação e desenvolvimento comunitário. Você pode se juntar a nós como voluntário de ensino, coordenador de programa ou apoiar várias iniciativas. Visite nossa página de voluntários ou entre em contato diretamente para saber sobre oportunidades atuais e como começar.',
         },
         {
-          question: 'Onde Sambhav opera?',
+          question: 'Onde Lakhil Raj Welfare Foundation opera?',
           answer: 'Operamos principalmente em comunidades rurais e carentes em toda a Índia, com foco em áreas onde os recursos educacionais são limitados. Nossos programas alcançam escolas e centros comunitários em vários estados, e continuamos expandindo nosso alcance para servir mais comunidades.',
         },
         {
@@ -332,15 +332,15 @@ export const faqTranslations = {
           answer: 'Você pode apoiar nosso trabalho através de doações únicas ou recorrentes via nosso site. Também aceitamos doações em espécie de materiais educacionais, computadores e recursos de aprendizagem. Cada contribuição, grande ou pequena, nos ajuda a criar um impacto significativo nas comunidades que servimos.',
         },
         {
-          question: 'As doações para Sambhav são dedutíveis de impostos?',
-          answer: 'Sim, Sambhav NGO está registrada sob a Seção 80G da Lei do Imposto de Renda, tornando todas as doações dedutíveis de impostos. Você receberá um recibo de doação que pode ser usado para fins fiscais. Consulte seu consultor fiscal para orientação específica.',
+          question: 'As doações para Lakhil Raj Welfare Foundation são dedutíveis de impostos?',
+          answer: 'Sim, Lakhil Raj Welfare Foundation NGO está registrada sob a Seção 80G da Lei do Imposto de Renda, tornando todas as doações dedutíveis de impostos. Você receberá um recibo de doação que pode ser usado para fins fiscais. Consulte seu consultor fiscal para orientação específica.',
         },
         {
-          question: 'Que impacto Sambhav criou até agora?',
+          question: 'Que impacto Lakhil Raj Welfare Foundation criou até agora?',
           answer: 'Desde nossa criação, alcançamos mais de 10.000 alunos em mais de 50 comunidades, treinamos mais de 500 voluntários e estabelecemos centros de aprendizagem digital em 25 locais. Medimos nosso impacto através dos resultados de aprendizagem dos alunos, engajamento comunitário e melhorias de acesso educacional a longo prazo.',
         },
         {
-          question: 'Minha organização pode fazer parceria com Sambhav?',
+          question: 'Minha organização pode fazer parceria com Lakhil Raj Welfare Foundation?',
           answer: 'Absolutamente! Buscamos ativamente parcerias com empresas, fundações, instituições educacionais e outras ONGs. As parcerias nos ajudam a expandir nosso alcance e criar maior impacto. Visite nossa página de Parceiros ou entre em contato para explorar oportunidades de colaboração.',
         },
         {
@@ -374,18 +374,18 @@ export const faqTranslations = {
 
     accordion: {
       sectionTitle: '常见问题',
-      subtitle: '关于Sambhav NGO和我们在社区中的工作，您需要知道的一切。',
+      subtitle: '关于Lakhil Raj Welfare Foundation NGO和我们在社区中的工作，您需要知道的一切。',
       faqs: [
         {
-          question: 'Sambhav NGO是什么，你们做什么？',
-          answer: 'Sambhav NGO是一个致力于通过教育赋能社区的非营利组织。我们主要在农村和服务不足的地区工作，提供数字教育、职业意识计划、网络安全培训和社区外展活动，帮助儿童和青年充分发挥潜力。',
+          question: 'Lakhil Raj Welfare Foundation NGO是什么，你们做什么？',
+          answer: 'Lakhil Raj Welfare Foundation NGO是一个致力于通过教育赋能社区的非营利组织。我们主要在农村和服务不足的地区工作，提供数字教育、职业意识计划、网络安全培训和社区外展活动，帮助儿童和青年充分发挥潜力。',
         },
         {
-          question: '我如何成为Sambhav的志愿者？',
+          question: '我如何成为Lakhil Raj Welfare Foundation的志愿者？',
           answer: '我们欢迎对教育和社区发展充满热情的志愿者。您可以作为教学志愿者、项目协调员加入我们，或支持各种倡议。访问我们的志愿者页面或直接联系我们，了解当前机会以及如何开始。',
         },
         {
-          question: 'Sambhav在哪里运营？',
+          question: 'Lakhil Raj Welfare Foundation在哪里运营？',
           answer: '我们主要在印度各地的农村和服务不足的社区运营，重点关注教育资源有限的地区。我们的项目覆盖多个州的学校和社区中心，我们继续扩大覆盖范围以服务更多社区。',
         },
         {
@@ -393,15 +393,15 @@ export const faqTranslations = {
           answer: '您可以通过我们的网站进行一次性或定期捐款来支持我们的工作。我们还接受教育材料、计算机和学习资源的实物捐赠。每一份贡献，无论大小，都帮助我们在我们服务的社区中创造有意义的影响。',
         },
         {
-          question: '对Sambhav的捐款可以抵税吗？',
-          answer: '是的，Sambhav NGO根据所得税法第80G条注册，使所有捐款都可以抵税。您将收到可用于税务目的的捐款收据。请咨询您的税务顾问以获得具体指导。',
+          question: '对Lakhil Raj Welfare Foundation的捐款可以抵税吗？',
+          answer: '是的，Lakhil Raj Welfare Foundation NGO根据所得税法第80G条注册，使所有捐款都可以抵税。您将收到可用于税务目的的捐款收据。请咨询您的税务顾问以获得具体指导。',
         },
         {
-          question: 'Sambhav迄今为止创造了什么影响？',
+          question: 'Lakhil Raj Welfare Foundation迄今为止创造了什么影响？',
           answer: '自成立以来，我们已经覆盖了50多个社区的10,000多名学生，培训了500多名志愿者，并在25个地点建立了数字学习中心。我们通过学生学习成果、社区参与和长期教育获取改进来衡量我们的影响。',
         },
         {
-          question: '我的组织可以与Sambhav合作吗？',
+          question: '我的组织可以与Lakhil Raj Welfare Foundation合作吗？',
           answer: '当然可以！我们积极寻求与企业、基金会、教育机构和其他NGO的合作伙伴关系。合作伙伴关系帮助我们扩大影响力并创造更大的影响。访问我们的合作伙伴页面或联系我们以探索合作机会。',
         },
         {
