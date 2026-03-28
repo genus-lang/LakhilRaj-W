@@ -104,7 +104,7 @@ export default function TermsConditions() {
       title: '7. Cancellations',
       content: [
         'You may cancel your order before it is shipped.',
-        'To cancel an order, contact us immediately at contact@lakhilraj.org or call +91 8058060375.',
+        'To cancel an order, contact us immediately at tech.lakhilraj@gmail.com or call +91 94677 63541.',
         'Once an order is shipped, cancellation is not possible, but you may return the product as per our Return Policy.',
         'Refunds for cancelled orders will be processed within 5-7 business days.'
       ]
@@ -143,10 +143,11 @@ export default function TermsConditions() {
     {
       title: '11. Donations',
       content: [
-        'Donations made through our Website are voluntary and non-refundable unless required by law.',
-        'All donations support our NGO\'s mission to empower underprivileged communities.',
-        'Tax receipts (80G) will be provided for eligible donations as per Indian Income Tax regulations.',
-        'We reserve the right to use donations for any charitable purpose aligned with our mission.'
+        'Contact us via email at tech.lakhilraj@gmail.com for any donation or transaction issues.',
+        'Refund for donations is applicable for only 4 days after the transaction. Exceptional cases might be decided by the Lakhil team only.',
+        'Certificates/Tax receipts (80G) may be provided within 7 working days of a successful donation.',
+        'If a refund is processed, no donation certificate will be issued, and any issued certificates become invalid.',
+        'All valid donations support our NGO\'s mission to empower underprivileged communities.'
       ]
     },
     {
@@ -304,8 +305,8 @@ export default function TermsConditions() {
                 <Mail className="w-5 h-5 text-[#1E7A6E] dark:text-[#4FD1C5] flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB]">Email</p>
-                  <a href="mailto:contact@lakhilraj.org" className="text-[14px] text-[#1E7A6E] dark:text-[#4FD1C5] hover:underline">
-                    contact@lakhilraj.org
+                  <a href="mailto:tech.lakhilraj@gmail.com" className="text-[14px] text-[#1E7A6E] dark:text-[#4FD1C5] hover:underline">
+                    tech.lakhilraj@gmail.com
                   </a>
                 </div>
               </div>
@@ -323,7 +324,7 @@ export default function TermsConditions() {
                 <div>
                   <p className="text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB]">Phone</p>
                   <a href="tel:+918058060375" className="text-[14px] text-[#1E7A6E] dark:text-[#4FD1C5] hover:underline">
-                    +91 8058060375
+                    +91 94677 63541
                   </a>
                 </div>
               </div>
