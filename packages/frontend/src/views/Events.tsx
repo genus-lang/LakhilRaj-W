@@ -3,6 +3,10 @@ import { useState, useMemo } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+
+import axios from 'axios';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+const BASE_URL = API_URL.endsWith('/api/v1') ? API_URL : `${API_URL}/api/v1`;
 import { 
   Calendar,
   MapPin,
@@ -191,15 +195,24 @@ export default function Events() {
     });
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate form submission
-    console.log('Registration submitted:', formData, selectedEvent);
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setShowRegistrationForm(false);
-      setFormData({ name: '', email: '', phone: '', message: '' });
-    }, 2000);
+      try {
+        await axios.post(`${BASE_URL}/forms/event-registration`, {
+          ...formData,
+          eventId: selectedEvent ? selectedEvent.id : null,
+          eventName: selectedEvent ? selectedEvent.title : 'General'
+        });
+        setFormSubmitted(true);
+        setTimeout(() => {
+          setShowRegistrationForm(false);
+          setFormData({ name: '', email: '', phone: '', message: '' });
+        }, 2000);
+      } catch (error) {
+        console.error('Error submitting form:', error);
+        alert('Failed to submit application. Please try again.');
+        return;
+      }
   };
 
   return (
