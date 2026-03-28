@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import Health from '../../../views/Health';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="Health Program"
-      description="Running health camps, awareness drives, and connecting communities to healthcare services."
-    />
-  );
+  return <Health />;
 }
