@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import SkillDevelopment from '../../../views/SkillDevelopment';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="Skill Development"
-      description="Vocational training and skill-building programs to enhance employability of youth."
-    />
-  );
+  return <SkillDevelopment />;
 }
