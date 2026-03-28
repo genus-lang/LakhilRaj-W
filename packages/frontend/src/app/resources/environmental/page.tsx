@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import Environmental from '../../../views/Environmental';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="Environmental Resources"
-      description="Articles and guides on environmental conservation and sustainable living."
-    />
-  );
+  return <Environmental />;
 }
