@@ -1,3 +1,5 @@
 import Programs from '../../views/Programs';
 
-export default Programs;
+export default function Page() {
+  return <Programs />;
+}
