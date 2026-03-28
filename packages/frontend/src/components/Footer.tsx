@@ -175,17 +175,17 @@ export function Footer() {
             <div className="space-y-3">
               <div className="flex items-start gap-2 text-[13px] text-[#E5E7EB] font-['Inter',sans-serif] group cursor-pointer">
                 <MapPin size={16} className="mt-0.5 flex-shrink-0 group-hover:text-[#F4B400] transition-colors" />
-                <span className="group-hover:text-[#F4B400] transition-colors">India</span>
+                <span className="group-hover:text-[#F4B400] transition-colors max-w-[200px]">H. No. 448, Hansa Mohalla, Deeg - 43 Fatehpur, Pundri, Haryana, India</span>
               </div>
               <div className="flex items-start gap-2 text-[13px] text-[#E5E7EB] font-['Inter',sans-serif] group">
                 <Mail size={16} className="mt-0.5 flex-shrink-0 group-hover:text-[#F4B400] transition-colors" />
-                <a href="mailto:info@sambhav.org" className="hover:text-[#F4B400] transition-colors">
-                  info.lakhilrajwelfare@gmail.com
+                <a href="mailto:tech.lakhilraj@gmail.com" className="hover:text-[#F4B400] transition-colors">
+                  tech.lakhilraj@gmail.com
                 </a>
               </div>
               <div className="flex items-start gap-2 text-[13px] text-[#E5E7EB] font-['Inter',sans-serif] group cursor-pointer">
                 <Phone size={16} className="mt-0.5 flex-shrink-0 group-hover:text-[#F4B400] transition-colors" />
-                <span className="group-hover:text-[#F4B400] transition-colors">+91 XXXXX XXXXX</span>
+                <span className="group-hover:text-[#F4B400] transition-colors">+91 94677 63541</span>
               </div>
             </div>
 
