@@ -81,8 +81,8 @@ export function PartnerCTA({ title, description, button }: PartnerCTAProps) {
                 <p className="text-[14px] text-white/80 font-['Inter',sans-serif] mb-2">
                   Or reach us directly at
                 </p>
-                <a href="mailto:partnerships@sambhavngo.org" className="text-[16px] text-white font-semibold hover:text-[#F4B400] transition-colors duration-200 font-['Inter',sans-serif]">
-                  partnerships@sambhavngo.org
+                <a href="mailto:tech.lakhilraj@gmail.com" className="text-[16px] text-white font-semibold hover:text-[#F4B400] transition-colors duration-200 font-['Inter',sans-serif]">
+                  tech.lakhilraj@gmail.com
                 </a>
               </div>
             </div>
