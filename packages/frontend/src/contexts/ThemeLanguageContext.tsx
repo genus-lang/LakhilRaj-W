@@ -800,8 +800,8 @@ export function ThemeLanguageProvider({ children }: { children: ReactNode }) {
   // Initialize theme and language on mount
   useEffect(() => {
     // Get saved preferences
-    const savedTheme = localStorage.getItem('sambhav-theme') as Theme | null;
-    const savedLanguage = localStorage.getItem('sambhav-language') as Language | null;
+    const savedTheme = localStorage.getItem('lakhilraj-theme') as Theme | null;
+    const savedLanguage = localStorage.getItem('lakhilraj-language') as Language | null;
 
     // Detect system preference for theme
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -825,14 +825,14 @@ export function ThemeLanguageProvider({ children }: { children: ReactNode }) {
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
-    localStorage.setItem('sambhav-theme', newTheme);
+    localStorage.setItem('lakhilraj-theme', newTheme);
     document.documentElement.classList.toggle('dark', newTheme === 'dark');
   };
 
   // Set language
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem('sambhav-language', lang);
+    localStorage.setItem('lakhilraj-language', lang);
   };
 
   // Translation function with fallback to English
