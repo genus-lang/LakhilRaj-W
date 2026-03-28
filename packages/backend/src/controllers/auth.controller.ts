@@ -167,6 +167,137 @@ class AuthController {
 
     res.status(200).json({ message: 'Email verified successfully' });
   });
+
+  // ========== OTP LOGIN ==========
+
+  sendOtp = asyncHandler(async (req: Request, res: Response) => {
+    const { email } = req.body;
+    if (!email) throw new ApiError(400, 'Email is required');
+
+    const user = await prisma.user.findFirst({ where: { email } });
+    if (!user) {
+      // Don't leak if user exists or not, but for UX on login maybe we want to say "Not found"
+      throw new ApiError(404, 'User with this email not found');
+    }
+
+    const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+
+    // Invalidate prev code
+    await prisma.otpCode.deleteMany({ where: { email } });
+
+    await prisma.otpCode.create({
+      data: {
+        email,
+        code: otpCode,
+        expiresAt: new Date(Date.now() + 5 * 60 * 1000), // 5 mins
+      }
+    });
+
+    await emailQueue.add('send-email', {
+      to: email,
+      subject: 'Your Login OTP',
+      template: 'forgot-password', // Repurposing template or just rely on data
+      data: {
+        name: user.name,
+        resetUrl: `Your OTP is: ${otpCode}`, // just reuse the param
+      },
+    });
+
+    res.status(200).json({ message: 'OTP sent successfully' });
+  });
+
+  verifyOtp = asyncHandler(async (req: Request, res: Response) => {
+    const { email, otp } = req.body;
+    if (!email || !otp) throw new ApiError(400, 'Email and OTP are required');
+
+    const otpRecord = await prisma.otpCode.findFirst({
+      where: { email, code: otp }
+    });
+
+    if (!otpRecord) throw new ApiError(400, 'Invalid OTP');
+    if (otpRecord.expiresAt < new Date()) {
+      await prisma.otpCode.delete({ where: { id: otpRecord.id } });
+      throw new ApiError(400, 'OTP expired');
+    }
+
+    const user = await prisma.user.findFirst({ where: { email } });
+    if (!user) throw new ApiError(404, 'User not found');
+
+    // delete OTP
+    await prisma.otpCode.delete({ where: { id: otpRecord.id } });
+
+    const accessToken = signAccessToken({ userId: user.id, role: user.role });
+    const refreshToken = await issueRefreshToken(user.id);
+
+    res.cookie('refreshToken', refreshToken, COOKIE_OPTS);
+    res.status(200).json({ accessToken, user: sanitizeUser(user) });
+  });
+
+  // ========== FORGOT PASSWORD ==========
+
+  forgotPassword = asyncHandler(async (req: Request, res: Response) => {
+    const { email } = req.body;
+    if (!email) throw new ApiError(400, 'Email is required');
+
+    const user = await prisma.user.findFirst({ where: { email } });
+    if (!user) {
+      return res.status(200).json({ message: 'If account exists, email sent' });
+    }
+
+    const token = crypto.randomBytes(32).toString('hex');
+    
+    // Invalidate prev
+    await prisma.passwordResetToken.deleteMany({ where: { userId: user.id } });
+
+    await prisma.passwordResetToken.create({
+      data: {
+        userId: user.id,
+        token,
+        expiresAt: new Date(Date.now() + 30 * 60 * 1000) // 30 mins
+      }
+    });
+
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const resetUrl = `${frontendUrl}/reset-password?token=${token}`;
+
+    await emailQueue.add('send-email', {
+      to: email,
+      subject: 'Reset your password',
+      template: 'forgot-password',
+      data: {
+        name: user.name,
+        resetUrl,
+      },
+    });
+
+    return res.status(200).json({ message: 'If account exists, email sent' });
+  });
+
+  resetPassword = asyncHandler(async (req: Request, res: Response) => {
+    const { token, password } = req.body;
+    if (!token || !password) throw new ApiError(400, 'Missing fields');
+
+    const tokenRecord = await prisma.passwordResetToken.findUnique({
+      where: { token }
+    });
+
+    if (!tokenRecord) throw new ApiError(400, 'Invalid or expired token');
+    if (tokenRecord.expiresAt < new Date()) {
+      await prisma.passwordResetToken.delete({ where: { id: tokenRecord.id } });
+      throw new ApiError(400, 'Token expired');
+    }
+
+    const hashed = await bcrypt.hash(password, 12);
+
+    await prisma.user.update({
+      where: { id: tokenRecord.userId },
+      data: { password: hashed }
+    });
+
+    await prisma.passwordResetToken.delete({ where: { id: tokenRecord.id } });
+
+    res.status(200).json({ message: 'Password updated successfully' });
+  });
 }
 
 export const authController = new AuthController();
