@@ -35,7 +35,7 @@ export const aboutTranslations = {
       ],
     },
     
-    // Why Sambhav Exists
+    // Why Lakhil Raj Welfare Foundation Exists
     whyExists: {
       sectionTitle: 'Why We Exist',
       problem: {
@@ -147,7 +147,7 @@ export const aboutTranslations = {
       ],
     },
     
-    // Why Sambhav Exists
+    // Why Lakhil Raj Welfare Foundation Exists
     whyExists: {
       sectionTitle: 'संभव क्यों मौजूद है',
       problem: {
@@ -227,13 +227,13 @@ export const aboutTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Nuestra Historia',
-      heading: 'Sobre Sambhav',
+      heading: 'Sobre Lakhil Raj Welfare Foundation',
       subtext: 'Un viaje arraigado en la esperanza, la educación y el cambio impulsado por la comunidad.',
     },
     
     // Our Story
     story: {
-      paragraph: 'Sambhav nació de una creencia simple: que el cambio es posible cuando las comunidades se unen. Lo que comenzó como pequeños esfuerzos para apoyar a los estudiantes ha crecido hasta convertirse en una misión para empoderar a niños, familias y pueblos a través de la educación, la conciencia y las habilidades digitales.',
+      paragraph: 'Lakhil Raj Welfare Foundation nació de una creencia simple: que el cambio es posible cuando las comunidades se unen. Lo que comenzó como pequeños esfuerzos para apoyar a los estudiantes ha crecido hasta convertirse en una misión para empoderar a niños, familias y pueblos a través de la educación, la conciencia y las habilidades digitales.',
     },
     
     // Journey Timeline
@@ -242,7 +242,7 @@ export const aboutTranslations = {
       milestones: [
         {
           year: '2020',
-          description: 'Sambhav comenzó con iniciativas de aprendizaje basadas en la comunidad.',
+          description: 'Lakhil Raj Welfare Foundation comenzó con iniciativas de aprendizaje basadas en la comunidad.',
         },
         {
           year: '2021',
@@ -259,9 +259,9 @@ export const aboutTranslations = {
       ],
     },
     
-    // Why Sambhav Exists
+    // Why Lakhil Raj Welfare Foundation Exists
     whyExists: {
-      sectionTitle: 'Por Qué Existe Sambhav',
+      sectionTitle: 'Por Qué Existe Lakhil Raj Welfare Foundation',
       problem: {
         title: 'El Desafío',
         text: 'Acceso limitado a educación de calidad, orientación y conciencia digital para muchos niños.',
@@ -329,7 +329,7 @@ export const aboutTranslations = {
     
     // CTA Section
     cta: {
-      text: 'Sé parte del viaje de Sambhav.',
+      text: 'Sé parte del viaje de Lakhil Raj Welfare Foundation.',
       volunteerButton: 'Únete como Voluntario',
       supportButton: 'Apoya Nuestro Trabajo',
     },
@@ -339,13 +339,13 @@ export const aboutTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Notre Histoire',
-      heading: 'À Propos de Sambhav',
+      heading: 'À Propos de Lakhil Raj Welfare Foundation',
       subtext: 'Un voyage enraciné dans l\'espoir, l\'éducation et le changement communautaire.',
     },
     
     // Our Story
     story: {
-      paragraph: 'Sambhav est né d\'une croyance simple — que le changement est possible lorsque les communautés se rassemblent. Ce qui a commencé comme de petits efforts pour soutenir les étudiants s\'est transformé en une mission pour autonomiser les enfants, les familles et les villages par l\'éducation, la sensibilisation et les compétences numériques.',
+      paragraph: 'Lakhil Raj Welfare Foundation est né d\'une croyance simple — que le changement est possible lorsque les communautés se rassemblent. Ce qui a commencé comme de petits efforts pour soutenir les étudiants s\'est transformé en une mission pour autonomiser les enfants, les familles et les villages par l\'éducation, la sensibilisation et les compétences numériques.',
     },
     
     // Journey Timeline
@@ -354,7 +354,7 @@ export const aboutTranslations = {
       milestones: [
         {
           year: '2020',
-          description: 'Sambhav a commencé avec des initiatives d\'apprentissage communautaire.',
+          description: 'Lakhil Raj Welfare Foundation a commencé avec des initiatives d\'apprentissage communautaire.',
         },
         {
           year: '2021',
@@ -371,9 +371,9 @@ export const aboutTranslations = {
       ],
     },
     
-    // Why Sambhav Exists
+    // Why Lakhil Raj Welfare Foundation Exists
     whyExists: {
-      sectionTitle: 'Pourquoi Sambhav Existe',
+      sectionTitle: 'Pourquoi Lakhil Raj Welfare Foundation Existe',
       problem: {
         title: 'Le Défi',
         text: 'Accès limité à une éducation de qualité, à l\'orientation et à la sensibilisation numérique pour de nombreux enfants.',
@@ -441,7 +441,7 @@ export const aboutTranslations = {
     
     // CTA Section
     cta: {
-      text: 'Faites partie du voyage de Sambhav.',
+      text: 'Faites partie du voyage de Lakhil Raj Welfare Foundation.',
       volunteerButton: 'Rejoindre comme Bénévole',
       supportButton: 'Soutenir Notre Travail',
     },
@@ -451,13 +451,13 @@ export const aboutTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Unsere Geschichte',
-      heading: 'Über Sambhav',
+      heading: 'Über Lakhil Raj Welfare Foundation',
       subtext: 'Eine Reise, die in Hoffnung, Bildung und gemeinschaftlichem Wandel verwurzelt ist.',
     },
     
     // Our Story
     story: {
-      paragraph: 'Sambhav wurde aus einer einfachen Überzeugung geboren — dass Veränderung möglich ist, wenn Gemeinschaften zusammenkommen. Was als kleine Bemühungen zur Unterstützung von Schülern begann, ist zu einer Mission gewachsen, Kinder, Familien und Dörfer durch Bildung, Bewusstsein und digitale Fähigkeiten zu stärken.',
+      paragraph: 'Lakhil Raj Welfare Foundation wurde aus einer einfachen Überzeugung geboren — dass Veränderung möglich ist, wenn Gemeinschaften zusammenkommen. Was als kleine Bemühungen zur Unterstützung von Schülern begann, ist zu einer Mission gewachsen, Kinder, Familien und Dörfer durch Bildung, Bewusstsein und digitale Fähigkeiten zu stärken.',
     },
     
     // Journey Timeline
@@ -466,7 +466,7 @@ export const aboutTranslations = {
       milestones: [
         {
           year: '2020',
-          description: 'Sambhav begann mit gemeinschaftsbasierten Lerninitiativen.',
+          description: 'Lakhil Raj Welfare Foundation begann mit gemeinschaftsbasierten Lerninitiativen.',
         },
         {
           year: '2021',
@@ -483,9 +483,9 @@ export const aboutTranslations = {
       ],
     },
     
-    // Why Sambhav Exists
+    // Why Lakhil Raj Welfare Foundation Exists
     whyExists: {
-      sectionTitle: 'Warum Sambhav Existiert',
+      sectionTitle: 'Warum Lakhil Raj Welfare Foundation Existiert',
       problem: {
         title: 'Die Herausforderung',
         text: 'Begrenzter Zugang zu qualitativ hochwertiger Bildung, Beratung und digitalem Bewusstsein für viele Kinder.',
@@ -553,7 +553,7 @@ export const aboutTranslations = {
     
     // CTA Section
     cta: {
-      text: 'Seien Sie Teil von Sambhavs Reise.',
+      text: 'Seien Sie Teil von Lakhil Raj Welfare Foundations Reise.',
       volunteerButton: 'Als Freiwilliger Beitreten',
       supportButton: 'Unsere Arbeit Unterstützen',
     },
@@ -563,13 +563,13 @@ export const aboutTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Nossa História',
-      heading: 'Sobre Sambhav',
+      heading: 'Sobre Lakhil Raj Welfare Foundation',
       subtext: 'Uma jornada enraizada na esperança, educação e mudança impulsionada pela comunidade.',
     },
     
     // Our Story
     story: {
-      paragraph: 'Sambhav nasceu de uma crença simples — que a mudança é possível quando as comunidades se unem. O que começou como pequenos esforços para apoiar estudantes cresceu para uma missão de capacitar crianças, famílias e vilas através da educação, conscientização e habilidades digitais.',
+      paragraph: 'Lakhil Raj Welfare Foundation nasceu de uma crença simples — que a mudança é possível quando as comunidades se unem. O que começou como pequenos esforços para apoiar estudantes cresceu para uma missão de capacitar crianças, famílias e vilas através da educação, conscientização e habilidades digitais.',
     },
     
     // Journey Timeline
@@ -578,7 +578,7 @@ export const aboutTranslations = {
       milestones: [
         {
           year: '2020',
-          description: 'Sambhav começou com iniciativas de aprendizado baseadas na comunidade.',
+          description: 'Lakhil Raj Welfare Foundation começou com iniciativas de aprendizado baseadas na comunidade.',
         },
         {
           year: '2021',
@@ -595,9 +595,9 @@ export const aboutTranslations = {
       ],
     },
     
-    // Why Sambhav Exists
+    // Why Lakhil Raj Welfare Foundation Exists
     whyExists: {
-      sectionTitle: 'Por Que Sambhav Existe',
+      sectionTitle: 'Por Que Lakhil Raj Welfare Foundation Existe',
       problem: {
         title: 'O Desafio',
         text: 'Acesso limitado à educação de qualidade, orientação e conscientização digital para muitas crianças.',
@@ -665,7 +665,7 @@ export const aboutTranslations = {
     
     // CTA Section
     cta: {
-      text: 'Faça parte da jornada de Sambhav.',
+      text: 'Faça parte da jornada de Lakhil Raj Welfare Foundation.',
       volunteerButton: 'Junte-se como Voluntário',
       supportButton: 'Apoie Nosso Trabalho',
     },
@@ -675,13 +675,13 @@ export const aboutTranslations = {
     // Page Hero
     hero: {
       eyebrow: '我们的故事',
-      heading: '关于Sambhav',
+      heading: '关于Lakhil Raj Welfare Foundation',
       subtext: '一段植根于希望、教育和社区驱动变革的旅程。',
     },
     
     // Our Story
     story: {
-      paragraph: 'Sambhav诞生于一个简单的信念——当社区团结在一起时，变革是可能的。从最初支持学生的小努力开始，现在已经成长为通过教育、意识和数字技能赋能儿童、家庭和村庄的使命。',
+      paragraph: 'Lakhil Raj Welfare Foundation诞生于一个简单的信念——当社区团结在一起时，变革是可能的。从最初支持学生的小努力开始，现在已经成长为通过教育、意识和数字技能赋能儿童、家庭和村庄的使命。',
     },
     
     // Journey Timeline
@@ -690,7 +690,7 @@ export const aboutTranslations = {
       milestones: [
         {
           year: '2020',
-          description: 'Sambhav以社区为基础的学习倡议开始。',
+          description: 'Lakhil Raj Welfare Foundation以社区为基础的学习倡议开始。',
         },
         {
           year: '2021',
@@ -707,9 +707,9 @@ export const aboutTranslations = {
       ],
     },
     
-    // Why Sambhav Exists
+    // Why Lakhil Raj Welfare Foundation Exists
     whyExists: {
-      sectionTitle: 'Sambhav存在的原因',
+      sectionTitle: 'Lakhil Raj Welfare Foundation存在的原因',
       problem: {
         title: '挑战',
         text: '许多儿童获得优质教育、指导和数字意识的机会有限。',
@@ -777,7 +777,7 @@ export const aboutTranslations = {
     
     // CTA Section
     cta: {
-      text: '成为Sambhav旅程的一部分。',
+      text: '成为Lakhil Raj Welfare Foundation旅程的一部分。',
       volunteerButton: '加入志愿者',
       supportButton: '支持我们的工作',
     },
