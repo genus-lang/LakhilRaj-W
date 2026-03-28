@@ -3,7 +3,7 @@ export const ourStoryTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Our Journey',
-      heading: 'The Sambhav Story',
+      heading: 'The Lakhil Raj Welfare Foundation Story',
       subtext: 'From a simple idea to empowering thousands of children.',
     },
     
@@ -14,13 +14,13 @@ export const ourStoryTranslations = {
       founderTitle: 'Founder & Director',
       message: `When I first witnessed the digital divide in rural communities, I knew something had to change. Children with immense potential were being left behind simply because they lacked access to quality education and digital literacy.
 
-Sambhav started as a weekend initiative with 15 children in a small village classroom. Today, we've reached thousands of students across multiple states. But the mission remains the same: to ensure every child, regardless of their background, has the opportunity to learn, grow, and dream.
+Lakhil Raj Welfare Foundation started as a weekend initiative with 15 children in a small village classroom. Today, we've reached thousands of students across multiple states. But the mission remains the same: to ensure every child, regardless of their background, has the opportunity to learn, grow, and dream.
 
 Our journey hasn't been easy. We've faced challenges, made mistakes, and learned valuable lessons. But every time we see a child confidently using technology, making informed career choices, or simply smiling because they discovered something new—we're reminded why we started.
 
 This work is possible because of our incredible volunteers, supportive communities, and donors who believe in our vision. Together, we're not just teaching children; we're building a future where education is truly accessible to all.
 
-Thank you for believing in Sambhav.`,
+Thank you for believing in Lakhil Raj Welfare Foundation.`,
     },
     
     // Our Story Flow
@@ -44,7 +44,7 @@ Thank you for believing in Sambhav.`,
         title: 'Growing Together',
         year: '2020-2023',
         description: 'Word spread quickly. More volunteers joined, schools partnered with us, and our programs expanded to include career counseling, environmental awareness, and community workshops. We adapted during the pandemic, creating mobile learning units.',
-        quote: '"Sambhav showed us that small actions create big change."',
+        quote: '"Lakhil Raj Welfare Foundation showed us that small actions create big change."',
         quoteAuthor: 'Partner School Principal',
       },
       today: {
@@ -178,7 +178,7 @@ Thank you for believing in Sambhav.`,
   es: {
     hero: {
       eyebrow: 'Nuestro Viaje',
-      heading: 'La Historia de Sambhav',
+      heading: 'La Historia de Lakhil Raj Welfare Foundation',
       subtext: 'De una idea simple a empoderar a miles de niños.',
     },
     foundersMessage: {
@@ -187,13 +187,13 @@ Thank you for believing in Sambhav.`,
       founderTitle: 'Fundador y Director',
       message: `Cuando presencié por primera vez la brecha digital en las comunidades rurales, supe que algo tenía que cambiar. Niños con un potencial inmenso estaban siendo dejados atrás simplemente porque carecían de acceso a educación de calidad y alfabetización digital.
 
-Sambhav comenzó como una iniciativa de fin de semana con 15 niños en un pequeño salón de clases de un pueblo. Hoy, hemos llegado a miles de estudiantes en múltiples estados. Pero la misión sigue siendo la misma: garantizar que cada niño, independientemente de su origen, tenga la oportunidad de aprender, crecer y soñar.
+Lakhil Raj Welfare Foundation comenzó como una iniciativa de fin de semana con 15 niños en un pequeño salón de clases de un pueblo. Hoy, hemos llegado a miles de estudiantes en múltiples estados. Pero la misión sigue siendo la misma: garantizar que cada niño, independientemente de su origen, tenga la oportunidad de aprender, crecer y soñar.
 
 Nuestro viaje no ha sido fácil. Hemos enfrentado desafíos, cometido errores y aprendido lecciones valiosas. Pero cada vez que vemos a un niño usar la tecnología con confianza, tomar decisiones de carrera informadas o simplemente sonreír porque descubrió algo nuevo, recordamos por qué empezamos.
 
 Este trabajo es posible gracias a nuestros increíbles voluntarios, comunidades solidarias y donantes que creen en nuestra visión. Juntos, no solo estamos enseñando a los niños; estamos construyendo un futuro donde la educación sea verdaderamente accesible para todos.
 
-Gracias por creer en Sambhav.`,
+Gracias por creer en Lakhil Raj Welfare Foundation.`,
     },
     storyFlow: {
       sectionTitle: 'Cómo Comenzó Todo',
@@ -215,7 +215,7 @@ Gracias por creer en Sambhav.`,
         title: 'Creciendo Juntos',
         year: '2020-2023',
         description: 'La noticia se extendió rápidamente. Más voluntarios se unieron, las escuelas se asociaron con nosotros y nuestros programas se expandieron para incluir asesoramiento profesional, conciencia ambiental y talleres comunitarios. Nos adaptamos durante la pandemia, creando unidades de aprendizaje móviles.',
-        quote: '"Sambhav nos mostró que las pequeñas acciones crean un gran cambio."',
+        quote: '"Lakhil Raj Welfare Foundation nos mostró que las pequeñas acciones crean un gran cambio."',
         quoteAuthor: 'Director de Escuela Asociada',
       },
       today: {
@@ -259,7 +259,7 @@ Gracias por creer en Sambhav.`,
   fr: {
     hero: {
       eyebrow: 'Notre Parcours',
-      heading: 'L\'Histoire de Sambhav',
+      heading: 'L\'Histoire de Lakhil Raj Welfare Foundation',
       subtext: 'D\'une simple idée à l\'autonomisation de milliers d\'enfants.',
     },
     foundersMessage: {
@@ -268,13 +268,13 @@ Gracias por creer en Sambhav.`,
       founderTitle: 'Fondateur et Directeur',
       message: `Lorsque j'ai été témoin pour la première fois de la fracture numérique dans les communautés rurales, j'ai su que quelque chose devait changer. Des enfants au potentiel immense étaient laissés pour compte simplement parce qu'ils n'avaient pas accès à une éducation de qualité et à l'alphabétisation numérique.
 
-Sambhav a commencé comme une initiative de week-end avec 15 enfants dans une petite salle de classe de village. Aujourd'hui, nous avons atteint des milliers d'étudiants dans plusieurs États. Mais la mission reste la même : garantir que chaque enfant, quel que soit son origine, ait l'opportunité d'apprendre, de grandir et de rêver.
+Lakhil Raj Welfare Foundation a commencé comme une initiative de week-end avec 15 enfants dans une petite salle de classe de village. Aujourd'hui, nous avons atteint des milliers d'étudiants dans plusieurs États. Mais la mission reste la même : garantir que chaque enfant, quel que soit son origine, ait l'opportunité d'apprendre, de grandir et de rêver.
 
 Notre parcours n'a pas été facile. Nous avons été confrontés à des défis, nous avons fait des erreurs et nous avons appris des leçons précieuses. Mais chaque fois que nous voyons un enfant utiliser la technologie en toute confiance, faire des choix de carrière éclairés ou simplement sourire parce qu'il a découvert quelque chose de nouveau, nous nous rappelons pourquoi nous avons commencé.
 
 Ce travail est possible grâce à nos incroyables bénévoles, aux communautés solidaires et aux donateurs qui croient en notre vision. Ensemble, nous n'enseignons pas seulement aux enfants ; nous construisons un avenir où l'éducation est vraiment accessible à tous.
 
-Merci de croire en Sambhav.`,
+Merci de croire en Lakhil Raj Welfare Foundation.`,
     },
     storyFlow: {
       sectionTitle: 'Comment Tout a Commencé',
@@ -296,7 +296,7 @@ Merci de croire en Sambhav.`,
         title: 'Grandir Ensemble',
         year: '2020-2023',
         description: 'La nouvelle s\'est répandue rapidement. Plus de bénévoles nous ont rejoints, des écoles se sont associées à nous et nos programmes se sont étendus pour inclure le conseil en carrière, la sensibilisation environnementale et des ateliers communautaires. Nous nous sommes adaptés pendant la pandémie, créant des unités d\'apprentissage mobiles.',
-        quote: '"Sambhav nous a montré que de petites actions créent de grands changements."',
+        quote: '"Lakhil Raj Welfare Foundation nous a montré que de petites actions créent de grands changements."',
         quoteAuthor: 'Directeur d\'École Partenaire',
       },
       today: {
@@ -340,7 +340,7 @@ Merci de croire en Sambhav.`,
   de: {
     hero: {
       eyebrow: 'Unsere Reise',
-      heading: 'Die Sambhav Geschichte',
+      heading: 'Die Lakhil Raj Welfare Foundation Geschichte',
       subtext: 'Von einer einfachen Idee zur Ermächtigung tausender Kinder.',
     },
     foundersMessage: {
@@ -349,13 +349,13 @@ Merci de croire en Sambhav.`,
       founderTitle: 'Gründer und Direktor',
       message: `Als ich zum ersten Mal die digitale Kluft in ländlichen Gemeinden erlebte, wusste ich, dass sich etwas ändern musste. Kinder mit immensem Potenzial wurden zurückgelassen, einfach weil ihnen der Zugang zu qualitativ hochwertiger Bildung und digitaler Kompetenz fehlte.
 
-Sambhav begann als Wochenendinitiative mit 15 Kindern in einem kleinen Dorfklassenzimmer. Heute haben wir Tausende von Schülern in mehreren Bundesstaaten erreicht. Aber die Mission bleibt dieselbe: sicherzustellen, dass jedes Kind, unabhängig von seinem Hintergrund, die Möglichkeit hat zu lernen, zu wachsen und zu träumen.
+Lakhil Raj Welfare Foundation begann als Wochenendinitiative mit 15 Kindern in einem kleinen Dorfklassenzimmer. Heute haben wir Tausende von Schülern in mehreren Bundesstaaten erreicht. Aber die Mission bleibt dieselbe: sicherzustellen, dass jedes Kind, unabhängig von seinem Hintergrund, die Möglichkeit hat zu lernen, zu wachsen und zu träumen.
 
 Unsere Reise war nicht einfach. Wir haben Herausforderungen gemeistert, Fehler gemacht und wertvolle Lektionen gelernt. Aber jedes Mal, wenn wir sehen, wie ein Kind selbstbewusst Technologie nutzt, informierte Karriereentscheidungen trifft oder einfach lächelt, weil es etwas Neues entdeckt hat—erinnern wir uns daran, warum wir angefangen haben.
 
 Diese Arbeit ist möglich dank unserer unglaublichen Freiwilligen, unterstützenden Gemeinschaften und Spender, die an unsere Vision glauben. Zusammen unterrichten wir nicht nur Kinder; wir bauen eine Zukunft auf, in der Bildung wirklich für alle zugänglich ist.
 
-Vielen Dank, dass Sie an Sambhav glauben.`,
+Vielen Dank, dass Sie an Lakhil Raj Welfare Foundation glauben.`,
     },
     storyFlow: {
       sectionTitle: 'Wie Alles Begann',
@@ -377,7 +377,7 @@ Vielen Dank, dass Sie an Sambhav glauben.`,
         title: 'Gemeinsam Wachsen',
         year: '2020-2023',
         description: 'Die Nachricht verbreitete sich schnell. Mehr Freiwillige schlossen sich an, Schulen wurden Partner und unsere Programme erweiterten sich um Berufsberatung, Umweltbewusstsein und Gemeinschaftsworkshops. Wir passten uns während der Pandemie an und schufen mobile Lerneinheiten.',
-        quote: '"Sambhav hat uns gezeigt, dass kleine Aktionen große Veränderungen bewirken."',
+        quote: '"Lakhil Raj Welfare Foundation hat uns gezeigt, dass kleine Aktionen große Veränderungen bewirken."',
         quoteAuthor: 'Partnerschuldirektor',
       },
       today: {
@@ -421,7 +421,7 @@ Vielen Dank, dass Sie an Sambhav glauben.`,
   pt: {
     hero: {
       eyebrow: 'Nossa Jornada',
-      heading: 'A História de Sambhav',
+      heading: 'A História de Lakhil Raj Welfare Foundation',
       subtext: 'De uma ideia simples a capacitar milhares de crianças.',
     },
     foundersMessage: {
@@ -430,13 +430,13 @@ Vielen Dank, dass Sie an Sambhav glauben.`,
       founderTitle: 'Fundador e Diretor',
       message: `Quando testemunhei pela primeira vez a divisão digital em comunidades rurais, soube que algo tinha que mudar. Crianças com imenso potencial estavam sendo deixadas para trás simplesmente porque não tinham acesso a educação de qualidade e alfabetização digital.
 
-Sambhav começou como uma iniciativa de fim de semana com 15 crianças em uma pequena sala de aula de aldeia. Hoje, alcançamos milhares de estudantes em vários estados. Mas a missão permanece a mesma: garantir que cada criança, independentemente de sua origem, tenha a oportunidade de aprender, crescer e sonhar.
+Lakhil Raj Welfare Foundation começou como uma iniciativa de fim de semana com 15 crianças em uma pequena sala de aula de aldeia. Hoje, alcançamos milhares de estudantes em vários estados. Mas a missão permanece a mesma: garantir que cada criança, independentemente de sua origem, tenha a oportunidade de aprender, crescer e sonhar.
 
 Nossa jornada não foi fácil. Enfrentamos desafios, cometemos erros e aprendemos lições valiosas. Mas toda vez que vemos uma criança usando tecnologia com confiança, tomando decisões de carreira informadas ou simplesmente sorrindo porque descobriu algo novo—somos lembrados de por que começamos.
 
 Este trabalho é possível graças aos nossos incríveis voluntários, comunidades solidárias e doadores que acreditam em nossa visão. Juntos, não estamos apenas ensinando crianças; estamos construindo um futuro onde a educação seja verdadeiramente acessível a todos.
 
-Obrigado por acreditar em Sambhav.`,
+Obrigado por acreditar em Lakhil Raj Welfare Foundation.`,
     },
     storyFlow: {
       sectionTitle: 'Como Tudo Começou',
@@ -458,7 +458,7 @@ Obrigado por acreditar em Sambhav.`,
         title: 'Crescendo Juntos',
         year: '2020-2023',
         description: 'A palavra se espalhou rapidamente. Mais voluntários se juntaram, escolas fizeram parceria conosco e nossos programas se expandiram para incluir aconselhamento de carreira, conscientização ambiental e oficinas comunitárias. Nos adaptamos durante a pandemia, criando unidades de aprendizado móveis.',
-        quote: '"Sambhav nos mostrou que pequenas ações criam grandes mudanças."',
+        quote: '"Lakhil Raj Welfare Foundation nos mostrou que pequenas ações criam grandes mudanças."',
         quoteAuthor: 'Diretor de Escola Parceira',
       },
       today: {
@@ -502,7 +502,7 @@ Obrigado por acreditar em Sambhav.`,
   zh: {
     hero: {
       eyebrow: '我们的旅程',
-      heading: 'Sambhav的故事',
+      heading: 'Lakhil Raj Welfare Foundation的故事',
       subtext: '从简单的想法到赋能数千名儿童。',
     },
     foundersMessage: {
@@ -511,13 +511,13 @@ Obrigado por acreditar em Sambhav.`,
       founderTitle: '创始人兼总监',
       message: `当我第一次目睹农村社区的数字鸿沟时，我知道必须有所改变。有着巨大潜力的孩子们被抛在后面，仅仅因为他们缺乏优质教育和数字素养的机会。
 
-Sambhav最初是一个周末项目，在一个小村庄教室里有15名儿童。今天，我们已经覆盖了多个州的数千名学生。但使命保持不变：确保每个孩子，无论其背景如何，都有机会学习、成长和梦想。
+Lakhil Raj Welfare Foundation最初是一个周末项目，在一个小村庄教室里有15名儿童。今天，我们已经覆盖了多个州的数千名学生。但使命保持不变：确保每个孩子，无论其背景如何，都有机会学习、成长和梦想。
 
 我们的旅程并不容易。我们面临挑战，犯了错误，并学到了宝贵的教训。但每次我们看到一个孩子自信地使用技术、做出明智的职业选择，或者仅仅因为发现了新东西而微笑时——我们都会想起我们为什么开始。
 
 这项工作之所以可能，是因为我们出色的志愿者、支持性社区和相信我们愿景的捐赠者。我们不仅在教孩子们；我们正在建设一个教育真正对所有人开放的未来。
 
-感谢您相信Sambhav。`,
+感谢您相信Lakhil Raj Welfare Foundation。`,
     },
     storyFlow: {
       sectionTitle: '一切如何开始',
@@ -539,7 +539,7 @@ Sambhav最初是一个周末项目，在一个小村庄教室里有15名儿童�
         title: '共同成长',
         year: '2020-2023',
         description: '消息迅速传播。更多志愿者加入，学校与我们合作，我们的项目扩展到包括职业咨询、环境意识和社区研讨会。我们在疫情期间进行了调整，创建了移动学习单元。',
-        quote: '"Sambhav向我们展示了小行动创造大变化。"',
+        quote: '"Lakhil Raj Welfare Foundation向我们展示了小行动创造大变化。"',
         quoteAuthor: '合作学校校长',
       },
       today: {
