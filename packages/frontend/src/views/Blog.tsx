@@ -1,5 +1,6 @@
-import { blogPosts, categories, BlogPost } from '../data/blogData';
 'use client';
+
+import { blogPosts, categories, BlogPost } from '../data/blogData';
 import { useState, useMemo } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { Header } from '../components/Header';
