@@ -1,6 +1,9 @@
 'use client';
 import { useState } from 'react';
+import axios from 'axios';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { 
@@ -47,24 +50,32 @@ export default function CSRCollaboration() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsSubmitting(false);
-    setSubmitSuccess(true);
-    
-    // Reset form
-    setFormData({
-      companyName: '',
-      contactPerson: '',
-      email: '',
-      phone: '',
-      csrInterest: '',
-      message: ''
-    });
+    try {
+      await axios.post(`${API_URL}/forms/partnership`, {
+        ...formData,
+        partnershipInterest: formData.csrInterest, // map frontend form to backend schema
+        industry: "CSR / Default", // required by schema but not in form
+      });
+      setSubmitSuccess(true);
+      
+      // Reset form
+      setFormData({
+        companyName: '',
+        contactPerson: '',
+        email: '',
+        phone: '',
+        csrInterest: '',
+        message: ''
+      });
 
-    // Hide success message after 5 seconds
-    setTimeout(() => setSubmitSuccess(false), 5000);
+      // Hide success message after 5 seconds
+      setTimeout(() => setSubmitSuccess(false), 5000);
+    } catch (error) {
+      console.error('Error submitting CSR form', error);
+      // Optional: Handle error presentation to user
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const scrollToForm = () => {
@@ -474,7 +485,7 @@ export default function CSRCollaboration() {
                       onChange={handleInputChange}
                       required
                       className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] dark:border-[#1F4D47] bg-white dark:bg-[#0D1F1C] text-[#111827] dark:text-white text-sm focus:outline-none focus:border-[#1E7A6E] dark:focus:border-[#4FD1C5] transition-colors"
-                      placeholder="+91 XXXXX XXXXX"
+                      placeholder="+91 94677 63541"
                     />
                   </div>
                 </div>
