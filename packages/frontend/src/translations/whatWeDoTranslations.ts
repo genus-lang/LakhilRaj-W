@@ -3,7 +3,7 @@ export const whatWeDoTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Our Focus Areas',
-      heading: 'What We Do at Sambhav',
+      heading: 'What We Do at Lakhil Raj Welfare Foundation',
       subtext: 'Empowering children and communities through education, awareness, and skills.',
     },
     
@@ -75,7 +75,7 @@ export const whatWeDoTranslations = {
     // CTA Banner
     cta: {
       text: 'Your support can make change possible.',
-      button: 'Join Sambhav',
+      button: 'Join Lakhil Raj Welfare Foundation',
     },
   },
   
@@ -163,7 +163,7 @@ export const whatWeDoTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Nuestras Áreas de Enfoque',
-      heading: 'Lo Que Hacemos en Sambhav',
+      heading: 'Lo Que Hacemos en Lakhil Raj Welfare Foundation',
       subtext: 'Empoderando a niños y comunidades a través de la educación, conciencia y habilidades.',
     },
     
@@ -235,7 +235,7 @@ export const whatWeDoTranslations = {
     // CTA Banner
     cta: {
       text: 'Tu apoyo puede hacer posible el cambio.',
-      button: 'Únete a Sambhav',
+      button: 'Únete a Lakhil Raj Welfare Foundation',
     },
   },
   
@@ -243,7 +243,7 @@ export const whatWeDoTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Nos Domaines d\'Intervention',
-      heading: 'Ce Que Nous Faisons chez Sambhav',
+      heading: 'Ce Que Nous Faisons chez Lakhil Raj Welfare Foundation',
       subtext: 'Autonomiser les enfants et les communautés par l\'éducation, la sensibilisation et les compétences.',
     },
     
@@ -315,7 +315,7 @@ export const whatWeDoTranslations = {
     // CTA Banner
     cta: {
       text: 'Votre soutien peut rendre le changement possible.',
-      button: 'Rejoindre Sambhav',
+      button: 'Rejoindre Lakhil Raj Welfare Foundation',
     },
   },
   
@@ -323,7 +323,7 @@ export const whatWeDoTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Unsere Schwerpunktbereiche',
-      heading: 'Was Wir bei Sambhav Tun',
+      heading: 'Was Wir bei Lakhil Raj Welfare Foundation Tun',
       subtext: 'Kinder und Gemeinden durch Bildung, Bewusstsein und Fähigkeiten stärken.',
     },
     
@@ -395,7 +395,7 @@ export const whatWeDoTranslations = {
     // CTA Banner
     cta: {
       text: 'Ihre Unterstützung kann Veränderung möglich machen.',
-      button: 'Sambhav Beitreten',
+      button: 'Lakhil Raj Welfare Foundation Beitreten',
     },
   },
   
@@ -403,7 +403,7 @@ export const whatWeDoTranslations = {
     // Page Hero
     hero: {
       eyebrow: 'Nossas Áreas de Foco',
-      heading: 'O Que Fazemos na Sambhav',
+      heading: 'O Que Fazemos na Lakhil Raj Welfare Foundation',
       subtext: 'Capacitando crianças e comunidades através de educação, conscientização e habilidades.',
     },
     
@@ -475,7 +475,7 @@ export const whatWeDoTranslations = {
     // CTA Banner
     cta: {
       text: 'Seu apoio pode tornar a mudança possível.',
-      button: 'Junte-se à Sambhav',
+      button: 'Junte-se à Lakhil Raj Welfare Foundation',
     },
   },
   
@@ -483,7 +483,7 @@ export const whatWeDoTranslations = {
     // Page Hero
     hero: {
       eyebrow: '我们的重点领域',
-      heading: 'Sambhav的工作内容',
+      heading: 'Lakhil Raj Welfare Foundation的工作内容',
       subtext: '通过教育、意识和技能赋能儿童和社区。',
     },
     
@@ -555,7 +555,7 @@ export const whatWeDoTranslations = {
     // CTA Banner
     cta: {
       text: '您的支持可以使改变成为可能。',
-      button: '加入Sambhav',
+      button: '加入Lakhil Raj Welfare Foundation',
     },
   },
 };
