@@ -39,7 +39,7 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     zh: '透明且以社区为中心'
   },
 
-  // About Sambhav Section
+  // About Lakhil Raj Welfare Foundation Section
   'about.heading': {
     en: 'Who We Are',
     hi: 'हम कौन हैं',
@@ -50,13 +50,13 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     zh: '我们是谁'
   },
   'about.para1': {
-    en: 'Sambhav was started with a simple belief — that every child deserves access to education, guidance, and digital awareness.',
+    en: 'Lakhil Raj Welfare Foundation was started with a simple belief — that every child deserves access to education, guidance, and digital awareness.',
     hi: 'संभव की शुरुआत एक सरल विश्वास के साथ हुई — कि हर बच्चे को शिक्षा, मार्गदर्शन और डिजिटल जागरूकता तक पहुंच का अधिकार है।',
-    es: 'Sambhav comenzó con una creencia simple: que cada niño merece acceso a educación, orientación y conciencia digital.',
-    fr: 'Sambhav a été créé avec une croyance simple : chaque enfant mérite l\'accès à l\'éducation, à l\'orientation et à la sensibilisation numérique.',
-    de: 'Sambhav wurde mit einer einfachen Überzeugung gegründet – dass jedes Kind Zugang zu Bildung, Orientierung und digitaler Bewusstheit verdient.',
-    pt: 'Sambhav foi iniciado com uma crença simples — que toda criança merece acesso à educação, orientação e consciência digital.',
-    zh: 'Sambhav始于一个简单的信念——每个孩子都应该获得教育、指导和数字意识。'
+    es: 'Lakhil Raj Welfare Foundation comenzó con una creencia simple: que cada niño merece acceso a educación, orientación y conciencia digital.',
+    fr: 'Lakhil Raj Welfare Foundation a été créé avec une croyance simple : chaque enfant mérite l\'accès à l\'éducation, à l\'orientation et à la sensibilisation numérique.',
+    de: 'Lakhil Raj Welfare Foundation wurde mit einer einfachen Überzeugung gegründet – dass jedes Kind Zugang zu Bildung, Orientierung und digitaler Bewusstheit verdient.',
+    pt: 'Lakhil Raj Welfare Foundation foi iniciado com uma crença simples — que toda criança merece acesso à educação, orientação e consciência digital.',
+    zh: 'Lakhil Raj Welfare Foundation始于一个简单的信念——每个孩子都应该获得教育、指导和数字意识。'
   },
   'about.para2': {
     en: 'We work closely with government schools and village communities to bridge gaps caused by lack of resources and guidance.',
@@ -512,13 +512,13 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     zh: '家长'
   },
   'stories.quote3': {
-    en: 'Sambhav opened doors for my child that we never thought possible. Now she dreams of becoming an engineer.',
+    en: 'Lakhil Raj Welfare Foundation opened doors for my child that we never thought possible. Now she dreams of becoming an engineer.',
     hi: 'संभव ने मेरे बच्चे के लिए ऐसे दरवाजे खोले जो हमने कभी संभव नहीं सोचा था। अब वह इंजीनियर बनने का सपना देखती है।',
-    es: 'Sambhav abrió puertas para mi hijo que nunca pensamos posibles. Ahora sueña con ser ingeniero.',
-    fr: 'Sambhav a ouvert des portes pour mon enfant que nous n\'avons jamais cru possibles. Maintenant elle rêve de devenir ingénieur.',
-    de: 'Sambhav hat meinem Kind Türen geöffnet, die wir nie für möglich gehalten hätten. Jetzt träumt sie davon, Ingenieurin zu werden.',
-    pt: 'Sambhav abriu portas para meu filho que nunca pensamos serem possíveis. Agora ela sonha em ser engenheira.',
-    zh: 'Sambhav为我的孩子打开了我们从未想过可能的大门。现在她梦想成为一名工程师。'
+    es: 'Lakhil Raj Welfare Foundation abrió puertas para mi hijo que nunca pensamos posibles. Ahora sueña con ser ingeniero.',
+    fr: 'Lakhil Raj Welfare Foundation a ouvert des portes pour mon enfant que nous n\'avons jamais cru possibles. Maintenant elle rêve de devenir ingénieur.',
+    de: 'Lakhil Raj Welfare Foundation hat meinem Kind Türen geöffnet, die wir nie für möglich gehalten hätten. Jetzt träumt sie davon, Ingenieurin zu werden.',
+    pt: 'Lakhil Raj Welfare Foundation abriu portas para meu filho que nunca pensamos serem possíveis. Agora ela sonha em ser engenheira.',
+    zh: 'Lakhil Raj Welfare Foundation为我的孩子打开了我们从未想过可能的大门。现在她梦想成为一名工程师。'
   },
 
   // Volunteer Section
@@ -673,13 +673,13 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     zh: '常见问题'
   },
   'faq.q1': {
-    en: 'Who can volunteer with Sambhav?',
+    en: 'Who can volunteer with Lakhil Raj Welfare Foundation?',
     hi: 'संभव के साथ कौन स्वयंसेवक बन सकता है?',
-    es: '¿Quién puede ser voluntario con Sambhav?',
-    fr: 'Qui peut faire du bénévolat avec Sambhav?',
-    de: 'Wer kann bei Sambhav Freiwilliger werden?',
-    pt: 'Quem pode ser voluntário com Sambhav?',
-    zh: '谁可以与Sambhav一起做志愿者？'
+    es: '¿Quién puede ser voluntario con Lakhil Raj Welfare Foundation?',
+    fr: 'Qui peut faire du bénévolat avec Lakhil Raj Welfare Foundation?',
+    de: 'Wer kann bei Lakhil Raj Welfare Foundation Freiwilliger werden?',
+    pt: 'Quem pode ser voluntário com Lakhil Raj Welfare Foundation?',
+    zh: '谁可以与Lakhil Raj Welfare Foundation一起做志愿者？'
   },
   'faq.a1': {
     en: 'Anyone with a passion for education and community service can volunteer. We welcome students, professionals, and retirees.',
@@ -727,13 +727,13 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     zh: '我们主要在印度各地的公立学校和乡村社区工作，重点关注服务不足的地区。'
   },
   'faq.q4': {
-    en: 'How can schools connect with Sambhav?',
+    en: 'How can schools connect with Lakhil Raj Welfare Foundation?',
     hi: 'स्कूल संभव से कैसे जुड़ सकते हैं?',
-    es: '¿Cómo pueden las escuelas conectarse con Sambhav?',
-    fr: 'Comment les écoles peuvent-elles se connecter avec Sambhav?',
-    de: 'Wie können Schulen sich mit Sambhav verbinden?',
-    pt: 'Como as escolas podem se conectar com Sambhav?',
-    zh: '学��如何与Sambhav联系？'
+    es: '¿Cómo pueden las escuelas conectarse con Lakhil Raj Welfare Foundation?',
+    fr: 'Comment les écoles peuvent-elles se connecter avec Lakhil Raj Welfare Foundation?',
+    de: 'Wie können Schulen sich mit Lakhil Raj Welfare Foundation verbinden?',
+    pt: 'Como as escolas podem se conectar com Lakhil Raj Welfare Foundation?',
+    zh: '学��如何与Lakhil Raj Welfare Foundation联系？'
   },
   'faq.a4': {
     en: 'Schools can reach out through our contact page or email. We provide free workshops and sessions.',
