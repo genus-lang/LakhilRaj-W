@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Mail, Phone, MapPin, Send, Facebook, Twitter, Instagram, Linkedin, Youtube } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Facebook, Twitter, Instagram, Linkedin, Youtube, MessageCircle } from 'lucide-react';
+import axios from 'axios';
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
 
 interface ContactInfo {
   title: string;
@@ -64,15 +67,17 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setSubmitSuccess(true);
-    setFormData({ name: '', email: '', phone: '', message: '' });
-
-    // Reset success message after 3 seconds
-    setTimeout(() => setSubmitSuccess(false), 3000);
+    try {
+      await axios.post(`${API_URL}/contact`, formData);
+      setSubmitSuccess(true);
+      setFormData({ name: '', email: '', phone: '', message: '' });
+      setTimeout(() => setSubmitSuccess(false), 3000);
+    } catch (error) {
+      console.error('Error submitting contact form', error);
+      // Optional: Add error state handling here
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -83,10 +88,11 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
   };
 
   const socialLinks = [
-    { icon: Facebook, label: 'Facebook', url: '#', color: 'hover:text-[#1877F2]' },
-    { icon: Twitter, label: 'Twitter', url: '#', color: 'hover:text-[#1DA1F2]' },
-    { icon: Instagram, label: 'Instagram', url: '#', color: 'hover:text-[#E4405F]' },
-    { icon: Linkedin, label: 'LinkedIn', url: '#', color: 'hover:text-[#0A66C2]' },
+    { icon: Facebook, label: 'Facebook', url: 'https://www.facebook.com/share/1G21SW7VKr/', color: 'hover:text-[#1877F2]' },
+    { icon: Twitter, label: 'Twitter', url: 'https://x.com/lakhil_ngo', color: 'hover:text-[#1DA1F2]' },
+    { icon: Instagram, label: 'Instagram', url: 'https://www.instagram.com/lakhil_foundation?igsh=MTIyZ3hpYzk2bXEybA==', color: 'hover:text-[#E4405F]' },
+    { icon: Linkedin, label: 'LinkedIn', url: 'https://www.linkedin.com/company/laskhil-raj-welfare-foundation/', color: 'hover:text-[#0A66C2]' },
+    { icon: MessageCircle, label: 'WhatsApp', url: 'https://chat.whatsapp.com/ErFMeM9qSkWHBlkreWmGMA?mode=gi_t', color: 'hover:text-[#25D366]' },
     { icon: Youtube, label: 'YouTube', url: '#', color: 'hover:text-[#FF0000]' },
   ];
 
@@ -110,7 +116,7 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
                 </div>
                 <div>
                   <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif] mb-0.5 uppercase tracking-wide">Email</p>
-                  <a href="mailto:info@sambhavngo.org" className="text-[14px] font-semibold text-[#111827] dark:text-[#E5E7EB] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors font-['Inter',sans-serif]">
+                  <a href="mailto:tech.lakhilraj@gmail.com" className="text-[14px] font-semibold text-[#111827] dark:text-[#E5E7EB] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors font-['Inter',sans-serif]">
                     {contactInfo.email}
                   </a>
                 </div>
@@ -223,7 +229,7 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-full px-3 py-2 bg-white dark:bg-[#0B1F1D] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[#111827] dark:text-[#E5E7EB] text-[14px] font-['Inter',sans-serif] focus:outline-none focus:ring-2 focus:ring-[#1E7A6E] dark:focus:ring-[#4FD1C5] transition-all duration-200"
-                    placeholder="+91 XXXXX XXXXX"
+                    placeholder="+91 94677 63541"
                   />
                 </div>
 
