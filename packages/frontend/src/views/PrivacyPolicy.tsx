@@ -596,8 +596,8 @@ export default function PrivacyPolicy() {
                     <Mail className="w-6 h-6 text-[#1E7A6E] dark:text-[#4FD1C5] flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1">Email</p>
-                      <a href="mailto:contact@lakhilraj.org" className="text-[15px] text-[#1E7A6E] dark:text-[#4FD1C5] hover:underline">
-                        contact@lakhilraj.org
+                      <a href="mailto:tech.lakhilraj@gmail.com" className="text-[15px] text-[#1E7A6E] dark:text-[#4FD1C5] hover:underline">
+                        tech.lakhilraj@gmail.com
                       </a>
                     </div>
                   </div>
@@ -606,7 +606,7 @@ export default function PrivacyPolicy() {
                     <div>
                       <p className="text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1">Phone</p>
                       <a href="tel:+918058060375" className="text-[15px] text-[#1E7A6E] dark:text-[#4FD1C5] hover:underline">
-                        +91 8058060375
+                        +91 94677 63541
                       </a>
                     </div>
                   </div>
