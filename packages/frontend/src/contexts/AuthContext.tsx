@@ -61,6 +61,9 @@ interface AuthContextType {
   logout: () => Promise<void>;
   googleLogin: () => void;
   setTokenAndFetch: (token: string) => Promise<void>;
+  sendOtp: (email: string) => Promise<void>;
+  loginWithOtp: (email: string, otp: string) => Promise<void>;
+  forgotPassword: (email: string) => Promise<void>;
   isAuthenticated: boolean;
   isLoading: boolean;
 }
@@ -116,6 +119,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser({ ...data.user, isAdmin: data.user.role === 'ADMIN' || data.user.role === 'admin' });
   };
 
+  const sendOtp = async (email: string) => {
+    await api.post('/auth/send-otp', { email });
+  };
+
+  const loginWithOtp = async (email: string, otp: string) => {
+    const { data } = await api.post('/auth/verify-otp', { email, otp });
+    localStorage.setItem('accessToken', data.accessToken);
+    setUser({ ...data.user, isAdmin: data.user.role === 'ADMIN' || data.user.role === 'admin' });
+  };
+
+  const forgotPassword = async (email: string) => {
+    await api.post('/auth/forgot-password', { email });
+  };
+
   const register = async (name: string, email: string, password: string) => {
     const { data } = await api.post('/auth/register', { name, email, password });
     // We do NOT log the user in immediately. They need to verify their email.
@@ -157,8 +174,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         register,
         logout,
         googleLogin,
-        setTokenAndFetch,
-        isAuthenticated: user !== null,
+        setTokenAndFetch,        sendOtp,
+        loginWithOtp,
+        forgotPassword,        isAuthenticated: user !== null,
         isLoading,
       }}
     >
