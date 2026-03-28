@@ -4,7 +4,7 @@ export const visionMissionTranslations = {
     hero: {
       eyebrow: 'Our Direction',
       heading: 'Vision & Mission',
-      subtext: 'What drives Sambhav and where we are headed.',
+      subtext: 'What drives Lakhil Raj Welfare Foundation and where we are headed.',
     },
     
     // Vision & Mission
@@ -77,7 +77,7 @@ export const visionMissionTranslations = {
     // CTA Section
     cta: {
       text: 'Join us in building a future full of possibilities.',
-      button: 'Join Sambhav',
+      button: 'Join Lakhil Raj Welfare Foundation',
     },
   },
   
@@ -168,7 +168,7 @@ export const visionMissionTranslations = {
     hero: {
       eyebrow: 'Nuestra Dirección',
       heading: 'Visión y Misión',
-      subtext: 'Lo que impulsa a Sambhav y hacia dónde nos dirigimos.',
+      subtext: 'Lo que impulsa a Lakhil Raj Welfare Foundation y hacia dónde nos dirigimos.',
     },
     
     // Vision & Mission
@@ -241,7 +241,7 @@ export const visionMissionTranslations = {
     // CTA Section
     cta: {
       text: 'Únete a nosotros en la construcción de un futuro lleno de posibilidades.',
-      button: 'Únete a Sambhav',
+      button: 'Únete a Lakhil Raj Welfare Foundation',
     },
   },
   
@@ -250,7 +250,7 @@ export const visionMissionTranslations = {
     hero: {
       eyebrow: 'Notre Direction',
       heading: 'Vision et Mission',
-      subtext: 'Ce qui motive Sambhav et où nous allons.',
+      subtext: 'Ce qui motive Lakhil Raj Welfare Foundation et où nous allons.',
     },
     
     // Vision & Mission
@@ -323,7 +323,7 @@ export const visionMissionTranslations = {
     // CTA Section
     cta: {
       text: 'Rejoignez-nous pour construire un avenir plein de possibilités.',
-      button: 'Rejoindre Sambhav',
+      button: 'Rejoindre Lakhil Raj Welfare Foundation',
     },
   },
   
@@ -332,7 +332,7 @@ export const visionMissionTranslations = {
     hero: {
       eyebrow: 'Unsere Richtung',
       heading: 'Vision und Mission',
-      subtext: 'Was Sambhav antreibt und wohin wir gehen.',
+      subtext: 'Was Lakhil Raj Welfare Foundation antreibt und wohin wir gehen.',
     },
     
     // Vision & Mission
@@ -405,7 +405,7 @@ export const visionMissionTranslations = {
     // CTA Section
     cta: {
       text: 'Schließen Sie sich uns an, um eine Zukunft voller Möglichkeiten aufzubauen.',
-      button: 'Sambhav Beitreten',
+      button: 'Lakhil Raj Welfare Foundation Beitreten',
     },
   },
   
@@ -414,7 +414,7 @@ export const visionMissionTranslations = {
     hero: {
       eyebrow: 'Nossa Direção',
       heading: 'Visão e Missão',
-      subtext: 'O que impulsiona Sambhav e para onde estamos indo.',
+      subtext: 'O que impulsiona Lakhil Raj Welfare Foundation e para onde estamos indo.',
     },
     
     // Vision & Mission
@@ -487,7 +487,7 @@ export const visionMissionTranslations = {
     // CTA Section
     cta: {
       text: 'Junte-se a nós na construção de um futuro cheio de possibilidades.',
-      button: 'Junte-se a Sambhav',
+      button: 'Junte-se a Lakhil Raj Welfare Foundation',
     },
   },
   
@@ -496,7 +496,7 @@ export const visionMissionTranslations = {
     hero: {
       eyebrow: '我们的方向',
       heading: '愿景与使命',
-      subtext: '驱动Sambhav的力量以及我们的前进方向。',
+      subtext: '驱动Lakhil Raj Welfare Foundation的力量以及我们的前进方向。',
     },
     
     // Vision & Mission
@@ -569,7 +569,7 @@ export const visionMissionTranslations = {
     // CTA Section
     cta: {
       text: '加入我们，共同建设充满可能性的未来。',
-      button: '加入Sambhav',
+      button: '加入Lakhil Raj Welfare Foundation',
     },
   },
 };
