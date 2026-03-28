@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import CareerGuidance from '../../../views/CareerGuidance';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="Career Resources"
-      description="Guides, videos, and tools to help youth plan and build their careers."
-    />
-  );
+  return <CareerGuidance />;
 }
