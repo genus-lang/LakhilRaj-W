@@ -1,10 +1,5 @@
-import ComingSoon from '../../../views/ComingSoon';
+import Events from '../../../views/Events';
 
 export default function Page() {
-  return (
-    <ComingSoon
-      title="Events"
-      description="Upcoming events, workshops, and programs you can attend or participate in."
-    />
-  );
+  return <Events />;
 }
