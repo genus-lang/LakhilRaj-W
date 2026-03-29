@@ -1,9 +1,7 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import Redis from 'ioredis';
 import { logger } from './utils/logger';
 import { redisConfig } from './config/redis.config';
-
-dotenv.config();
 
 const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 5000;

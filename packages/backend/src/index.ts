@@ -1,9 +1,9 @@
+import 'dotenv/config';
 import express, { Application } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
 import morgan from 'morgan';
-import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
 import passport from 'passport';
 import { errorHandler } from './middleware/error.middleware';
@@ -11,8 +11,6 @@ import { notFoundHandler } from './middleware/not-found.middleware';
 import { logger } from './utils/logger';
 import routes from './routes';
 import './config/passport.config';
-
-dotenv.config();
 
 const app: Application = express();
 const PORT = process.env.PORT || 4000;
