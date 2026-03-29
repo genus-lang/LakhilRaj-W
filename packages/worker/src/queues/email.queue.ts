@@ -1,8 +1,8 @@
 import Queue from 'bull';
-import { redisConfig } from '../config/redis.config';
+import { createRedisClient } from '../config/redis.config';
 
 export const emailQueue = new Queue('email', {
-  redis: redisConfig,
+  createClient: createRedisClient,
   defaultJobOptions: {
     attempts: 3,
     backoff: {

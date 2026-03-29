@@ -1,4 +1,4 @@
-import { RedisOptions } from 'ioredis';
+import Redis, { RedisOptions } from 'ioredis';
 
 // Parse Redis URL if provided
 const parseRedisUrl = (url: string): RedisOptions => {
@@ -23,6 +23,7 @@ const parseRedisUrl = (url: string): RedisOptions => {
 
 const options: RedisOptions = {
   maxRetriesPerRequest: null,
+  enableReadyCheck: false,
   family: 0,
 };
 
@@ -34,4 +35,21 @@ export const redisConfig: RedisOptions = {
     port: parseInt(process.env.REDIS_PORT || '6379'),
     password: process.env.REDIS_PASSWORD,
   })
+};
+
+// Shared connections for Bull queues to avoid reaching "max number of clients" connection limit on Redis free tiers.
+const sharedClient = new Redis(redisConfig);
+const sharedSubscriber = new Redis(redisConfig);
+
+export const createRedisClient = (type: string) => {
+  switch (type) {
+    case 'client':
+      return sharedClient;
+    case 'subscriber':
+      return sharedSubscriber;
+    case 'bclient':
+      return new Redis(redisConfig);
+    default:
+      return new Redis(redisConfig);
+  }
 };

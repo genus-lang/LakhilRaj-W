@@ -1,8 +1,8 @@
 import Queue from 'bull';
-import { redisConfig } from '../config/redis.config';
+import { createRedisClient } from '../config/redis.config';
 
 export const orderQueue = new Queue('order', {
-  redis: redisConfig,
+  createClient: createRedisClient,
   defaultJobOptions: {
     attempts: 3,
     backoff: {
