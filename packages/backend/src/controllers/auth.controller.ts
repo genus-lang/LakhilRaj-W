@@ -45,8 +45,39 @@ class AuthController {
       throw new ApiError(400, 'name, email and password are required');
 
     const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) throw new ApiError(409, 'Email already in use');
+      if (existing) {
+        if (existing.emailVerified) {
+          // Prevent email enumeration by returning a generic success message
+          return res.status(201).json({
+            message: 'If you have registered, you will get the verification email.',
+          });
+        } else {
+          // Resend verification email for unverified user
+          const token = crypto.randomBytes(32).toString('hex');
+          await prisma.verificationToken.create({
+            data: {
+              token,
+              userId: existing.id,
+              expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // 24 hours
+            },
+          });
 
+          const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+          const verificationUrl = `${frontendUrl}/auth/verify-email?token=${token}`;
+
+          await emailQueue.add('send-email', {
+            to: existing.email,
+            subject: 'Verify your email for NGO Platform',
+            template: 'verify-email',
+            data: { name: existing.name, verificationUrl },
+          });
+
+          return res.status(201).json({
+            message: 'If you have registered, you will get the verification email.',
+            user: { id: existing.id, name: existing.name, email: existing.email, role: existing.role, avatar: existing.avatar, emailVerified: existing.emailVerified },
+          });
+        }
+      }
     const hashed = await bcrypt.hash(password, 12);
     const user = await prisma.user.create({
       data: { name, email, password: hashed },
@@ -75,8 +106,8 @@ class AuthController {
       },
     });
 
-    res.status(201).json({ 
-      message: 'Registration successful. Please check your email to verify your account.',
+    return res.status(201).json({ 
+      message: 'If you have registered, you will get the verification email.',
       user: sanitizeUser(user) 
     });
   });
