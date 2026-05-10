@@ -1,4 +1,4 @@
-﻿﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
@@ -14,7 +14,7 @@ export default function Signup() {
   const t = (key: any) => supportTranslations[key]?.[language] || key;
 
   const [showPassword, setShowPassword] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', password: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', password: '', username: '', dob: '' });
   const [passwordValid, setPasswordValid] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -226,7 +226,7 @@ const verifyOtp = () => {
 
 {verified && (
   <p className="text-[12px] text-[#4F7C6A] mt-2 font-medium">
-    Verified ✓
+    Verified ?
   </p>
 )}
 
@@ -241,7 +241,7 @@ const verifyOtp = () => {
                     value={formData.password}
                     onChange={e => setFormData({ ...formData, password: e.target.value })}
                     required
-                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                    placeholder="••••••••"
                     className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A] pr-12"
                   />
                   <button
@@ -279,7 +279,7 @@ const verifyOtp = () => {
                 disabled={submitting}
                 className="w-full px-6 py-3.5 bg-[#7A4A2E] dark:bg-[#4F7C6A] text-white rounded-lg font-semibold text-[15px] hover:shadow-lg transition-all font-['Inter',sans-serif] disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {submitting ? 'Creating accountâ€¦' : t('signup.button')}
+                {submitting ? 'Creating account…' : t('signup.button')}
               </button>
 
               <p className="text-[11px] text-center text-[#6B6B6B] dark:text-[#9CA3AF] font-['Inter',sans-serif]">
@@ -342,3 +342,6 @@ const verifyOtp = () => {
     </>
   );
 }
+
+
+

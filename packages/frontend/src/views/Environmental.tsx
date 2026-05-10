@@ -87,7 +87,7 @@ export default function Environmental() {
     }
   ];
 
-  const galleryImages = [
+  const galleryImages: string[] = [
     
   ];
 
@@ -350,3 +350,4 @@ export default function Environmental() {
     </div>
   );
 }
+

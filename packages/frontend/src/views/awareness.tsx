@@ -47,7 +47,7 @@ export default function EventPage() {
   //   setRating(5);
   // };
 
-  const galleryItems = [
+  const galleryItems: any[] = [
     // {
     //   id: 1,
     //   image: '/images/blood-donation.jpg',

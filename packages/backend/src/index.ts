@@ -37,8 +37,17 @@ app.get('/', (_req, res) => {
   res.status(200).json({ message: 'Lakhilraj Welfare Foundation API is running', timestamp: new Date().toISOString() });
 });
 
-app.get('/health', (_req, res) => {
-  res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+import { prisma } from './lib/prisma';
+
+app.get('/health', async (_req, res) => {
+  try {
+    // Ping the DB to prevent Serverless DB (Neon) from sleeping
+    await prisma.$queryRaw`SELECT 1`;
+    res.status(200).json({ status: 'ok', database: 'connected', timestamp: new Date().toISOString() });  
+  } catch (error) {
+    logger.error('Database health check failed:', error);
+    res.status(500).json({ status: 'error', database: 'disconnected', timestamp: new Date().toISOString() });
+  }
 });
 
 // API Routes

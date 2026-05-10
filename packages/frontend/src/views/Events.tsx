@@ -52,17 +52,7 @@ export default function Events() {
   const types = ['All', 'Workshops', 'Campaigns', 'Awareness', 'Training'];
 
   const events: Event[] = [
-    {/*
-      id: 1,
-      title: 'Career Guidance Workshop',
-      date: 'March 15, 2025',
-      location: 'Bhagalpur',
-      type: 'Workshops',
-      image:  ' ',
-      description: 'Helping students explore career options and make informed decisions.',
-      status: 'upcoming',
-      featured: true
-    */},
+    
     {
       id: 2,
       title: 'Food Distribution',
@@ -554,3 +544,6 @@ export default function Events() {
    
   );
 }
+
+
+
