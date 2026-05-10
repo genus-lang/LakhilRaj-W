@@ -4,7 +4,8 @@ import { Target, Compass, Check } from 'lucide-react';
 interface VisionMissionSplitProps {
   vision: {
     heading: string;
-    statement: string;
+    statement?: string;
+    points?: string[];
   };
   mission: {
     heading: string;
@@ -54,10 +55,33 @@ export function VisionMissionSplit({ vision, mission }: VisionMissionSplitProps)
               {vision.heading}
             </h2>
 
-            {/* Vision Statement */}
-            <p className="text-[17px] md:text-[19px] text-[#374151] dark:text-[#D1D5DB] font-['Inter',sans-serif] leading-relaxed font-medium">
-              {vision.statement}
-            </p>
+            {/* Vision Statement / Points */}
+            {vision.statement && (
+              <p className="text-[17px] md:text-[19px] text-[#374151] dark:text-[#D1D5DB] font-['Inter',sans-serif] leading-relaxed font-medium mb-4">
+                {vision.statement}
+              </p>
+            )}
+            
+            {vision.points && vision.points.length > 0 && (
+              <div className="space-y-3">
+                {vision.points.map((point, index) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-3"
+                    style={{ transitionDelay: `${index * 50}ms` }}
+                  >
+                    <div className="flex-shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-[#1E7A6E] dark:bg-[#4FD1C5] flex items-center justify-center">
+                        <Check size={12} className="text-white dark:text-[#0B1F1D]" strokeWidth={3} />
+                      </div>
+                    </div>
+                    <p className="text-[15px] text-[#374151] dark:text-[#D1D5DB] font-['Inter',sans-serif] leading-relaxed">
+                      {point}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* RIGHT: MISSION */}

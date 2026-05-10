@@ -1,4 +1,4 @@
-﻿'use client';
+﻿﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
@@ -18,6 +18,11 @@ export default function Signup() {
   const [passwordValid, setPasswordValid] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+const [otp, setOtp] = useState('');
+const [verified, setVerified] = useState(false);
+
+
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -93,6 +98,27 @@ const [verificationSent, setVerificationSent] = useState(false);
       </>
     );
   }
+  const sendOtp = () => {
+      if (!formData.email) {
+      setError('Enter email or phone first');
+      return;
+   }
+
+    console.log('OTP sent to:', formData.email);
+
+     setOtpSent(true);
+};
+
+const verifyOtp = () => {
+  if (otp === '123456') {
+    setVerified(true);
+    setError('');
+  } else {
+    setError('Invalid OTP');
+  }
+};
+
+
 
   return (
     <>
@@ -126,6 +152,33 @@ const [verificationSent, setVerificationSent] = useState(false);
                   className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                 />
               </div>
+              {/* Username (NEW - SAME DESIGN) */}
+<div>
+  <label className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 block font-['Inter',sans-serif]">
+    Username
+  </label>
+  <input
+    type="text"
+    value={formData.username}
+    onChange={e => setFormData({ ...formData, username: e.target.value })}
+    required
+    placeholder="username123"
+    className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
+  />
+</div>
+{/* DOB (NEW SAME DESIGN) */}
+<div>
+  <label className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 block font-['Inter',sans-serif]">
+    Date of Birth
+  </label>
+  <input
+    type="date"
+    value={formData.dob}
+    onChange={e => setFormData({ ...formData, dob: e.target.value })}
+    required
+    className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
+  />
+</div>
 
               <div>
                 <label className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 block font-['Inter',sans-serif]">
@@ -140,6 +193,43 @@ const [verificationSent, setVerificationSent] = useState(false);
                   className="w-full px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
                 />
               </div>
+              {/* OTP SECTION */}
+{!otpSent && (
+  <button
+    type="button"
+    onClick={sendOtp}
+    className="mt-2 text-[12px] font-medium text-[#7A4A2E] dark:text-[#4F7C6A]"
+  >
+    Send OTP
+  </button>
+)}
+
+{otpSent && !verified && (
+  <>
+    <input
+      type="text"
+      placeholder="Enter OTP"
+      value={otp}
+      onChange={e => setOtp(e.target.value)}
+      className="w-full mt-3 px-4 py-3 bg-[#FAF9F7] dark:bg-[#0F0F0F] border border-[#E5E5E5] dark:border-[#3A3A3A] rounded-lg text-[14px] font-['Inter',sans-serif] focus:outline-none focus:border-[#7A4A2E] dark:focus:border-[#4F7C6A]"
+    />
+
+    <button
+      type="button"
+      onClick={verifyOtp}
+      className="mt-2 text-[12px] font-medium text-[#4F7C6A]"
+    >
+      Verify OTP
+    </button>
+  </>
+)}
+
+{verified && (
+  <p className="text-[12px] text-[#4F7C6A] mt-2 font-medium">
+    Verified ✓
+  </p>
+)}
+
 
               <div>
                 <label className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#FAF9F7] mb-2 block font-['Inter',sans-serif]">

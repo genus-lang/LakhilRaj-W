@@ -763,6 +763,7 @@ const translations: Record<string, Record<Language, string>> = {
     pt: 'Confiança e Verificação',
     zh: '信任与验证'
   },
+
 };
 
 // Language names in native script

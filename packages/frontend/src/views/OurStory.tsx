@@ -40,7 +40,8 @@ export default function OurStory() {
         {/* 2. Founder's Message */}
         <FoundersMessage
           sectionTitle={t('foundersMessage.sectionTitle')}
-          founderName={t('foundersMessage.founderName')}
+          founderName1={t('foundersMessage.founderName1')}
+          founderName2={t('foundersMessage.founderName2')}
           founderTitle={t('foundersMessage.founderTitle')}
           message={t('foundersMessage.message')}
         />

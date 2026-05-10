@@ -17,20 +17,20 @@ export const aboutTranslations = {
       sectionTitle: 'Our Journey',
       milestones: [
         {
-          year: '2020',
+          year: '2023',
           description: 'Lakhil Raj Welfare Foundation began with community-based learning initiatives.',
         },
         {
-          year: '2021',
-          description: 'Started working with government school students.',
+          year: '2024',
+          description: 'Started working with women in the community.',
         },
         {
-          year: '2022',
-          description: 'Introduced digital education and career guidance sessions.',
+          year: '2025',
+          description: 'Provides employment opportunities and skill development programs.',
         },
         {
-          year: '2023',
-          description: 'Expanded to cyber safety and environmental awareness programs.',
+          year: '2026',
+          description: 'Tree Plantation, Health Camps, and Women Empowerment Programs.',
         },
       ],
     },
@@ -86,7 +86,7 @@ export const aboutTranslations = {
     
     // Team Snapshot
     team: {
-      sectionTitle: 'Team & Community Snapshot',
+      sectionTitle: 'Team and Community Snapshot',
       roles: [
         {
           role: 'Volunteer Mentor',

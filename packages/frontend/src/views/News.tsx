@@ -3,6 +3,7 @@ import { useState, useMemo } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+
 import { 
   Calendar,
   ArrowRight,
@@ -29,119 +30,119 @@ export default function News() {
   const { t } = useThemeLanguage();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [visibleNews, setVisibleNews] = useState(8);
-
+  const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
   const categories = ['All', 'Events', 'Announcements', 'Workshops', 'Achievements'];
 
   const newsItems: NewsItem[] = [
     {
       id: 1,
-      title: 'Career Guidance Workshop Conducted',
-      category: 'Workshops',
-      date: 'Feb 2025',
-      image: 'https://images.unsplash.com/photo-1756885375569-f04400d99cee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMGNhcmVlciUyMGd1aWRhbmNlJTIwc3R1ZGVudHMlMjBpbmRpYXxlbnwxfHx8fDE3NzQzODQ1NjJ8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'We conducted a career guidance session for students, helping them understand different career paths.',
-      content: 'Full news content here...',
+      title: 'Blood Donation Camp',
+      category: 'Events',
+      date: 'Feb 2026',
+      image: '/images/1775275637316.png',
+      description: 'The Foundation organized a large-scale Blood Donation & Community Welfare Camp (रक्तदान और सामुदायिक कल्याण शिविर) in February 2026. The camp was held in an open community ground, making it accessible to all members of society. Medical professionals supervised the entire donation process ensuring complete safety and hygiene standards were maintained.',
+      content: '',
       featured: true
     },
     {
       id: 2,
-      title: 'Tree Plantation Drive Successfully Completed',
+      title: 'Food Distribution',
       category: 'Events',
-      date: 'Jan 2025',
-      image: 'https://images.unsplash.com/photo-1637552481611-1f36222fb188?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmVlJTIwcGxhbnRhdGlvbiUyMGVudmlyb25tZW50YWwlMjB2b2x1bnRlZXJzfGVufDF8fHx8MTc3NDM4NDU2M3ww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Volunteers and students participated in planting trees to promote environmental awareness.',
-      content: 'Full news content here...'
+      date: 'May 30, 2026',
+      image: '/images/food.jpg',
+      description: 'Lakhil Raj Welfare Foundation organized a food distribution drive to ensure that no one sleeps hungry.',
+      content: ' '
     },
     {
       id: 3,
-      title: 'Health Awareness Camp Organized',
+      title: 'Cloth Distribution',
       category: 'Events',
-      date: 'Dec 2024',
-      image: 'https://images.unsplash.com/photo-1589104759909-e355f8999f7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFsdGglMjBjYW1wJTIwbWVkaWNhbCUyMGF3YXJlbmVzcyUyMGNvbW11bml0eXxlbnwxfHx8fDE3NzQzODQ1NjN8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'A health camp was conducted to spread awareness about hygiene and preventive care.',
-      content: 'Full news content here...'
+      date: 'June 11, 2026',
+      image: '/images/cloth.jpg',
+      description: 'Clothes were distributed by the foundation to support those in need and provide comfort during difficult times.',
+      content: ' '
     },
-    {
-      id: 4,
-      title: 'Women Empowerment Initiative Expanded',
-      category: 'Announcements',
-      date: 'Nov 2024',
-      image: 'https://images.unsplash.com/photo-1759738099669-d64b0656f6cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGVtcG93ZXJtZW50JTIwc2tpbGxzJTIwaGFuZGljcmFmdHxlbnwxfHx8fDE3NzQzODQ1NjN8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'More women joined our bag-making program, creating new livelihood opportunities.',
-      content: 'Full news content here...'
-    },
-    {
-      id: 5,
-      title: 'Foundation Receives Community Excellence Award',
-      category: 'Achievements',
-      date: 'Nov 2024',
-      image: 'https://images.unsplash.com/photo-1773314963888-6ecec50555a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhY2hpZXZlbWVudCUyMGF3YXJkJTIwY2VsZWJyYXRpb24lMjBzdWNjZXNzfGVufDF8fHx8MTc3NDM4NDU2NHww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Recognized for outstanding contribution to community development and education.',
-      content: 'Full news content here...'
-    },
-    {
-      id: 6,
-      title: 'Annual Community Gathering Held',
-      category: 'Events',
-      date: 'Oct 2024',
-      image: 'https://images.unsplash.com/photo-1758798468567-dae59f52d365?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMHByb2dyYW18ZW58MXx8fHwxNzc0Mzg0NTY0fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Community members, volunteers, and beneficiaries came together to celebrate our collective achievements.',
-      content: 'Full news content here...'
-    },
-    {
-      id: 7,
-      title: 'New Partnership Announcement',
-      category: 'Announcements',
-      date: 'Oct 2024',
-      image: 'https://images.unsplash.com/photo-1702351002798-6ccc7598494a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhbm5vdW5jZW1lbnQlMjBtZWdhcGhvbmUlMjBuZXdzJTIwdXBkYXRlfGVufDF8fHx8MTc3NDM4NDU2NXww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'We are excited to announce a new partnership to expand our educational programs.',
-      content: 'Full news content here...'
-    },
-    {
-      id: 8,
-      title: 'Education Support Program Reaches 500 Students',
-      category: 'Achievements',
-      date: 'Sep 2024',
-      image: 'https://images.unsplash.com/photo-1771765780945-c788a6ce4b33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBjbGFzc3Jvb20lMjBsZWFybmluZyUyMGNoaWxkcmVufGVufDF8fHx8MTc3NDM4NDU2NXww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Our education support program has successfully reached over 500 students across multiple schools.',
-      content: 'Full news content here...'
-    },
-    {
-      id: 9,
-      title: 'Digital Literacy Workshop for Rural Youth',
-      category: 'Workshops',
-      date: 'Sep 2024',
-      image: 'https://images.unsplash.com/photo-1764314359427-6e685ce5b719?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwdHJhaW5pbmclMjBjb21wdXRlciUyMHRlY2hub2xvZ3l8ZW58MXx8fHwxNzc0Mzg0NTY2fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Introducing digital skills and computer literacy to youth in rural areas.',
-      content: 'Full news content here...'
-    },
-    {
-      id: 10,
-      title: 'New Collaboration with Local Schools',
-      category: 'Announcements',
-      date: 'Aug 2024',
-      image: 'https://images.unsplash.com/photo-1565665681743-6ff01c5181e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYXJ0bmVyc2hpcCUyMGNvbGxhYm9yYXRpb24lMjB0ZWFtd29yayUyMGhhbmRzfGVufDF8fHx8MTc3NDM4NDU2Nnww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Partnering with local schools to bring more programs and resources to students.',
-      content: 'Full news content here...'
-    },
-    {
-      id: 11,
-      title: 'Environmental Awareness Session Completed',
-      category: 'Workshops',
-      date: 'Aug 2024',
-      image: 'https://images.unsplash.com/photo-1637552481611-1f36222fb188?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmVlJTIwcGxhbnRhdGlvbiUyMGVudmlyb25tZW50YWwlMjB2b2x1bnRlZXJzfGVufDF8fHx8MTc3NDM4NDU2M3ww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Students learned about sustainability and environmental conservation practices.',
-      content: 'Full news content here...'
-    },
-    {
-      id: 12,
-      title: 'Volunteer Recognition Event',
-      category: 'Events',
-      date: 'Jul 2024',
-      image: 'https://images.unsplash.com/photo-1773314963888-6ecec50555a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhY2hpZXZlbWVudCUyMGF3YXJkJTIwY2VsZWJyYXRpb24lMjBzdWNjZXNzfGVufDF8fHx8MTc3NDM4NDU2NHww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Celebrating our dedicated volunteers who make our programs possible.',
-      content: 'Full news content here...'
-    }
+    // {
+    //   id: 4,
+    //   title: 'Women Empowerment Initiative Expanded',
+    //   category: 'Announcements',
+    //   date: 'Nov 2024',
+    //   image: 'https://images.unsplash.com/photo-1759738099669-d64b0656f6cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGVtcG93ZXJtZW50JTIwc2tpbGxzJTIwaGFuZGljcmFmdHxlbnwxfHx8fDE3NzQzODQ1NjN8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    //   description: 'More women joined our bag-making program, creating new livelihood opportunities.',
+    //   content: 'Full news content here...'
+    // },
+    // {
+    //   id: 5,
+    //   title: 'Foundation Receives Community Excellence Award',
+    //   category: 'Achievements',
+    //   date: 'Nov 2024',
+    //   image: 'https://images.unsplash.com/photo-1773314963888-6ecec50555a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhY2hpZXZlbWVudCUyMGF3YXJkJTIwY2VsZWJyYXRpb24lMjBzdWNjZXNzfGVufDF8fHx8MTc3NDM4NDU2NHww&ixlib=rb-4.1.0&q=80&w=1080',
+    //   description: 'Recognized for outstanding contribution to community development and education.',
+    //   content: 'Full news content here...'
+    // },
+    // {
+    //   id: 6,
+    //   title: 'Annual Community Gathering Held',
+    //   category: 'Events',
+    //   date: 'Oct 2024',
+    //   image: 'https://images.unsplash.com/photo-1758798468567-dae59f52d365?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMHByb2dyYW18ZW58MXx8fHwxNzc0Mzg0NTY0fDA&ixlib=rb-4.1.0&q=80&w=1080',
+    //   description: 'Community members, volunteers, and beneficiaries came together to celebrate our collective achievements.',
+    //   content: 'Full news content here...'
+    // },
+    // {
+    //   id: 7,
+    //   title: 'New Partnership Announcement',
+    //   category: 'Announcements',
+    //   date: 'Oct 2024',
+    //   image: 'https://images.unsplash.com/photo-1702351002798-6ccc7598494a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhbm5vdW5jZW1lbnQlMjBtZWdhcGhvbmUlMjBuZXdzJTIwdXBkYXRlfGVufDF8fHx8MTc3NDM4NDU2NXww&ixlib=rb-4.1.0&q=80&w=1080',
+    //   description: 'We are excited to announce a new partnership to expand our educational programs.',
+    //   content: 'Full news content here...'
+    // },
+    // {
+    //   id: 8,
+    //   title: 'Education Support Program Reaches 500 Students',
+    //   category: 'Achievements',
+    //   date: 'Sep 2024',
+    //   image: 'https://images.unsplash.com/photo-1771765780945-c788a6ce4b33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBjbGFzc3Jvb20lMjBsZWFybmluZyUyMGNoaWxkcmVufGVufDF8fHx8MTc3NDM4NDU2NXww&ixlib=rb-4.1.0&q=80&w=1080',
+    //   description: 'Our education support program has successfully reached over 500 students across multiple schools.',
+    //   content: 'Full news content here...'
+    // },
+    // {
+    //   id: 9,
+    //   title: 'Digital Literacy Workshop for Rural Youth',
+    //   category: 'Workshops',
+    //   date: 'Sep 2024',
+    //   image: 'https://images.unsplash.com/photo-1764314359427-6e685ce5b719?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwdHJhaW5pbmclMjBjb21wdXRlciUyMHRlY2hub2xvZ3l8ZW58MXx8fHwxNzc0Mzg0NTY2fDA&ixlib=rb-4.1.0&q=80&w=1080',
+    //   description: 'Introducing digital skills and computer literacy to youth in rural areas.',
+    //   content: 'Full news content here...'
+    // },
+    // {
+    //   id: 10,
+    //   title: 'New Collaboration with Local Schools',
+    //   category: 'Announcements',
+    //   date: 'Aug 2024',
+    //   image: 'https://images.unsplash.com/photo-1565665681743-6ff01c5181e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYXJ0bmVyc2hpcCUyMGNvbGxhYm9yYXRpb24lMjB0ZWFtd29yayUyMGhhbmRzfGVufDF8fHx8MTc3NDM4NDU2Nnww&ixlib=rb-4.1.0&q=80&w=1080',
+    //   description: 'Partnering with local schools to bring more programs and resources to students.',
+    //   content: 'Full news content here...'
+    // },
+    // {
+    //   id: 11,
+    //   title: 'Environmental Awareness Session Completed',
+    //   category: 'Workshops',
+    //   date: 'Aug 2024',
+    //   image: 'https://images.unsplash.com/photo-1637552481611-1f36222fb188?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmVlJTIwcGxhbnRhdGlvbiUyMGVudmlyb25tZW50YWwlMjB2b2x1bnRlZXJzfGVufDF8fHx8MTc3NDM4NDU2M3ww&ixlib=rb-4.1.0&q=80&w=1080',
+    //   description: 'Students learned about sustainability and environmental conservation practices.',
+    //   content: 'Full news content here...'
+    // },
+    // {
+    //   id: 12,
+    //   title: 'Volunteer Recognition Event',
+    //   category: 'Events',
+    //   date: 'Jul 2024',
+    //   image: 'https://images.unsplash.com/photo-1773314963888-6ecec50555a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhY2hpZXZlbWVudCUyMGF3YXJkJTIwY2VsZWJyYXRpb24lMjBzdWNjZXNzfGVufDF8fHx8MTc3NDM4NDU2NHww&ixlib=rb-4.1.0&q=80&w=1080',
+    //   description: 'Celebrating our dedicated volunteers who make our programs possible.',
+    //   content: 'Full news content here...'
+    // }
   ];
 
   const filteredNews = useMemo(() => {
@@ -236,12 +237,12 @@ export default function News() {
                       {featuredNews.description}
                     </p>
                     <div className="flex items-center gap-3">
-                      <a
-                        href="#"
-                        className="inline-flex items-center gap-2 text-[#1E7A6E] dark:text-[#4FD1C5] font-medium hover:gap-3 transition-all duration-200"
-                      >
-                        Read More <ArrowRight size={16} />
-                      </a>
+                     <button
+                       onClick={() => setSelectedNews(featuredNews)}
+                       className="inline-flex items-center gap-2 text-sm text-[#1E7A6E] dark:text-[#4FD1C5] font-medium hover:gap-3 transition-all duration-200"
+                       >
+                        Read More <ArrowRight size={14} />
+                      </button>
                       <button className="p-2 rounded-lg hover:bg-[#F9FAFB] dark:hover:bg-[#0D1F1C] transition-colors">
                         <Share2 size={16} className="text-[#6B7280] dark:text-[#9CA3AF]" />
                       </button>
@@ -304,7 +305,7 @@ export default function News() {
                           {news.description}
                         </p>
                         <a
-                          href="#"
+                          onClick={() => setSelectedNews(news)}
                           className="inline-flex items-center gap-2 text-sm text-[#1E7A6E] dark:text-[#4FD1C5] font-medium hover:gap-3 transition-all duration-200"
                         >
                           Read More <ArrowRight size={14} />
@@ -393,6 +394,49 @@ export default function News() {
               </a>
             </div>
           </div>
+          {selectedNews && (
+  <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+    <div className="bg-white dark:bg-[#112F2B] max-w-2xl w-full rounded-xl overflow-hidden shadow-xl">
+      
+      {/* Image */}
+      <div className="h-56">
+        <ImageWithFallback
+          src={selectedNews.image}
+          alt={selectedNews.title}
+          className="w-full h-full object-cover"
+        />
+      </div>
+
+      {/* Content */}
+      <div className="p-6 space-y-3">
+        <p className="text-sm text-[#6B7280] dark:text-[#9CA3AF]">
+          {selectedNews.date}
+        </p>
+
+        <h2 className="text-xl font-semibold text-[#111827] dark:text-white">
+          {selectedNews.title}
+        </h2>
+
+        <p className="text-[#6B7280] dark:text-[#9CA3AF]">
+          {selectedNews.description}
+        </p>
+
+        {selectedNews.content && (
+          <p className="text-sm text-[#374151] dark:text-[#D1D5DB]">
+            {selectedNews.content}
+          </p>
+        )}
+
+        <button
+          onClick={() => setSelectedNews(null)}
+          className="mt-4 px-4 py-2 bg-[#1E7A6E] text-white rounded-lg"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+)}
 
         </div>
       </main>

@@ -15,16 +15,17 @@ export default function SkillDevelopment() {
   }, []);
 
   const problems = [
-    'Lack of practical skills',
-    'Limited exposure to creative fields',
-    'Few employment opportunities',
-    'Low confidence in communication'
+    'Limited access to practical, real-world skills',
+    'Lack of exposure to creative industries',
+    'Fewer employment opportunities',
+    'Low confidence in communication and expression'
   ];
 
   const vision = [
-    'Skill-based independence',
-    'Creative confidence',
-    'Career readiness'
+    'Build skill-based independence',
+    'Boost creative confidence',
+    'Prepare individuals for real careers',
+    'Bridge the gap between learning and opportunity'
   ];
 
   const approaches = [
@@ -81,10 +82,10 @@ export default function SkillDevelopment() {
   ];
 
   const impact = [
-    { icon: GraduationCap, label: 'Trained', value: '500+' },
-    { icon: Drama, label: 'Drama Sessions', value: '50+' },
-    { icon: Wrench, label: 'Workshops', value: '30+' },
-    { icon: MapPin, label: 'Communities', value: '10+' }
+    { icon: GraduationCap, label: 'Trained', value: '90+' },
+    { icon: Drama, label: 'Drama Sessions', value: '5+' },
+    { icon: Wrench, label: 'Workshops', value: '4+' },
+    { icon: MapPin, label: 'Communities', value: '2+' }
   ];
 
   const involvement = [
@@ -124,10 +125,10 @@ export default function SkillDevelopment() {
           <div className="grid md:grid-cols-5 gap-8 items-center">
             <div className="md:col-span-3">
               <h1 className="text-[42px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-4 font-['Poppins',sans-serif] leading-tight">
-                Building Skills for Real Opportunities
+                Build Skills. Unlock Real Opportunities.
               </h1>
               <p className="text-[16px] text-[#6B7280] dark:text-[#9CA3AF] mb-6 font-['Inter',sans-serif] leading-relaxed">
-                Empowering individuals through practical training and creative exposure, including collaboration with the drama sector under the Ministry of Culture.
+                Empowering individuals with practical, hands-on training and creative exposure. Collaborating with the cultural and creative sectors to prepare you for real-world success.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a 
@@ -147,7 +148,7 @@ export default function SkillDevelopment() {
             <div className="md:col-span-2">
               <div className="rounded-xl overflow-hidden">
                 <ImageWithFallback 
-                  src="https://images.unsplash.com/photo-1768796371633-ba921e535c48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxza2lsbCUyMHRyYWluaW5nJTIwd29ya3Nob3AlMjBsZWFybmluZ3xlbnwxfHx8fDE3NzQzNzMxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080"
+                  src="/images/IMG-20260215-WA0047.jpg"
                   alt="Skill Development"
                   className="w-full h-72 object-cover"
                 />
@@ -199,7 +200,7 @@ export default function SkillDevelopment() {
                 ))}
               </ul>
               <p className="text-[15px] text-[#111827] dark:text-[#E5E7EB] font-medium font-['Inter',sans-serif] border-l-4 border-[#EA580C] dark:border-[#F97316] pl-3">
-                Skills unlock real opportunities.
+                "We turn skills into real-world success."
               </p>
             </div>
           </div>

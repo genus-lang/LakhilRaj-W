@@ -6,83 +6,79 @@ export const teamTranslations = {
       heading: 'Team Lakhil Raj Welfare Foundation',
       subtext: 'The dedicated people behind our mission to empower communities through education.',
     },
-    
+
     // Team Section
     team: {
       sectionTitle: 'Our Team',
       subtitle: 'Meet the passionate individuals working every day to make education accessible to all.',
       members: [
         {
-          name: 'Rajesh Kumar',
-          role: 'Founder & Director',
+          name: 'Pushpa Rani',
+          role: 'Founder',
           type: 'leadership',
         },
         {
-          name: 'Priya Sharma',
-          role: 'Program Manager',
+          name: 'Naresh Gaur',
+          role: 'Founder',
+          type: 'leadership',
+        },
+        {
+          name: 'Ashneet Kaur',
+          role: 'PR Manager',
+          type: 'leadership',
+        },
+        {
+          name: 'Akshay',
+          role: 'Operations Manager & Data',
           type: 'staff',
         },
         {
-          name: 'Amit Patel',
-          role: 'Operations Lead',
-          type: 'staff',
+          name: ' Ayush ',
+          role: 'Tech Manager   ',
+          type: 'leadership',
         },
         {
-          name: 'Neha Singh',
-          role: 'Community Outreach Coordinator',
-          type: 'staff',
+          name: ' Meghra meena ',
+          role: 'Tech Manager & Graphic',
+          type: 'leadership',
         },
         {
-          name: 'Vikram Desai',
-          role: 'Education Specialist',
-          type: 'staff',
+          name: 'Sumit kumar',
+          role: 'director physiotherapist yoga',
+          type: 'leadership',
         },
-        {
-          name: 'Anjali Reddy',
-          role: 'Volunteer Coordinator',
-          type: 'volunteer',
-        },
-        {
-          name: 'Rahul Verma',
-          role: 'Senior Volunteer',
-          type: 'volunteer',
-        },
-        {
-          name: 'Meera Kapoor',
-          role: 'Teaching Volunteer',
-          type: 'volunteer',
-        },
+        
       ],
     },
-    
+
     // Advisory Board Section
     advisory: {
       sectionTitle: 'Advisory Board',
       subtitle: 'Experienced advisors guiding our strategic direction and ensuring impact.',
       members: [
         {
-          name: 'Dr. Sunita Rao',
+          name: 'Naresh Gaur',
           expertise: 'Education Policy',
-          experience: '25+ years',
+          experience: '3 years',
         },
         {
-          name: 'Prof. Anil Khanna',
+          name: 'Pushpa Rani',
           expertise: 'Rural Development',
-          experience: '30+ years',
+          experience: '3 years',
         },
-        {
-          name: 'Kavita Menon',
-          expertise: 'Nonprofit Management',
-          experience: '18+ years',
-        },
-        {
-          name: 'Ravi Malhotra',
-          expertise: 'Social Innovation',
-          experience: '22+ years',
-        },
+        // {
+        //   name: 'Kavita Menon',
+        //   expertise: 'Nonprofit Management',
+        //   experience: '18+ years',
+        // },
+        // {
+        //   name: 'Ravi Malhotra',
+        //   expertise: 'Social Innovation',
+        //   experience: '22+ years',
+        // },
       ],
     },
-    
+
     // Partners Section
     partners: {
       sectionTitle: 'Partners & Supporters',
@@ -94,7 +90,7 @@ export const teamTranslations = {
       },
     },
   },
-  
+
   hi: {
     hero: {
       eyebrow: 'हमारे लोगों से मिलें',
@@ -135,7 +131,7 @@ export const teamTranslations = {
       },
     },
   },
-  
+
   es: {
     hero: {
       eyebrow: 'Conoce a Nuestra Gente',
@@ -153,7 +149,7 @@ export const teamTranslations = {
         { name: 'Vikram Desai', role: 'Especialista en Educación', type: 'staff' },
         { name: 'Anjali Reddy', role: 'Coordinadora de Voluntarios', type: 'volunteer' },
         { name: 'Rahul Verma', role: 'Voluntario Senior', type: 'volunteer' },
-        { name: 'Meera Kapoor', role: 'Voluntaria de Enseñanza', type: 'volunteer' },
+
       ],
     },
     advisory: {
@@ -176,7 +172,7 @@ export const teamTranslations = {
       },
     },
   },
-  
+
   fr: {
     hero: {
       eyebrow: 'Rencontrez Notre Équipe',
@@ -194,7 +190,7 @@ export const teamTranslations = {
         { name: 'Vikram Desai', role: 'Spécialiste de l\'Éducation', type: 'staff' },
         { name: 'Anjali Reddy', role: 'Coordinatrice des Bénévoles', type: 'volunteer' },
         { name: 'Rahul Verma', role: 'Bénévole Senior', type: 'volunteer' },
-        { name: 'Meera Kapoor', role: 'Bénévole d\'Enseignement', type: 'volunteer' },
+
       ],
     },
     advisory: {
@@ -217,7 +213,7 @@ export const teamTranslations = {
       },
     },
   },
-  
+
   de: {
     hero: {
       eyebrow: 'Lernen Sie Unsere Menschen Kennen',
@@ -235,7 +231,7 @@ export const teamTranslations = {
         { name: 'Vikram Desai', role: 'Bildungsspezialist', type: 'staff' },
         { name: 'Anjali Reddy', role: 'Freiwilligenkoordinatorin', type: 'volunteer' },
         { name: 'Rahul Verma', role: 'Leitender Freiwilliger', type: 'volunteer' },
-        { name: 'Meera Kapoor', role: 'Lehrfreiwillige', type: 'volunteer' },
+
       ],
     },
     advisory: {
@@ -258,7 +254,7 @@ export const teamTranslations = {
       },
     },
   },
-  
+
   pt: {
     hero: {
       eyebrow: 'Conheça Nossa Equipe',
@@ -276,7 +272,7 @@ export const teamTranslations = {
         { name: 'Vikram Desai', role: 'Especialista em Educação', type: 'staff' },
         { name: 'Anjali Reddy', role: 'Coordenadora de Voluntários', type: 'volunteer' },
         { name: 'Rahul Verma', role: 'Voluntário Sênior', type: 'volunteer' },
-        { name: 'Meera Kapoor', role: 'Voluntária de Ensino', type: 'volunteer' },
+
       ],
     },
     advisory: {
@@ -299,7 +295,7 @@ export const teamTranslations = {
       },
     },
   },
-  
+
   zh: {
     hero: {
       eyebrow: '认识我们的团队',
@@ -317,7 +313,7 @@ export const teamTranslations = {
         { name: 'Vikram Desai', role: '教育专家', type: 'staff' },
         { name: 'Anjali Reddy', role: '志愿者协调员', type: 'volunteer' },
         { name: 'Rahul Verma', role: '高级志愿者', type: 'volunteer' },
-        { name: 'Meera Kapoor', role: '教学志愿者', type: 'volunteer' },
+
       ],
     },
     advisory: {
@@ -341,3 +337,4 @@ export const teamTranslations = {
     },
   },
 };
+

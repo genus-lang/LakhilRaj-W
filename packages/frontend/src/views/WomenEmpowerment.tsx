@@ -15,23 +15,23 @@ export default function WomenEmpowerment() {
   }, []);
 
   const problems = [
-    'Limited employment opportunities',
-    'Financial dependence',
-    'Lack of skill-based training',
-    'Restricted access to markets'
+    'Limited access to stable employment',
+    'Financial dependence on others',
+    'Lack of practical, income-generating skills',
+    'Barriers to reaching wider markets'
   ];
 
   const vision = [
-    'Financial independence for women',
-    'Skill-based self-reliance',
-    'Dignified employment opportunities'
+    'Financial independence for every woman',
+    'Skill-based, sustainable livelihoods',
+    'Dignified and consistent employment'
   ];
 
   const approach = [
-    '🧵 Training women in handmade bag production',
-    '🤝 Providing consistent work opportunities',
-    '📦 Supporting product distribution',
-    '💰 Ensuring fair earnings'
+    '🎓 Hands-on training in handmade bag production',
+    '💼 Reliable and consistent work opportunities',
+    '📦 Support in product distribution and market access',
+    '💰 Fair wages that respect effort and craftsmanship'
   ];
 
   const activities = [
@@ -39,7 +39,7 @@ export default function WomenEmpowerment() {
       icon: Users,
       title: 'Skill Training',
       description: 'Women are trained to create high-quality handmade bags.',
-      image: 'https://images.unsplash.com/photo-1637743408313-c9d5e869d9db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGVtcG93ZXJtZW50JTIwdHJhaW5pbmclMjBza2lsbHN8ZW58MXx8fHwxNzc0MzcyNDk3fDA&ixlib=rb-4.1.0&q=80&w=1080'
+      image: '/images/traning.jpeg'
     },
     {
       icon: Package,
@@ -51,7 +51,7 @@ export default function WomenEmpowerment() {
       icon: DollarSign,
       title: 'Employment',
       description: 'We provide earning opportunities through this work.',
-      image: 'https://images.unsplash.com/photo-1741176506057-84d2393218cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjB3b21lbiUyMGVudHJlcHJlbmV1ciUyMHdvcmtpbmd8ZW58MXx8fHwxNzc0MzcyNDk4fDA&ixlib=rb-4.1.0&q=80&w=1080'
+      image: '/images/Our program .png'
     },
     {
       icon: TrendingUp,
@@ -62,10 +62,10 @@ export default function WomenEmpowerment() {
   ];
 
   const impact = [
-    { icon: Users, label: 'Women Empowered', value: '350+' },
-    { icon: Package, label: 'Bags Produced', value: '15,000+' },
-    { icon: DollarSign, label: 'Income Generated', value: '₹25L+' },
-    { icon: MapPin, label: 'Communities Impacted', value: '18+' }
+    { icon: Users, label: 'Women Empowered', value: '20+' },
+    { icon: Package, label: 'Bags Produced', value: '100+' },
+    { icon: DollarSign, label: 'Income Generated', value: '₹1L+' },
+    { icon: MapPin, label: 'Communities Impacted', value: '2+' }
   ];
 
   const contributions = [
@@ -87,12 +87,12 @@ export default function WomenEmpowerment() {
   ];
 
   const galleryImages = [
-    'https://images.unsplash.com/photo-1635790073975-ac99496914e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGFydGlzYW4lMjBoYW5kbWFkZSUyMGNyYWZ0JTIwd29ya3xlbnwxfHx8fDE3NzQzNzI0OTZ8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    '/images/Our program .png',
     'https://images.unsplash.com/photo-1770782912846-1242845351da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGJhZ3MlMjB0ZXh0aWxlJTIwY3JhZnR8ZW58MXx8fHwxNzc0MzcyNDk3fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1637743408313-c9d5e869d9db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGVtcG93ZXJtZW50JTIwdHJhaW5pbmclMjBza2lsbHN8ZW58MXx8fHwxNzc0MzcyNDk3fDA&ixlib=rb-4.1.0&q=80&w=1080',
+    '/images/meet.jpg',
     'https://images.unsplash.com/photo-1684259498917-b0cde0133e14?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzZXdpbmclMjB3b3Jrc2hvcCUyMHdvbWVuJTIwZ3JvdXB8ZW58MXx8fHwxNzc0MzcyNDk3fDA&ixlib=rb-4.1.0&q=80&w=1080',
     'https://images.unsplash.com/photo-1741176506057-84d2393218cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjB3b21lbiUyMGVudHJlcHJlbmV1ciUyMHdvcmtpbmd8ZW58MXx8fHwxNzc0MzcyNDk4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1770364795029-20489cdf7b6f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kY3JhZnRlZCUyMGJhZ3MlMjBhY2Nlc3NvcmllcyUyMHByb2R1Y3RzfGVufDF8fHx8MTc3NDM3MjQ5OHww&ixlib=rb-4.1.0&q=80&w=1080'
+    '/images/mee.jpg'
   ];
 
   return (
@@ -103,10 +103,10 @@ export default function WomenEmpowerment() {
       <section className="pt-20 pb-16 px-4">
         <div className={`max-w-[800px] mx-auto text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <h1 className="text-[42px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-4 font-['Poppins',sans-serif] leading-tight">
-            Empowering Women Through Skill & Opportunity
+           Empowering Women. Transforming Futures.
           </h1>
           <p className="text-[16px] text-[#6B7280] dark:text-[#9CA3AF] mb-8 font-['Inter',sans-serif] leading-relaxed max-w-[600px] mx-auto">
-            We create sustainable livelihood opportunities for women by enabling them to craft handmade bags and become financially independent.
+          We don’t just teach skills — we create pathways to independence. By training women to craft high-quality handmade bags, we help them build sustainable incomes, confidence, and a better future for their families.
           </p>
           <a 
             href="/donate"

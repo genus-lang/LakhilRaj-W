@@ -1,10 +1,7 @@
-import ComingSoon from '../../../views/ComingSoon';
+import Awareness from '../../../views/awareness';
 
 export default function Page() {
   return (
-    <ComingSoon
-      title="Awareness Resources"
-      description="Educational materials on digital safety, health, environment, and social issues."
-    />
+    <Awareness />
   );
 }

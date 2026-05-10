@@ -153,7 +153,7 @@ export default function Blog() {
                       {featuredPost.description}
                     </p>
                     <a
-                      href="#"
+                      href={`/resources/blog/${featuredPost.id}`}
                       className="inline-flex items-center gap-2 text-[#1E7A6E] dark:text-[#4FD1C5] font-medium hover:gap-3 transition-all duration-200"
                     >
                       Read More <ArrowRight size={16} />
@@ -213,7 +213,7 @@ export default function Blog() {
                         {post.description}
                       </p>
                       <a
-                        href={`/resources/blog/${featuredPost?.id}`}
+                        href={`/resources/blog/${post.id}`}
                         className="inline-flex items-center gap-2 text-sm text-[#1E7A6E] dark:text-[#4FD1C5] font-medium hover:gap-3 transition-all duration-200"
                       >
                         Read More <ArrowRight size={14} />

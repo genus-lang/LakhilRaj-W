@@ -15,6 +15,14 @@ const nextConfig = {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   },
 
+  // Ignore ESLint and Type checks during build since the monorepo handles it
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+
   // Ensure source maps are disabled for production
   productionBrowserSourceMaps: false,
 

@@ -19,12 +19,12 @@ export default function AnnualReport() {
     {
       emoji: '🎓',
       name: 'Education Program',
-      stats: ['500+ students supported', 'English + digital literacy sessions', 'Conducted in rural areas']
+      stats: ['100+ students supported', 'English + digital literacy sessions', 'Conducted in rural, urban areas']
     },
     {
       emoji: '🎯',
       name: 'Career Guidance',
-      stats: ['300+ students guided', 'MCQ-based assessments conducted', 'Mentorship sessions organized']
+      stats: ['50+ students guided', 'Skill assessments conducted', 'Mentorship sessions organized']
     },
     {
       emoji: '👩‍💼',
@@ -39,7 +39,7 @@ export default function AnnualReport() {
     {
       emoji: '🩺',
       name: 'Health Program',
-      stats: ['10+ health camps', 'Hygiene awareness sessions', '400+ people reached']
+      stats: ['10+ health camps', 'Hygiene awareness sessions', '50+ people reached']
     },
     {
       emoji: '🌿',
@@ -49,22 +49,22 @@ export default function AnnualReport() {
     {
       emoji: '🌾',
       name: 'Rural Development',
-      stats: ['10 villages impacted', 'Multi-program implementation', 'Community engagement']
+      stats: ['20 villages impacted', 'Multi-program implementation', 'Community engagement']
     }
   ];
 
   const growthComparison = [
-    { metric: 'Students Reached', year2024: '600', year2025: '1200' },
-    { metric: 'Volunteers', year2024: '25', year2025: '60' },
-    { metric: 'Programs', year2024: '3', year2025: '7' },
-    { metric: 'Villages', year2024: '5', year2025: '12' }
+    { metric: 'Students Reached', year2024: '10', year2025: '50' },
+    { metric: 'Volunteers', year2024: '10', year2025: '100' },
+    { metric: 'Programs', year2024: '3', year2025: '10' },
+    { metric: 'Villages', year2024: '2', year2025: '20' }
   ];
 
   const financialData = [
-    { category: 'Donations Received', amount: '2,50,000' },
-    { category: 'Program Expenses', amount: '1,80,000' },
-    { category: 'Operational Costs', amount: '50,000' },
-    { category: 'Savings / Balance', amount: '20,000' }
+    { category: 'Donations Received', amount: '5000' },
+    { category: 'Program Expenses', amount: '50,000' },
+    { category: 'Operational Costs', amount: '40,000' },
+    { category: 'Savings / Balance', amount: '0' }
   ];
 
   const activityImages = [
@@ -98,7 +98,7 @@ export default function AnnualReport() {
   ];
 
   const futureRoadmap = [
-    'Expand to 20+ villages',
+    'Expand to 100+ villages',
     'Increase student reach to 2500+',
     'Strengthen women livelihood programs',
     'Launch digital platforms for guidance',
@@ -144,15 +144,15 @@ export default function AnnualReport() {
           {/* Quick Highlights - Top Strip */}
           <div className="mb-7 p-4 bg-[#F9FAFB] dark:bg-[#112F2B] rounded-xl border border-[#E5E7EB] dark:border-[#1F4D47]">
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-[#6B7280] dark:text-[#9CA3AF]">
-              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">🎓 1200+</span> Students Reached</span>
+              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">🎓 50+</span> Students Reached</span>
               <span className="hidden sm:inline">•</span>
-              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">🌍 12+</span> Villages Covered</span>
+              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">🌍 20+</span> Villages Covered</span>
               <span className="hidden sm:inline">•</span>
-              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">🤝 60+</span> Volunteers</span>
+              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">🤝 100+</span> Volunteers</span>
               <span className="hidden sm:inline">•</span>
-              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">📚 150+</span> Sessions Conducted</span>
+              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">📚 200+</span> Sessions Conducted</span>
               <span className="hidden sm:inline">•</span>
-              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">💳 ₹2.5L+</span> Funds Utilized</span>
+              <span><span className="font-semibold text-[#1E7A6E] dark:text-[#4FD1C5]">💳 ₹1L+</span> Expenses, Funds Utilized</span>
             </div>
           </div>
 

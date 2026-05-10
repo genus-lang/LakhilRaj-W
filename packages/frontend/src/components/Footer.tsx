@@ -148,6 +148,12 @@ export function Footer() {
               {t('footer.programs')}
             </h3>
             <nav className="space-y-2.5">
+              <a
+                href="/blood-donation"
+                className="block text-[13px] text-[#E5E7EB] hover:text-[#F4B400] hover:translate-x-1 transition-all duration-200 font-['Inter',sans-serif]"
+              >
+                Blood Donation
+              </a>
               
               <a
                 href="/programs/career-awareness"

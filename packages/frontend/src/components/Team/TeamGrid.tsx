@@ -15,13 +15,13 @@ interface TeamGridProps {
 }
 
 const teamImages = [
-  'https://images.unsplash.com/photo-1766999712946-53366b089e26?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600',
-  'https://images.unsplash.com/photo-1548597180-23cc88a9a6f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600',
-  'https://images.unsplash.com/photo-1649433658557-54cf58577c68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600',
-  'https://images.unsplash.com/photo-1544264796-acfb69e05b37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600',
-  'https://images.unsplash.com/photo-1649433658557-54cf58577c68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600',
-  'https://images.unsplash.com/photo-1548597180-23cc88a9a6f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600',
-  'https://images.unsplash.com/photo-1721676743809-7a2d672e5cdf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600',
+  '/images/pushpa-rani.jpeg',
+  '/images/naresh.jpeg',
+  '/images/assneet.jpeg',
+  '/images/Akshay.jpeg',
+  '/images/Ayush.jpeg',
+  '/images/Meghra meena.jpeg',
+  '/images/sumit kumar.jpeg',
   'https://images.unsplash.com/photo-1758599667718-684569efe224?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600',
 ];
 

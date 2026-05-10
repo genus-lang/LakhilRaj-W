@@ -17,7 +17,7 @@ export default function RegistrationPage() {
     registrationNo: t('registration.data.registrationNo'),
     year: t('registration.data.year'),
     address: t('registration.data.address'),
-    certificateUrl: '/documents/lakhilraj-ngo-registration-certificate.pdf',
+    certificateUrl: '/Certificate.pdf',
     labels: {
       ngoName: t('registration.labels.ngoName'),
       registrationNo: t('registration.labels.registrationNo'),

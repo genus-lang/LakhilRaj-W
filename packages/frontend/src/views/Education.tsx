@@ -73,10 +73,10 @@ export default function Education() {
   ];
 
   const impact = [
-    { icon: Users, label: 'Students Reached', value: '2,500+' },
-    { icon: MapPin, label: 'Villages Covered', value: '35+' },
-    { icon: Award, label: 'Volunteers Involved', value: '120+' },
-    { icon: School, label: 'Workshops Conducted', value: '180+' }
+    { icon: Users, label: 'Students Reached', value: '100+' },
+    { icon: MapPin, label: 'Villages Covered', value: '10+' },
+    { icon: Award, label: 'Volunteers Involved', value: '50+' },
+    { icon: School, label: 'Workshops Conducted', value: '20+' }
   ];
 
   const helpOptions = [
@@ -235,7 +235,7 @@ export default function Education() {
       <section className="py-8 px-4">
         <div className="max-w-[900px] mx-auto">
           <h2 className="text-[28px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-6 font-['Poppins',sans-serif]">
-            Programs Under Education
+            Programs Under Education or Future Insights
           </h2>
           <div className="space-y-5">
             {programs.map((program, index) => (

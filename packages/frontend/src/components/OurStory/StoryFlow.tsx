@@ -60,22 +60,22 @@ export function StoryFlow({ sectionTitle, problem, firstAction, growth, today }:
   const stories = [
     { 
       ...problem, 
-      image: 'https://images.unsplash.com/photo-1718199885029-6ba9e8b8cf79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+      image: '/images/photo3.jpeg',
       imagePosition: 'left'
     },
     { 
       ...firstAction, 
-      image: 'https://images.unsplash.com/photo-1551284580-4db008c0024a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+      image: '../../images/photo2.jpg',
       imagePosition: 'right'
     },
     { 
       ...growth, 
-      image: 'https://images.unsplash.com/photo-1762330463346-5c71fbfee5d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+      image: '../../images/Photo1.jpg',
       imagePosition: 'left'
     },
     { 
       ...today, 
-      image: 'https://images.unsplash.com/photo-1758270703329-71ad465663eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800',
+      image: '../../images/Photo4.jpeg',
       imagePosition: 'right'
     },
   ];

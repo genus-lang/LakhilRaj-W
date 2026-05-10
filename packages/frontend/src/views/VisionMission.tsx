@@ -14,16 +14,46 @@ import { visionMissionTranslations } from '../translations/visionMissionTranslat
 
 export default function VisionMission() {
   const { language } = useThemeLanguage();
-  const t = (key: string) => {
+  const getRaw = (key: string) => {
     const keys = key.split('.');
     let value: any = visionMissionTranslations[language as keyof typeof visionMissionTranslations];
     
     for (const k of keys) {
       value = value?.[k];
     }
-    
-    return value || key;
+
+    return value;
   };
+
+  const t = (key: string) => {
+    const value = getRaw(key);
+    return typeof value === 'string' ? value : key;
+  };
+
+  const visionPointsValue = getRaw('visionMission.vision.points');
+  const visionStatementValue = getRaw('visionMission.vision.statement');
+  const missionPointsValue = getRaw('visionMission.mission.points');
+  const alignmentPointsValue = getRaw('alignment.points');
+
+  const visionPoints = Array.isArray(visionPointsValue)
+    ? visionPointsValue
+    : typeof visionStatementValue === 'string'
+      ? [visionStatementValue]
+      : typeof visionPointsValue === 'string'
+        ? [visionPointsValue]
+        : [];
+
+  const missionPoints = Array.isArray(missionPointsValue)
+    ? missionPointsValue
+    : typeof missionPointsValue === 'string'
+      ? [missionPointsValue]
+      : [];
+
+  const alignmentPoints = Array.isArray(alignmentPointsValue)
+    ? alignmentPointsValue
+    : typeof alignmentPointsValue === 'string'
+      ? [alignmentPointsValue]
+      : [];
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#0B1F1D] transition-colors duration-200">
@@ -43,11 +73,11 @@ export default function VisionMission() {
         <VisionMissionSplit
           vision={{
             heading: t('visionMission.vision.heading'),
-            statement: t('visionMission.vision.statement'),
+            points: visionPoints,
           }}
           mission={{
             heading: t('visionMission.mission.heading'),
-            points: t('visionMission.mission.points'),
+            points: missionPoints,
           }}
         />
 
@@ -92,7 +122,7 @@ export default function VisionMission() {
         {/* 5. Alignment With Our Work */}
         <AlignmentWithWork
           sectionTitle={t('alignment.sectionTitle')}
-          points={t('alignment.points')}
+          points={alignmentPoints}
         />
 
         {/* 6. CTA Section */}

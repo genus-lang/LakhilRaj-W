@@ -30,6 +30,7 @@ interface Event {
   description: string;
   status: 'upcoming' | 'ongoing' | 'past';
   featured?: boolean;
+  pdf?: string;
 }
 
 export default function Events() {
@@ -46,111 +47,55 @@ export default function Events() {
     message: ''
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [showDetailsModal, setShowDetailsModal] = useState(false);
 
   const types = ['All', 'Workshops', 'Campaigns', 'Awareness', 'Training'];
 
   const events: Event[] = [
-    {
+    {/*
       id: 1,
       title: 'Career Guidance Workshop',
       date: 'March 15, 2025',
       location: 'Bhagalpur',
       type: 'Workshops',
-      image: 'https://images.unsplash.com/photo-1758273240360-76b908e7582a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYXJlZXIlMjBndWlkYW5jZSUyMG1lbnRvcnNoaXAlMjBjb3Vuc2VsaW5nfGVufDF8fHx8MTc3NDM4NDc5MXww&ixlib=rb-4.1.0&q=80&w=1080',
+      image:  ' ',
       description: 'Helping students explore career options and make informed decisions.',
       status: 'upcoming',
       featured: true
-    },
+    */},
     {
       id: 2,
-      title: 'Tree Plantation Drive',
-      date: 'April 5, 2025',
+      title: 'Food Distribution',
+      date: 'May 30, 2026',
       location: 'Village Area',
-      type: 'Campaigns',
-      image: 'https://images.unsplash.com/photo-1721457616561-701d25702874?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmVlJTIwcGxhbnRpbmclMjBjYW1wYWlnbiUyMHZvbHVudGVlcnMlMjBlbnZpcm9ubWVudHxlbnwxfHx8fDE3NzQzODQ4MDR8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Join us in creating a greener environment through collective action.',
+      type: '',
+      image: '/images/food.jpg',
+      description: 'Lakhil Raj Welfare Foundation organized a food distribution drive to ensure that no one sleeps hungry.',
       status: 'upcoming'
     },
+    
     {
       id: 3,
-      title: 'Health Awareness Camp',
-      date: 'Feb 20, 2025',
-      location: 'Rural Community',
-      type: 'Awareness',
-      image: 'https://images.unsplash.com/photo-1653508311259-692e4ddadaab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFsdGglMjBjYW1wJTIwbWVkaWNhbCUyMGF3YXJlbmVzcyUyMGNoZWNrdXB8ZW58MXx8fHwxNzc0Mzg0NzkwfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Spreading awareness about hygiene and preventive healthcare.',
-      status: 'ongoing'
+      title: ' Cloth Distribution',
+      date: 'June 11, 2026',
+      location: 'Village Area',
+      type: '',
+      image: '/images/cloth.jpg',
+      description: 'Clothes were distributed by the foundation to support those in need and provide comfort during difficult times.',
+      status: 'upcoming'
     },
     {
       id: 4,
-      title: 'Digital Literacy Training',
-      date: 'March 22, 2025',
-      location: 'Community Center',
-      type: 'Training',
-      image: 'https://images.unsplash.com/photo-1774292476423-c3ee7ea107b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwc2tpbGxzJTIwY29tcHV0ZXIlMjB0cmFpbmluZyUyMHRlY2hub2xvZ3l8ZW58MXx8fHwxNzc0Mzg0NzkyfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Building essential digital skills for the modern world.',
-      status: 'upcoming'
-    },
-    {
-      id: 5,
-      title: 'Women Empowerment Workshop',
-      date: 'April 12, 2025',
+      title: 'Blood Donation Camp',
+      date: 'February, 2026',
       location: 'Bhagalpur',
-      type: 'Workshops',
-      image: 'https://images.unsplash.com/photo-1637743408313-c9d5e869d9db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMHNraWxscyUyMHRyYWluaW5nJTIwZW1wb3dlcm1lbnQlMjB3b3Jrc2hvcHxlbnwxfHx8fDE3NzQzODQ3OTF8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Skill development and empowerment training for women.',
-      status: 'upcoming'
+      type: '',
+      image: '/images/1775275637316.png',
+      description: 'Lakhil Raj Welfare Foundation Organize a successful blood donation drive by emphasizing that one donation can save up to three lives, focusing on themes of community, altruism, and saving lives. Promote the event using catchy slogans like "Give Blood, Give Hope," and provide clear details on eligibility, preparation (hydration/healthy meal), and the quick, safe process',
+      status: 'past',
+      pdf: '/pdf/Lakhil_Raj_Blood_Donation_Report.pdf'
     },
-    {
-      id: 6,
-      title: 'Community Gathering',
-      date: 'March 30, 2025',
-      location: 'Village Square',
-      type: 'Awareness',
-      image: 'https://images.unsplash.com/photo-1769618096619-834a3f28b807?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMGNlbGVicmF0aW9ufGVufDF8fHx8MTc3NDMzOTk5Nnww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Bringing community members together for collective growth.',
-      status: 'upcoming'
-    },
-    {
-      id: 7,
-      title: 'Environmental Awareness Session',
-      date: 'April 18, 2025',
-      location: 'Schools',
-      type: 'Awareness',
-      image: 'https://images.unsplash.com/photo-1760992003940-575677a51d96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbnZpcm9ubWVudGFsJTIwYXdhcmVuZXNzJTIwc3VzdGFpbmFiaWxpdHklMjBncmVlbnxlbnwxfHx8fDE3NzQzODQ3OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Teaching students about sustainability and conservation.',
-      status: 'upcoming'
-    },
-    {
-      id: 8,
-      title: 'Volunteer Training Program',
-      date: 'March 8, 2025',
-      location: 'Foundation Office',
-      type: 'Training',
-      image: 'https://images.unsplash.com/photo-1760992003987-efc5259bcfbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2b2x1bnRlZXIlMjBjb21tdW5pdHklMjBzZXJ2aWNlJTIwaGVscGluZ3xlbnwxfHx8fDE3NzQzMzk5OTV8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Equipping volunteers with skills and knowledge to serve better.',
-      status: 'upcoming'
-    },
-    {
-      id: 9,
-      title: 'Education Workshop',
-      date: 'Jan 15, 2025',
-      location: 'Bhagalpur',
-      type: 'Workshops',
-      image: 'https://images.unsplash.com/photo-1719159381916-062fa9f435a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBhd2FyZW5lc3MlMjBzZXNzaW9uJTIwY2xhc3Nyb29tfGVufDF8fHx8MTc3NDM4NDc5MHww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Interactive learning session for students.',
-      status: 'past'
-    },
-    {
-      id: 10,
-      title: 'Skill Development Training',
-      date: 'Dec 20, 2024',
-      location: 'Community Hall',
-      type: 'Training',
-      image: 'https://images.unsplash.com/photo-1728933102332-a4f1a281a621?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMHNlbWluYXIlMjB0cmFpbmluZyUyMGV2ZW50JTIwcGVvcGxlfGVufDF8fHx8MTc3NDM4NDc4OXww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Hands-on training for skill development.',
-      status: 'past'
-    }
+    
   ];
 
   const filteredEvents = useMemo(() => {
@@ -187,6 +132,14 @@ export default function Events() {
     setShowRegistrationForm(true);
     setFormSubmitted(false);
   };
+  const handleViewDetails = (event: Event) => {
+  if (event.pdf) {
+    window.open(event.pdf, '_blank'); // opens PDF in new tab
+  } else {
+    setSelectedEvent(event);
+    setShowDetailsModal(true); // fallback if no PDF
+  }
+};
 
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -378,7 +331,13 @@ export default function Events() {
                           {event.description}
                         </p>
                         <button
-                          onClick={() => handleRegister(event)}
+                          onClick={() => {
+                            if (event.status === 'past') {
+                            handleViewDetails(event);
+                             } else {
+                              handleRegister(event);
+                              }
+                          }}
                           className={`w-full py-2.5 px-4 rounded-lg text-sm font-medium transition-all duration-200 ${
                             event.status === 'upcoming'
                               ? 'bg-[#1E7A6E] hover:bg-[#166558] text-white'
@@ -478,6 +437,17 @@ export default function Events() {
       </main>
 
       <Footer />
+      {/* View Details Modal */}
+       {selectedEvent?.pdf && (
+  <a
+    href={selectedEvent.pdf}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-block mt-4 px-4 py-2 bg-[#1E7A6E] text-white rounded-lg"
+  >
+    View PDF
+  </a>
+)}
 
       {/* Registration Form Modal */}
       {showRegistrationForm && (
@@ -574,11 +544,13 @@ export default function Events() {
                     Register
                   </button>
                 </form>
+                 
               </>
             )}
           </div>
         </div>
       )}
     </div>
+   
   );
 }

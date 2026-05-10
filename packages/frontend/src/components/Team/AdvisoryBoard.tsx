@@ -55,12 +55,12 @@ export function AdvisoryBoard({ sectionTitle, subtitle, members }: AdvisoryBoard
           </p>
         </div>
 
-        {/* Advisory Grid - Smaller Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1100px] mx-auto">
+        {/* Advisory Grid - Smaller Cards (Centered) */}
+        <div className="flex flex-wrap justify-center gap-6 max-w-[1100px] mx-auto">
           {members.map((member, index) => (
             <div
               key={index}
-              className={`group transition-all duration-700 ${
+              className={`group transition-all duration-700 w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}

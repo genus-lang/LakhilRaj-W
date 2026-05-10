@@ -48,11 +48,15 @@ export function RegistrationTable({ data, sectionTitle, subtitle }: Registration
 
   const handleDownload = () => {
     setDownloading(true);
-    // Simulate download
     setTimeout(() => {
       setDownloading(false);
-      // In a real implementation, this would trigger actual PDF download
-      window.open(data.certificateUrl, '_blank');
+      const link = document.createElement('a');
+      link.href = data.certificateUrl;
+      link.download = '';
+      link.target = '_blank';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }, 500);
   };
 

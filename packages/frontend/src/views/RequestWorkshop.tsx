@@ -142,9 +142,9 @@ export default function RequestWorkshop() {
   ];
 
   const impactStats = [
-    { emoji: '🎓', value: '1000+', label: 'Students' },
+    { emoji: '🎓', value: '200+', label: 'Students' },
     { emoji: '🏫', value: '30+', label: 'Institutions' },
-    { emoji: '📚', value: '100+', label: 'Workshops' }
+    { emoji: '📚', value: '10+', label: 'Workshops' }
   ];
 
   const workshopImages = [
@@ -157,13 +157,13 @@ export default function RequestWorkshop() {
   const testimonials = [
     {
       quote: 'Very informative session.',
-      description: 'Students found it helpful and engaging.',
-      author: 'School Teacher'
+      description: 'Even the managers teach the students, that\'s peak',
+      author: ''
     },
     {
-      quote: 'Great initiative.',
-      description: 'It helped students understand real opportunities.',
-      author: 'Institution'
+      quote: 'Startups need accelerations, and LAKHIL need to be on top of that',
+      description: 'Great Initiative to promote as stalls at Universities',
+      author: 'Adi, DU student'
     }
   ];
 
@@ -179,9 +179,9 @@ export default function RequestWorkshop() {
 
   const faqs = [
     { question: 'Is it free?', answer: 'It depends on collaboration. We work with institutions to make workshops accessible, and costs can be discussed based on requirements.' },
-    { question: 'Do you travel to locations?', answer: 'Yes, we travel to schools, colleges, and community centers across different locations to conduct workshops.' },
+    { question: 'Do you travel to locations?', answer: 'Yes, but it depends. We travel to schools, colleges, and community centers across different locations to conduct workshops.' },
     { question: 'Can we customize workshops?', answer: 'Yes, we can customize workshops based on your specific needs, audience, and objectives.' },
-    { question: 'Duration?', answer: 'Workshop duration is flexible, typically ranging from 2 hours to full-day sessions, depending on the topic and requirements.' }
+    { question: 'Duration?', answer: 'It depends. Workshop duration is flexible, typically ranging from 2 hours to full-day sessions, depending on the topic and requirements.' }
   ];
 
   return (
@@ -336,13 +336,13 @@ export default function RequestWorkshop() {
                   key={index}
                   className="border border-[#E5E7EB] dark:border-[#1F4D47] rounded-xl p-6 bg-[#F9FAFB] dark:bg-[#112F2B]"
                 >
-                  <p className="text-lg font-semibold text-[#111827] dark:text-white mb-2">
+                  <p className="text-base font-semibold text-[#111827] dark:text-white mb-2">
                     "{testimonial.quote}"
                   </p>
                   <p className="text-base text-[#6B7280] dark:text-[#9CA3AF] mb-3">
                     {testimonial.description}
                   </p>
-                  <p className="text-base text-[#6B7280] dark:text-[#9CA3AF] italic">
+                  <p className="text-sm text-[#6B7280] dark:text-[#9CA3AF] italic">
                     — {testimonial.author}
                   </p>
                 </div>

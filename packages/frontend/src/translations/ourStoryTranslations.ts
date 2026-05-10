@@ -10,17 +10,25 @@ export const ourStoryTranslations = {
     // Founder's Message
     foundersMessage: {
       sectionTitle: "Founder's Message",
-      founderName: 'Rajesh Kumar',
+      founderName1: 'Pushpa Rani',
+      founderName2: 'Naresh Gaur',
       founderTitle: 'Founder & Director',
-      message: `When I first witnessed the digital divide in rural communities, I knew something had to change. Children with immense potential were being left behind simply because they lacked access to quality education and digital literacy.
+      message: `Welcome to Lakhil Raj Welfare Foundation
 
-Lakhil Raj Welfare Foundation started as a weekend initiative with 15 children in a small village classroom. Today, we've reached thousands of students across multiple states. But the mission remains the same: to ensure every child, regardless of their background, has the opportunity to learn, grow, and dream.
+This organization was not built just as an idea - it was built from real struggles, real conversations, and a deep desire to create change where it truly matters. Every day, we see people, especially youth, full of potential but held back by lack of guidance, opportunities, and support. That is where our journey begins.
 
-Our journey hasn't been easy. We've faced challenges, made mistakes, and learned valuable lessons. But every time we see a child confidently using technology, making informed career choices, or simply smiling because they discovered something new—we're reminded why we started.
+I believe change is not created by waiting for the right moment, but by taking responsibility in the present. This foundation stands on one simple principle - if there is a problem in society, we will not ignore it, we will work on it.
 
-This work is possible because of our incredible volunteers, supportive communities, and donors who believe in our vision. Together, we're not just teaching children; we're building a future where education is truly accessible to all.
+We are not here just to talk about change, we are here to build it. Step by step. Person by person. Impact by impact.
 
-Thank you for believing in Lakhil Raj Welfare Foundation.`,
+There will be challenges, there will be limitations, but there will never be a lack of intent. Because when a group of determined people come together with a shared purpose, even the smallest effort can create a powerful transformation.
+
+This is more than an NGO - it is a movement of people who care, who act, and who refuse to give up.
+
+I invite you to be a part of this journey. Not as a spectator, but as a contributor. Because the future we want will only be created by the actions we take today.
+
+Let's rise, let's act, and let's make a difference - together.
+`,
     },
     
     // Our Story Flow
@@ -29,30 +37,30 @@ Thank you for believing in Lakhil Raj Welfare Foundation.`,
       problem: {
         title: 'The Problem We Saw',
         year: '2018',
-        description: 'In rural communities across India, we witnessed a growing digital divide. Children had smartphones but lacked guidance on using technology for learning. Schools struggled with limited resources, and career guidance was virtually non-existent.',
-        quote: '"Education without direction is like a journey without a map."',
-        quoteAuthor: 'Community Teacher',
+        description: 'In many local communities, especially in semi-urban and rural areas, we observed a common challenge — people had the willingness to grow but lacked the right guidance, opportunities, and support. Youth were often confused about career paths, and many individuals, especially women, struggled to find stable sources of income.Limited access to practical knowledge, skill development, and mentorship created a gap between potential and opportunity.',
+        quote: '"Change is not created by waiting for the right moment, but by taking responsibility in the present."',
+        quoteAuthor: 'Pushpa Rani',
       },
       firstAction: {
         title: 'Our First Action',
         year: '2019',
-        description: 'We started with 15 children in a single village, offering weekend digital literacy classes. Using borrowed laptops and a small classroom, we taught basics of computers, internet safety, and educational resources available online.',
-        quote: '"That first class changed everything. The kids were so eager to learn."',
-        quoteAuthor: 'Founding Volunteer',
+        description: 'We began with small, meaningful steps within the community. By organizing awareness sessions, guidance programs, and basic skill-based activities, we focused on helping individuals understand their potential and take the first step toward self-reliance.With limited resources but strong intent, efforts were made to support people through knowledge sharing, community discussions, and initial employment-oriented activities.',
+        quote: '"We are not here just to talk about change, we are here to build it."',
+        quoteAuthor: 'Naresh Gaur',
       },
       growth: {
         title: 'Growing Together',
         year: '2020-2023',
-        description: 'Word spread quickly. More volunteers joined, schools partnered with us, and our programs expanded to include career counseling, environmental awareness, and community workshops. We adapted during the pandemic, creating mobile learning units.',
-        quote: '"Lakhil Raj Welfare Foundation showed us that small actions create big change."',
-        quoteAuthor: 'Partner School Principal',
+        description: 'As trust grew within the community, more people started connecting with the foundation. Volunteers came forward, and collaborative efforts increased. Activities gradually expanded to include community awareness, support initiatives, and programs aimed at empowering individuals, especially women, to become more independent.The journey has been shaped by collective effort, consistency, and a shared belief in creating real impact.',
+        quote: '“If there is a problem in society, we will not ignore it — we will work on it.”',
+        quoteAuthor: 'Pushpa Rani',
       },
       today: {
         title: 'Where We Are Today',
         year: '2024-Present',
-        description: 'We now operate in 50+ communities across 5 states, with over 200 active volunteers. Our programs have reached 10,000+ students, and we continue to innovate with new initiatives in digital safety, environmental education, and skill development.',
-        quote: '"This is just the beginning of a much larger journey."',
-        quoteAuthor: 'Rajesh Kumar, Founder',
+        description: 'Today, the foundation continues to work at the grassroots level, focusing on creating opportunities, spreading awareness, and supporting individuals in building a better future. While challenges remain, the commitment to serve and grow stronger as a community has never changed.The focus remains on taking consistent steps toward empowerment, sustainability, and meaningful social change.',
+        quote: '"The future we want will only be created by the actions we take today."',
+        quoteAuthor: 'Naresh Gaur',
       },
     },
     
@@ -98,17 +106,26 @@ Thank you for believing in Lakhil Raj Welfare Foundation.`,
     // Founder's Message
     foundersMessage: {
       sectionTitle: 'संस्थापक का संदेश',
-      founderName: 'राजेश कुमार',
+      founderName1: 'पुष्पा रानी',
+      founderName2: 'नरेश गौर',
       founderTitle: 'संस्थापक और निदेशक',
-      message: `जब मैंने पहली बार ग्रामीण समुदायों में डिजिटल विभाजन देखा, तो मुझे पता था कि कुछ बदलना होगा। अपार संभावनाओं वाले बच्चों को केवल इसलिए पीछे छोड़ दिया जा रहा था क्योंकि उनके पास गुणवत्तापूर्ण शिक्षा और डिजिटल साक्षरता तक पहुंच नहीं थी।
+      message: `
+1,288
+लखिल राज वेलफेयर फाउंडेशन में आपका स्वागत है
 
-संभव एक छोटे से गांव की कक्षा में 15 बच्चों के साथ सप्ताहांत की पहल के रूप में शुरू हुआ। आज, हम कई राज्यों में हजारों छात्रों तक पहुंच चुके हैं। लेकिन मिशन वही रहता है: यह सुनिश्चित करना कि हर बच्चे को, उसकी पृष्ठभूमि की परवाह किए बिना, सीखने, बढ़ने और सपने देखने का अवसर मिले।
+यह संस्था सिर्फ़ एक विचार के तौर पर नहीं बनी थी - यह असल संघर्षों, असल बातचीत और बदलाव लाने की गहरी चाह से बनी थी, जहाँ इसकी सबसे ज़्यादा ज़रूरत है। हर दिन, हम ऐसे लोगों को देखते हैं - खासकर युवाओं को - जिनमें बहुत क्षमता होती है, लेकिन सही मार्गदर्शन, मौकों और सहारे की कमी के कारण वे पीछे रह जाते हैं। यहीं से हमारी यात्रा शुरू होती है।
 
-हमारी यात्रा आसान नहीं रही है। हमने चुनौतियों का सामना किया है, गलतियां की हैं, और मूल्यवान सबक सीखे हैं। लेकिन जब भी हम किसी बच्चे को आत्मविश्वास से प्रौद्योगिकी का उपयोग करते, सूचित करियर विकल्प बनाते, या बस मुस्कुराते हुए देखते हैं क्योंकि उन्होंने कुछ नया खोजा है—हमें याद आता है कि हमने क्यों शुरू किया।
+मेरा मानना ​​है कि बदलाव सही समय का इंतज़ार करने से नहीं आता, बल्कि आज के समय में ज़िम्मेदारी उठाने से आता है। यह फाउंडेशन एक सीधे-सादे सिद्धांत पर टिका है - अगर समाज में कोई समस्या है, तो हम उसे नज़रअंदाज़ नहीं करेंगे, बल्कि उस पर काम करेंगे।
 
-यह काम हमारे अविश्वसनीय स्वयंसेवकों, सहायक समुदायों और दाताओं के कारण संभव है जो हमारे दृष्टिकोण में विश्वास करते हैं। साथ में, हम सिर्फ बच्चों को नहीं पढ़ा रहे हैं; हम एक ऐसा भविष्य बना रहे हैं जहां शिक्षा वास्तव में सभी के लिए सुलभ हो।
+हम यहाँ सिर्फ़ बदलाव के बारे में बातें करने के लिए नहीं हैं, हम यहाँ बदलाव लाने के लिए हैं। एक-एक कदम करके। एक-एक इंसान के साथ। एक-एक असर के साथ।
 
-संभव में विश्वास करने के लिए धन्यवाद।`,
+चुनौतियाँ भी होंगी, सीमाएँ भी होंगी, लेकिन हमारे इरादों में कभी कोई कमी नहीं होगी। क्योंकि जब कुछ पक्के इरादे वाले लोग एक ही मकसद के साथ एक साथ आते हैं, तो उनकी छोटी सी कोशिश भी एक बहुत बड़ा बदलाव ला सकती है।
+
+यह सिर्फ़ एक NGO से कहीं बढ़कर है - यह उन लोगों का एक आंदोलन है जो परवाह करते हैं, जो काम करते हैं, और जो कभी हार नहीं मानते।
+
+मैं आपको इस यात्रा का हिस्सा बनने के लिए आमंत्रित करता हूँ। सिर्फ़ एक दर्शक के तौर पर नहीं, बल्कि एक योगदानकर्ता के तौर पर। क्योंकि जिस भविष्य की हम चाह रखते हैं, वह सिर्फ़ हमारे आज के कामों से ही बनेगा।
+
+आइए, हम आगे बढ़ें, काम करें, और मिलकर एक बदलाव लाएँ।`,
     },
     
     // Our Story Flow
@@ -183,17 +200,24 @@ Thank you for believing in Lakhil Raj Welfare Foundation.`,
     },
     foundersMessage: {
       sectionTitle: 'Mensaje del Fundador',
-      founderName: 'Rajesh Kumar',
+      founderName1: 'Pushpa Rani',
+      founderName2: 'Naresh Gaur',
       founderTitle: 'Fundador y Director',
-      message: `Cuando presencié por primera vez la brecha digital en las comunidades rurales, supe que algo tenía que cambiar. Niños con un potencial inmenso estaban siendo dejados atrás simplemente porque carecían de acceso a educación de calidad y alfabetización digital.
+      message: `Bienvenidos a la Lakhil Raj Welfare Foundation
 
-Lakhil Raj Welfare Foundation comenzó como una iniciativa de fin de semana con 15 niños en un pequeño salón de clases de un pueblo. Hoy, hemos llegado a miles de estudiantes en múltiples estados. Pero la misión sigue siendo la misma: garantizar que cada niño, independientemente de su origen, tenga la oportunidad de aprender, crecer y soñar.
+Esta organización no se fundó simplemente como una idea; nació de luchas reales, de conversaciones genuinas y de un profundo deseo de generar un cambio allí donde verdaderamente importa. Cada día vemos a personas —especialmente a jóvenes— rebosantes de potencial, pero frenadas por la falta de orientación, oportunidades y apoyo. Es ahí donde comienza nuestro camino.
 
-Nuestro viaje no ha sido fácil. Hemos enfrentado desafíos, cometido errores y aprendido lecciones valiosas. Pero cada vez que vemos a un niño usar la tecnología con confianza, tomar decisiones de carrera informadas o simplemente sonreír porque descubrió algo nuevo, recordamos por qué empezamos.
+Creo que el cambio no se gesta esperando el momento oportuno, sino asumiendo la responsabilidad en el presente. Esta fundación se sustenta en un principio sencillo: si existe un problema en la sociedad, no lo ignoraremos; trabajaremos para resolverlo.
 
-Este trabajo es posible gracias a nuestros increíbles voluntarios, comunidades solidarias y donantes que creen en nuestra visión. Juntos, no solo estamos enseñando a los niños; estamos construyendo un futuro donde la educación sea verdaderamente accesible para todos.
+No estamos aquí solo para hablar sobre el cambio; estamos aquí para construirlo. Paso a paso. Persona a persona. Impacto a impacto.
 
-Gracias por creer en Lakhil Raj Welfare Foundation.`,
+Habrá desafíos, habrá limitaciones, pero nunca faltará la determinación. Porque cuando un grupo de personas decididas se une en torno a un propósito común, incluso el esfuerzo más pequeño puede generar una transformación poderosa.
+
+Esto es más que una ONG: es un movimiento de personas a las que les importa, que actúan y que se niegan a rendirse.
+
+Te invito a formar parte de este viaje. No como espectador, sino como colaborador. Porque el futuro que anhelamos solo se construirá a partir de las acciones que emprendamos hoy.
+
+Levantémonos, actuemos y marquemos la diferencia... juntos.`,
     },
     storyFlow: {
       sectionTitle: 'Cómo Comenzó Todo',
@@ -264,17 +288,24 @@ Gracias por creer en Lakhil Raj Welfare Foundation.`,
     },
     foundersMessage: {
       sectionTitle: 'Message du Fondateur',
-      founderName: 'Rajesh Kumar',
+      founderName1: 'Pushpa Rani',
+      founderName2: 'Naresh Gaur',
       founderTitle: 'Fondateur et Directeur',
-      message: `Lorsque j'ai été témoin pour la première fois de la fracture numérique dans les communautés rurales, j'ai su que quelque chose devait changer. Des enfants au potentiel immense étaient laissés pour compte simplement parce qu'ils n'avaient pas accès à une éducation de qualité et à l'alphabétisation numérique.
+      message: `Bienvenue à la Lakhil Raj Welfare Foundation
 
-Lakhil Raj Welfare Foundation a commencé comme une initiative de week-end avec 15 enfants dans une petite salle de classe de village. Aujourd'hui, nous avons atteint des milliers d'étudiants dans plusieurs États. Mais la mission reste la même : garantir que chaque enfant, quel que soit son origine, ait l'opportunité d'apprendre, de grandir et de rêver.
+Cette organisation n'est pas née d'une simple idée ; elle a été bâtie à partir de luttes réelles, de conversations authentiques et d'un désir profond de susciter le changement là où il compte vraiment. Chaque jour, nous voyons des personnes — et tout particulièrement des jeunes — débordantes de potentiel, mais freinées par le manque d'orientation, d'opportunités et de soutien. C'est là que commence notre aventure.
 
-Notre parcours n'a pas été facile. Nous avons été confrontés à des défis, nous avons fait des erreurs et nous avons appris des leçons précieuses. Mais chaque fois que nous voyons un enfant utiliser la technologie en toute confiance, faire des choix de carrière éclairés ou simplement sourire parce qu'il a découvert quelque chose de nouveau, nous nous rappelons pourquoi nous avons commencé.
+Je suis convaincu que le changement ne s'opère pas en attendant le moment idéal, mais en prenant ses responsabilités dans le présent. Cette fondation repose sur un principe simple : s'il existe un problème au sein de la société, nous ne l'ignorerons pas ; nous nous attèlerons à le résoudre.
 
-Ce travail est possible grâce à nos incroyables bénévoles, aux communautés solidaires et aux donateurs qui croient en notre vision. Ensemble, nous n'enseignons pas seulement aux enfants ; nous construisons un avenir où l'éducation est vraiment accessible à tous.
+Nous ne sommes pas là pour nous contenter de parler de changement, nous sommes là pour le bâtir. Pas à pas. Personne après personne. Impact après impact.
 
-Merci de croire en Lakhil Raj Welfare Foundation.`,
+Il y aura des défis, il y aura des contraintes, mais jamais il ne manquera de détermination. Car lorsque des personnes résolues s'unissent autour d'un objectif commun, même le plus modeste des efforts peut engendrer une transformation puissante.
+
+Ceci est bien plus qu'une simple ONG : c'est un mouvement de personnes qui se soucient d'autrui, qui agissent et qui refusent de baisser les bras.
+
+Je vous invite à prendre part à cette aventure. Non pas en tant que spectateur, mais en tant qu'acteur. Car l'avenir que nous désirons ne verra le jour que grâce aux actions que nous entreprenons aujourd'hui.
+
+Levons-nous, agissons et faisons la différence — ensemble.`,
     },
     storyFlow: {
       sectionTitle: 'Comment Tout a Commencé',
@@ -345,17 +376,24 @@ Merci de croire en Lakhil Raj Welfare Foundation.`,
     },
     foundersMessage: {
       sectionTitle: 'Botschaft des Gründers',
-      founderName: 'Rajesh Kumar',
+      founderName1: 'Pushpa Rani',
+      founderName2: 'Naresh Gaur',
       founderTitle: 'Gründer und Direktor',
-      message: `Als ich zum ersten Mal die digitale Kluft in ländlichen Gemeinden erlebte, wusste ich, dass sich etwas ändern musste. Kinder mit immensem Potenzial wurden zurückgelassen, einfach weil ihnen der Zugang zu qualitativ hochwertiger Bildung und digitaler Kompetenz fehlte.
+      message: `Willkommen bei der Lakhil Raj Welfare Foundation
 
-Lakhil Raj Welfare Foundation begann als Wochenendinitiative mit 15 Kindern in einem kleinen Dorfklassenzimmer. Heute haben wir Tausende von Schülern in mehreren Bundesstaaten erreicht. Aber die Mission bleibt dieselbe: sicherzustellen, dass jedes Kind, unabhängig von seinem Hintergrund, die Möglichkeit hat zu lernen, zu wachsen und zu träumen.
+Diese Organisation entstand nicht bloß als Idee – sie erwuchs aus echten Herausforderungen, aus wirklichen Gesprächen und aus dem tiefen Wunsch, dort Wandel zu schaffen, wo er wirklich zählt. Tag für Tag begegnen wir Menschen – insbesondere jungen Menschen –, die voller Potenzial stecken, jedoch durch mangelnde Orientierung, fehlende Chancen und unzureichende Unterstützung ausgebremst werden. Genau hier beginnt unsere Reise.
 
-Unsere Reise war nicht einfach. Wir haben Herausforderungen gemeistert, Fehler gemacht und wertvolle Lektionen gelernt. Aber jedes Mal, wenn wir sehen, wie ein Kind selbstbewusst Technologie nutzt, informierte Karriereentscheidungen trifft oder einfach lächelt, weil es etwas Neues entdeckt hat—erinnern wir uns daran, warum wir angefangen haben.
+Ich bin davon überzeugt: Wandel entsteht nicht dadurch, dass man auf den richtigen Augenblick wartet, sondern indem man im Hier und Jetzt Verantwortung übernimmt. Diese Stiftung fußt auf einem einfachen Grundsatz: Wenn es in der Gesellschaft ein Problem gibt, werden wir es nicht ignorieren – wir werden daran arbeiten.
 
-Diese Arbeit ist möglich dank unserer unglaublichen Freiwilligen, unterstützenden Gemeinschaften und Spender, die an unsere Vision glauben. Zusammen unterrichten wir nicht nur Kinder; wir bauen eine Zukunft auf, in der Bildung wirklich für alle zugänglich ist.
+Wir sind nicht hier, um bloß über Wandel zu reden; wir sind hier, um ihn zu gestalten. Schritt für Schritt. Mensch für Mensch. Wirkung um Wirkung.
 
-Vielen Dank, dass Sie an Lakhil Raj Welfare Foundation glauben.`,
+Es wird Herausforderungen geben, es wird Grenzen geben – doch niemals wird es uns an Entschlossenheit fehlen. Denn wenn eine Gruppe entschlossener Menschen mit einem gemeinsamen Ziel zusammenfindet, kann selbst die kleinste Anstrengung eine tiefgreifende Veränderung bewirken.
+
+Dies ist mehr als nur eine NGO – es ist eine Bewegung von Menschen, denen etwas am Herzen liegt, die handeln und die sich weigern aufzugeben.
+
+Ich lade Sie ein, Teil dieser Reise zu werden. Nicht als bloßer Zuschauer, sondern als aktiver Mitgestalter. Denn die Zukunft, die wir uns wünschen, entsteht einzig durch die Taten, die wir heute vollbringen.
+
+Lassen Sie uns aufstehen, lassen Sie uns handeln und lassen Sie uns etwas bewegen – gemeinsam.`,
     },
     storyFlow: {
       sectionTitle: 'Wie Alles Begann',
@@ -426,17 +464,24 @@ Vielen Dank, dass Sie an Lakhil Raj Welfare Foundation glauben.`,
     },
     foundersMessage: {
       sectionTitle: 'Mensagem do Fundador',
-      founderName: 'Rajesh Kumar',
+      founderName1: 'Pushpa Rani',
+      founderName2: 'Naresh Gaur',
       founderTitle: 'Fundador e Diretor',
-      message: `Quando testemunhei pela primeira vez a divisão digital em comunidades rurais, soube que algo tinha que mudar. Crianças com imenso potencial estavam sendo deixadas para trás simplesmente porque não tinham acesso a educação de qualidade e alfabetização digital.
+      message: `Bem-vindos à Fundação de Bem-Estar Lakhil Raj
 
-Lakhil Raj Welfare Foundation começou como uma iniciativa de fim de semana com 15 crianças em uma pequena sala de aula de aldeia. Hoje, alcançamos milhares de estudantes em vários estados. Mas a missão permanece a mesma: garantir que cada criança, independentemente de sua origem, tenha a oportunidade de aprender, crescer e sonhar.
+Esta organização não nasceu apenas de uma ideia – foi construída a partir de lutas reais, conversas reais e um profundo desejo de gerar mudanças onde elas realmente importam. Diariamente, vemos pessoas, sobretudo jovens, cheias de potencial, mas impedidas de o alcançar pela falta de orientação, oportunidades e apoio. É aí que começa a nossa viagem.
 
-Nossa jornada não foi fácil. Enfrentamos desafios, cometemos erros e aprendemos lições valiosas. Mas toda vez que vemos uma criança usando tecnologia com confiança, tomando decisões de carreira informadas ou simplesmente sorrindo porque descobriu algo novo—somos lembrados de por que começamos.
+Acredito que a mudança não acontece à espera do momento certo, mas sim assumindo a responsabilidade no presente. Esta fundação assenta num princípio simples: se existe um problema na sociedade, não o ignoraremos, trabalharemos para o resolver.
 
-Este trabalho é possível graças aos nossos incríveis voluntários, comunidades solidárias e doadores que acreditam em nossa visão. Juntos, não estamos apenas ensinando crianças; estamos construindo um futuro onde a educação seja verdadeiramente acessível a todos.
+Não estamos aqui apenas para falar de mudança, estamos aqui para a construir. Passo a passo. Pessoa a pessoa. Impacto por impacto.
 
-Obrigado por acreditar em Lakhil Raj Welfare Foundation.`,
+Haverá desafios, haverá limitações, mas nunca faltará intenção. Porque quando um grupo de pessoas determinadas se une com um propósito comum, até o mais pequeno esforço pode gerar uma transformação poderosa.
+
+Isto é mais do que uma ONG – é um movimento de pessoas que se preocupam, que agem e que se recusam a desistir.
+
+Convido-o a fazer parte desta viagem. Não como espectador, mas como participante. Porque o futuro que desejamos só será construído pelas ações que tomarmos hoje.
+
+Vamos levantar-nos, vamos agir e vamos fazer a diferença — juntos.`,
     },
     storyFlow: {
       sectionTitle: 'Como Tudo Começou',
@@ -507,17 +552,24 @@ Obrigado por acreditar em Lakhil Raj Welfare Foundation.`,
     },
     foundersMessage: {
       sectionTitle: '创始人寄语',
-      founderName: 'Rajesh Kumar',
+      founderName1: '普什帕·拉妮',
+      founderName2: '纳雷什·高尔',
       founderTitle: '创始人兼总监',
-      message: `当我第一次目睹农村社区的数字鸿沟时，我知道必须有所改变。有着巨大潜力的孩子们被抛在后面，仅仅因为他们缺乏优质教育和数字素养的机会。
+      message: `欢迎来到 Lakhil Raj 福利基金会
 
-Lakhil Raj Welfare Foundation最初是一个周末项目，在一个小村庄教室里有15名儿童。今天，我们已经覆盖了多个州的数千名学生。但使命保持不变：确保每个孩子，无论其背景如何，都有机会学习、成长和梦想。
+本机构的创立绝非仅仅源于一个抽象的构想，而是脱胎于切实的奋斗、真诚的对话，以及一种深切的渴望——即在真正关键的领域创造变革。每一天，我们都能看到许多人（尤其是年轻人）虽潜能无限，却因缺乏指引、机遇与支持而步履维艰。这，正是我们征程的起点。
 
-我们的旅程并不容易。我们面临挑战，犯了错误，并学到了宝贵的教训。但每次我们看到一个孩子自信地使用技术、做出明智的职业选择，或者仅仅因为发现了新东西而微笑时——我们都会想起我们为什么开始。
+我坚信，变革并非源于对“天时地利”的被动守候，而是源于对当下的主动担当。本基金会立足于一条朴素的原则：若社会中存在亟待解决的问题，我们绝不视而不见，而是会挺身而出，着手解决。
 
-这项工作之所以可能，是因为我们出色的志愿者、支持性社区和相信我们愿景的捐赠者。我们不仅在教孩子们；我们正在建设一个教育真正对所有人开放的未来。
+我们汇聚于此，绝非为了空谈变革，而是为了亲手缔造变革——一步一个脚印，凝聚每一个个体的力量，创造每一份切实的社会影响。
 
-感谢您相信Lakhil Raj Welfare Foundation。`,
+前行的路上或许充满挑战与局限，但我们矢志不渝的初心绝不会有丝毫动摇。因为，当一群意志坚定的同道者为着共同的目标携手前行时，哪怕是微不足道的努力，也能汇聚成撼动人心的巨大变革。
+
+这不仅仅是一家非政府组织（NGO），更是一场由一群充满关怀、勇于行动且永不言弃的人们所共同发起的社会运动。
+
+我诚挚地邀请您加入这场征程。请不要仅仅作为一名旁观者，而要成为一名积极的参与者与贡献者。因为，我们所憧憬的美好未来，唯有通过我们今日的实际行动方能得以铸就。
+
+让我们一同奋起，一同行动，一同创造非凡的改变！`,
     },
     storyFlow: {
       sectionTitle: '一切如何开始',

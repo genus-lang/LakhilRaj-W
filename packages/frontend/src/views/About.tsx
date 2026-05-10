@@ -96,7 +96,7 @@ export default function About() {
           points={t('different.points')}
         />
 
-        {/* 7. Team & Community Snapshot */}
+        {/* 7. Team and Community Snapshot */}
         <TeamSnapshot
           sectionTitle={t('team.sectionTitle')}
           roles={t('team.roles')}

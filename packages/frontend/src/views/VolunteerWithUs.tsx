@@ -132,12 +132,12 @@ export default function VolunteerWithUs() {
     {
       quote: 'A meaningful experience.',
       description: 'Working here helped me grow and contribute.',
-      author: 'Volunteer'
+      author: 'Aaditya, Volunteer'
     },
     {
-      quote: 'I learned more than I expected.',
-      description: 'Great exposure and teamwork.',
-      author: 'Student Volunteer'
+      quote: 'Teamwork and bonding',
+      description: 'From root level, I helped my community.',
+      author: 'Anonymous, Volunteer'
     }
   ];
 

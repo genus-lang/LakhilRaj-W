@@ -1,5 +1,3 @@
-'use client';
-
 import { Menu, X, ChevronDown, LogIn, User } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { Logo } from './Logo';
@@ -56,11 +54,10 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-[100] h-[72px] backdrop-blur transition-all duration-300 ${
-        scrolled
+      className={`sticky top-0 z-[100] h-[72px] backdrop-blur transition-all duration-300 ${scrolled
           ? 'bg-white/98 dark:bg-[#0B1F1D]/98 shadow-md'
           : 'bg-white/96 dark:bg-[#0B1F1D]/96 border-b border-[#E5E7EB] dark:border-[#1F4D47]'
-      }`}
+        }`}
     >
       <div className="max-w-[1440px] mx-auto px-[32px] h-full flex items-center justify-between py-[0px]">
         {/* Logo with NGO Name */}
@@ -87,7 +84,11 @@ export function Header() {
           </a>
 
           {/* About Us - Dropdown with Groups */}
-          <div className="relative">
+          <div
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('about')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
             <button
               onClick={() => handleDropdownClick('about')}
               className="flex items-center gap-1 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-all duration-200"
@@ -100,7 +101,7 @@ export function Header() {
             </button>
 
             {activeDropdown === 'about' && (
-              <div className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] py-3 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] py-3 animate-in fade-in slide-in-from-top-2 duration-200 before:absolute before:content-[''] before:-top-4 before:left-0 before:w-full before:h-6 before:bg-transparent">
                 {/* Who We Are Group */}
                 <div className="px-3 py-1">
                   <p className="text-[11px] font-semibold text-[#9CA3AF] dark:text-[#6B7280] uppercase tracking-wider mb-1">
@@ -111,7 +112,7 @@ export function Header() {
                   href="/about"
                   className="block px-4 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
                 >
-                  {t('About LAKHIL RAJ WELFARE FOUNDATION')}
+                  {t('About LAKHIL RAJ ')}
                 </a>
                 <a
                   href="/mission-vision"
@@ -119,12 +120,12 @@ export function Header() {
                 >
                   {t('Vision Mission')}
                 </a>
-                <a
+                {/* <a
                   href="/founder-message"
                   className="block px-4 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
                 >
                   {t("Founder's Message")}
-                </a>
+                </a> */}
                 <a
                   href="/our-story"
                   className="block px-4 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
@@ -132,7 +133,7 @@ export function Header() {
                   {t('Our Story')}
                 </a>
                 <a
-                  href="/our-story#values"
+                  href="/our-story#our-values"
                   className="block px-4 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
                 >
                   {t('Our Values')}
@@ -150,14 +151,14 @@ export function Header() {
                   href="/team"
                   className="block px-4 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
                 >
-                  {t('Team LAKHIL RAJ WELFARE FOUNDATION')}
+                  {t('Team LAKHIL RAJ')}
                 </a>
-                <a
+                {/* <a
                   href="/team#advisory"
                   className="block px-4 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
                 >
                   {t('Advisory Board')}
-                </a>
+                </a> */}
 
                 <div className="border-t border-[#E5E7EB] dark:border-[#1F4D47] my-2"></div>
 
@@ -184,7 +185,11 @@ export function Header() {
           </div>
 
           {/* Programs - 2 Column Mega Menu */}
-          <div className="relative">
+          <div
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('programs')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
             <button
               onClick={() => handleDropdownClick('programs')}
               className="flex items-center gap-1 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-all duration-200"
@@ -197,7 +202,7 @@ export function Header() {
             </button>
 
             {activeDropdown === 'programs' && (
-              <div className="absolute top-full left-0 mt-2 w-[540px] bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] p-4 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute top-full left-0 mt-2 w-[540px] bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] p-4 animate-in fade-in slide-in-from-top-2 duration-200 before:absolute before:content-[''] before:-top-4 before:left-0 before:w-full before:h-6 before:bg-transparent">
                 <div className="grid grid-cols-2 gap-x-4">
                   {/* Column 1 */}
                   <div>
@@ -214,24 +219,24 @@ export function Header() {
                     >
                       📚 {t('Education')}
                     </a>
-                    <a
+                    {/* <a
                       href="/programs/digital-education"
                       className="block px-3 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] rounded transition-colors"
                     >
                       💻 {t('Digital Education')}
-                    </a>
+                    </a> */}
                     <a
                       href="/career-guidance"
                       className="block px-3 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] rounded transition-colors"
                     >
                       🎯 {t('Career Guidance ')}
                     </a>
-                    <a
+                    {/* <a
                       href="/programs/cyber-safety"
                       className="block px-3 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] rounded transition-colors"
                     >
                       🔐 {t('Cyber Safety')}
-                    </a>
+                    </a> */}
                     <a
                       href="/environmental"
                       className="block px-3 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] rounded transition-colors"
@@ -275,7 +280,11 @@ export function Header() {
           </div>
 
           {/* Impact - Dropdown */}
-          <div className="relative">
+          <div
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('impact')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
             <button
               onClick={() => handleDropdownClick('impact')}
               className="flex items-center gap-1 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-all duration-200"
@@ -288,7 +297,7 @@ export function Header() {
             </button>
 
             {activeDropdown === 'impact' && (
-              <div className="absolute top-full left-0 mt-2 w-56 bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] py-3 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute top-full left-0 mt-2 w-56 bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] py-3 animate-in fade-in slide-in-from-top-2 duration-200 before:absolute before:content-[''] before:-top-4 before:left-0 before:w-full before:h-6 before:bg-transparent">
                 <a
                   href="/impact-overview"
                   className="block px-4 py-2.5 text-[13px] font-semibold text-[#1E7A6E] dark:text-[#4FD1C5] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] transition-colors"
@@ -350,7 +359,11 @@ export function Header() {
           </div>
 
           {/* Get Involved - 2 Column Mega Menu */}
-          <div className="relative">
+          <div
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('involved')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
             <button
               onClick={() => handleDropdownClick('involved')}
               className="flex items-center gap-1 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-all duration-200 font-bold font-normal"
@@ -363,7 +376,7 @@ export function Header() {
             </button>
 
             {activeDropdown === 'involved' && (
-              <div className="absolute top-full left-0 mt-2 w-[500px] bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] p-4 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute top-full left-0 mt-2 w-[500px] bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] p-4 animate-in fade-in slide-in-from-top-2 duration-200 before:absolute before:content-[''] before:-top-4 before:left-0 before:w-full before:h-6 before:bg-transparent">
                 <div className="grid grid-cols-2 gap-x-4">
                   {/* Column 1 */}
                   <div>
@@ -429,7 +442,11 @@ export function Header() {
           </div>
 
           {/* Resources - 2 Column Mega Menu with Groups */}
-          <div className="relative">
+          <div
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('resources')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
             <button
               onClick={() => handleDropdownClick('resources')}
               className="flex items-center gap-1 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-all duration-200"
@@ -442,7 +459,7 @@ export function Header() {
             </button>
 
             {activeDropdown === 'resources' && (
-              <div className="absolute top-full left-0 mt-2 w-[520px] bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] p-4 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute top-full left-0 mt-2 w-[520px] bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] p-4 animate-in fade-in slide-in-from-top-2 duration-200 before:absolute before:content-[''] before:-top-4 before:left-0 before:w-full before:h-6 before:bg-transparent">
                 <div className="grid grid-cols-2 gap-x-4">
                   {/* Column 1 - Learning Resources */}
                   <div>
@@ -527,7 +544,11 @@ export function Header() {
           </div>
 
           {/* Contact - Dropdown */}
-          <div className="relative">
+          <div
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('contact')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
             <button
               onClick={() => handleDropdownClick('contact')}
               className="flex items-center gap-1 text-[14px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-all duration-200"
@@ -540,7 +561,7 @@ export function Header() {
             </button>
 
             {activeDropdown === 'contact' && (
-              <div className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] py-3 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-[#112F2B] rounded-lg shadow-xl border border-[#E5E7EB] dark:border-[#1F4D47] py-3 animate-in fade-in slide-in-from-top-2 duration-200 before:absolute before:content-[''] before:-top-4 before:left-0 before:w-full before:h-6 before:bg-transparent">
                 <a
                   href="/contact"
                   className="block px-4 py-2.5 text-[13px] font-semibold text-[#1E7A6E] dark:text-[#4FD1C5] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] transition-colors"
@@ -648,9 +669,8 @@ export function Header() {
 
       {/* Mobile Menu - RECOMMENDED ORDER */}
       <div
-        className={`lg:hidden bg-white dark:bg-[#112F2B] border-t border-[#E5E7EB] dark:border-[#1F4D47] overflow-hidden transition-all duration-300 shadow-lg ${
-          mobileMenuOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0'
-        }`}
+        className={`lg:hidden bg-white dark:bg-[#112F2B] border-t border-[#E5E7EB] dark:border-[#1F4D47] overflow-hidden transition-all duration-300 shadow-lg ${mobileMenuOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0'
+          }`}
       >
         <nav className="flex flex-col px-6 py-4 gap-1 max-h-[80vh] overflow-y-auto">
           {/* Action Buttons - Mobile (First) */}
@@ -684,9 +704,8 @@ export function Header() {
               />
             </button>
             <div
-              className={`overflow-hidden transition-all duration-300 ${
-                mobileDropdown === 'involved' ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-              }`}
+              className={`overflow-hidden transition-all duration-300 ${mobileDropdown === 'involved' ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                }`}
             >
               <div className="pl-4 pb-2 space-y-1">
                 <a
@@ -762,9 +781,8 @@ export function Header() {
               />
             </button>
             <div
-              className={`overflow-hidden transition-all duration-300 ${
-                mobileDropdown === 'programs' ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-              }`}
+              className={`overflow-hidden transition-all duration-300 ${mobileDropdown === 'programs' ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+                }`}
             >
               <div className="pl-4 pb-2 space-y-1">
                 <a
@@ -854,9 +872,8 @@ export function Header() {
               />
             </button>
             <div
-              className={`overflow-hidden transition-all duration-300 ${
-                mobileDropdown === 'impact' ? 'max-h-[450px] opacity-100' : 'max-h-0 opacity-0'
-              }`}
+              className={`overflow-hidden transition-all duration-300 ${mobileDropdown === 'impact' ? 'max-h-[450px] opacity-100' : 'max-h-0 opacity-0'
+                }`}
             >
               <div className="pl-4 pb-2 space-y-1">
                 <a
@@ -939,9 +956,8 @@ export function Header() {
               />
             </button>
             <div
-              className={`overflow-hidden transition-all duration-300 ${
-                mobileDropdown === 'about' ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'
-              }`}
+              className={`overflow-hidden transition-all duration-300 ${mobileDropdown === 'about' ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'
+                }`}
             >
               <div className="pl-4 pb-2 space-y-1">
                 <a
@@ -1024,9 +1040,8 @@ export function Header() {
               />
             </button>
             <div
-              className={`overflow-hidden transition-all duration-300 ${
-                mobileDropdown === 'resources' ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-              }`}
+              className={`overflow-hidden transition-all duration-300 ${mobileDropdown === 'resources' ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+                }`}
             >
               <div className="pl-4 pb-2 space-y-1">
                 <a
@@ -1116,9 +1131,8 @@ export function Header() {
               />
             </button>
             <div
-              className={`overflow-hidden transition-all duration-300 ${
-                mobileDropdown === 'contact' ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
-              }`}
+              className={`overflow-hidden transition-all duration-300 ${mobileDropdown === 'contact' ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+                }`}
             >
               <div className="pl-4 pb-2 space-y-1">
                 <a

@@ -140,30 +140,30 @@ export default function CareerGuidance() {
   ];
 
   const targetAudience = [
-    { icon: Users, text: 'Students (Class 8–10)' },
+    { icon: Users, text: 'University Students' },
     { icon: School, text: 'Government school students' },
-    { icon: MapPin, text: 'Rural & underserved communities' }
+    { icon: MapPin, text: 'Rural, underserved communities' }
   ];
 
   const impact = [
-    { icon: Users, label: 'Students Guided', value: '1,800+' },
-    { icon: School, label: 'Schools Visited', value: '45+' },
-    { icon: FileText, label: 'Assessments Conducted', value: '1,500+' },
-    { icon: Award, label: 'Mentors Involved', value: '85+' }
+    { icon: Users, label: 'Students Guided', value: '100+' },
+    { icon: School, label: 'Schools Visited', value: '20+' },
+    { icon: FileText, label: 'Assessments Conducted', value: '200+' },
+    { icon: Award, label: 'Mentors Involved', value: '10+' }
   ];
 
   const testimonials = [
     {
       text: "I didn't know what to do after 10th. Now I have clarity and confidence.",
-      author: 'Priya, Student'
+      author: 'Aditya, Student'
     },
     {
       text: 'The mentorship helped me understand my strengths and choose the right path.',
-      author: 'Rahul, Student'
+      author: 'Walte, Student'
     },
     {
-      text: 'Being a mentor in this program has been incredibly rewarding.',
-      author: 'Anjali, Volunteer Mentor'
+      text: 'Being an intern in this program has been incredibly rewarding.',
+      author: 'Anil, Student'
     }
   ];
 

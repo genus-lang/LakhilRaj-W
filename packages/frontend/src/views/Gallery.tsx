@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useState, useMemo } from 'react';
 import { useThemeLanguage } from '../contexts/ThemeLanguageContext';
 import { Header } from '../components/Header';
@@ -36,182 +37,226 @@ export default function Gallery() {
   const galleryItems: GalleryItem[] = [
     {
       id: 1,
-      image: 'https://images.unsplash.com/flagged/photo-1574097656146-0b43b7660cb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBjaGlsZHJlbiUyMGNsYXNzcm9vbSUyMGxlYXJuaW5nJTIwaW5kaWF8ZW58MXx8fHwxNzc0Mzg1MDY5fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Education',
-      title: 'Classroom Learning Session',
-      date: 'March 2025',
+      image: '/images/paper-bag.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: '',
       featured: true
     },
     {
       id: 2,
-      image: 'https://images.unsplash.com/photo-1595315343110-9b445a960442?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGJvb2tzJTIwc3R1ZHklMjBzY2hvb2x8ZW58MXx8fHwxNzc0Mzg1MDcwfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Education',
-      title: 'Students Reading Together',
-      date: 'March 2025',
+      image: '/images/jute bage.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: '',
       featured: true
     },
     {
       id: 3,
-      image: 'https://images.unsplash.com/photo-1768796371633-ba921e535c48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMHRyYWluaW5nJTIwc2tpbGwlMjBkZXZlbG9wbWVudHxlbnwxfHx8fDE3NzQzODUwNzB8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: '/images/p1.jpeg',
       category: 'Workshops',
-      title: 'Workshop Training Session',
-      date: 'Feb 2025'
+      title: '',
+      date: '',
+      featured: false
     },
     {
       id: 4,
-      image: 'https://images.unsplash.com/photo-1770097318207-e769b3ccadb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzZW1pbmFyJTIwY29uZmVyZW5jZSUyMHBlb3BsZSUyMGxlYXJuaW5nfGVufDF8fHx8MTc3NDM4NTA3MXww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: '/images/p2.jpeg',
       category: 'Workshops',
-      title: 'Seminar & Conference',
-      date: 'Feb 2025'
+      title: '',
+      date: ''
     },
     {
       id: 5,
-      image: 'https://images.unsplash.com/photo-1589104759909-e355f8999f7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFsdGglMjBjYW1wJTIwbWVkaWNhbCUyMGNoZWNrdXAlMjBjb21tdW5pdHl8ZW58MXx8fHwxNzc0MzcyMjAwfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Health',
-      title: 'Health Camp & Checkup',
-      date: 'Feb 2025'
+      image: '/images/p3.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 6,
-      image: 'https://images.unsplash.com/photo-1758691463333-c79215e8bc3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBwYXRpZW50JTIwaGVhbHRoY2FyZSUyMGF3YXJlbmVzc3xlbnwxfHx8fDE3NzQzODUwNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Health',
-      title: 'Healthcare Awareness Session',
-      date: 'Jan 2025'
+      image: '/images/p4.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 7,
-      image: 'https://images.unsplash.com/photo-1760624683181-7570791efd52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmVlJTIwcGxhbnRpbmclMjBlbnZpcm9ubWVudCUyMGdyZWVuJTIwbmF0dXJlfGVufDF8fHx8MTc3NDM4NTA3Mnww&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Environment',
-      title: 'Tree Plantation Drive',
-      date: 'Jan 2025'
+      image: '/images/p5.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 8,
-      image: 'https://images.unsplash.com/photo-1758599668429-121d54188b9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdXN0YWluYWJpbGl0eSUyMGVjbyUyMGZyaWVuZGx5JTIwdm9sdW50ZWVyc3xlbnwxfHx8fDE3NzQzODUwNzN8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Environment',
-      title: 'Sustainability Initiative',
-      date: 'Jan 2025'
+      image: '/images/p6.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 9,
-      image: 'https://images.unsplash.com/photo-1759738099669-d64b0656f6cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGVtcG93ZXJtZW50JTIwc2tpbGxzJTIwaGFuZGljcmFmdHxlbnwxfHx8fDE3NzQzODQ1NjN8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Women Empowerment',
-      title: 'Women Skills Development',
-      date: 'Dec 2024'
+      image: '/images/p7.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 10,
-      image: 'https://images.unsplash.com/photo-1641810290430-c24d021d4ace?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMHdvcmtpbmclMjBzZXdpbmclMjBjcmFmdHN8ZW58MXx8fHwxNzc0Mzg1MDczfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Women Empowerment',
-      title: 'Crafts & Sewing Workshop',
-      date: 'Dec 2024'
+      image: '/images/p8.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
+    },{
+      id: 11,
+      image: '/images/p9.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 11,
-      image: 'https://images.unsplash.com/photo-1769618096619-834a3f28b807?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMGNlbGVicmF0aW9ufGVufDF8fHx8MTc3NDMzOTk5Nnww&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Events',
-      title: 'Community Gathering',
-      date: 'Nov 2024'
+      image: '/images/p10.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 12,
-      image: 'https://images.unsplash.com/photo-1758599667717-27c61bcdd14b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2b2x1bnRlZXJzJTIwZ3JvdXAlMjB0ZWFtd29yayUyMGhlbHBpbmd8ZW58MXx8fHwxNzc0Mzg1MDc0fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Events',
-      title: 'Volunteer Team Activity',
-      date: 'Nov 2024'
+      image: '/images/p11.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 13,
-      image: 'https://images.unsplash.com/photo-1769366056117-e1c3dceee209?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxydXJhbCUyMGRldmVsb3BtZW50JTIwdmlsbGFnZSUyMGNvbW11bml0eXxlbnwxfHx8fDE3NzQzODUwNzV8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Events',
-      title: 'Rural Development Program',
-      date: 'Oct 2024'
+      image: '/images/p12.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 14,
-      image: 'https://images.unsplash.com/photo-1690192435015-319c1d5065b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYXJlZXIlMjBndWlkYW5jZSUyMG1lbnRvcmluZyUyMHN0dWRlbnRzfGVufDF8fHx8MTc3NDM4NTA3NXww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: '/images/p13.jpeg',
       category: 'Workshops',
-      title: 'Career Guidance Mentoring',
-      date: 'Oct 2024'
+      title: '',
+      date: ''
     },
     {
       id: 15,
-      image: 'https://images.unsplash.com/photo-1569653402334-2e98fbaa80ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwbGl0ZXJhY3klMjBjb21wdXRlciUyMHRyYWluaW5nfGVufDF8fHx8MTc3NDM4NTA3Nnww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: '/images/p14.jpeg',
       category: 'Workshops',
-      title: 'Digital Literacy Training',
-      date: 'Sep 2024'
+      title: '',
+      date: ''
     },
     {
       id: 16,
-      image: 'https://images.unsplash.com/photo-1568385247073-ba0aa50b46cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYXBweSUyMGNoaWxkcmVuJTIwc21pbGluZyUyMGxlYXJuaW5nfGVufDF8fHx8MTc3NDM4NTA3OHww&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Education',
-      title: 'Happy Children Learning',
-      date: 'Sep 2024'
+      image: '/images/p15.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
     },
     {
       id: 17,
-      image: 'https://images.unsplash.com/photo-1768796370407-6d36619e7d6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxncm91cCUyMGFjdGl2aXR5JTIwdGVhbXdvcmslMjBjb2xsYWJvcmF0aW9ufGVufDF8fHx8MTc3NDM4NTA3N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: '/images/p16.jpeg',
       category: 'Workshops',
-      title: 'Group Activity Session',
-      date: 'Aug 2024'
+      title: '',
+      date: ''
     },
     {
       id: 18,
-      image: 'https://images.unsplash.com/photo-1773227057385-670ca05191da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBzZXJ2aWNlJTIwaGVscGluZyUyMGhhbmRzfGVufDF8fHx8MTc3NDM4NTA3N3ww&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Events',
-      title: 'Community Service Day',
-      date: 'Aug 2024'
-    },
-    {
+      image: '/images/p17.jpeg',
+      category: 'Workshops',
+      title: '',
+      date: ''
+    },{
       id: 19,
-      image: 'https://images.unsplash.com/photo-1773314963888-6ecec50555a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhY2hpZXZlbWVudCUyMHN1Y2Nlc3MlMjBjZWxlYnJhdGlvbiUyMGF3YXJkfGVufDF8fHx8MTc3NDM4NTA3N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: '/images/IMG-20260215-WA0042.jpg',
       category: 'Events',
-      title: 'Achievement Celebration',
-      date: 'Jul 2024'
-    },
-    {
+      title: '',
+      date: ''
+    },{
       id: 20,
-      image: 'https://images.unsplash.com/photo-1608986596619-eb50cc56831f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0ZWFjaGluZyUyMGxlYXJuaW5nJTIwZWR1Y2F0aW9uJTIwY2xhc3Nyb29tfGVufDF8fHx8MTc3NDM4NTA3OHww&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Education',
-      title: 'Teaching & Learning Session',
-      date: 'Jul 2024'
+      image: '/images/IMG-20260215-WA0043.jpg',
+      category: 'Events',
+      title: '',
+      date: ''
     },
     {
       id: 21,
-      image: 'https://images.unsplash.com/photo-1768796371633-ba921e535c48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMHRyYWluaW5nJTIwc2tpbGwlMjBkZXZlbG9wbWVudHxlbnwxfHx8fDE3NzQzODUwNzB8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Workshops',
-      title: 'Skill Development Program',
-      date: 'Jun 2024',
-      isVideo: true,
-      videoUrl: '#'
+      image: '/images/IMG-20260215-WA0044.jpg',
+      category: 'Events',
+      title: '',
+      date: ''
     },
     {
       id: 22,
-      image: 'https://images.unsplash.com/photo-1769618096619-834a3f28b807?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMGNlbGVicmF0aW9ufGVufDF8fHx8MTc3NDMzOTk5Nnww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: '/images/IMG-20260215-WA0046.jpg',
       category: 'Events',
-      title: 'Annual Event Highlights',
-      date: 'Jun 2024',
-      isVideo: true,
-      videoUrl: '#'
+      title: '',
+      date: ''
     },
     {
       id: 23,
-      image: 'https://images.unsplash.com/flagged/photo-1574097656146-0b43b7660cb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBjaGlsZHJlbiUyMGNsYXNzcm9vbSUyMGxlYXJuaW5nJTIwaW5kaWF8ZW58MXx8fHwxNzc0Mzg1MDY5fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      category: 'Education',
-      title: 'Student Success Stories',
-      date: 'May 2024',
-      isVideo: true,
-      videoUrl: '#'
+      image: '/images/IMG-20260215-WA0047.jpg',
+      category: 'Events',
+      title: '',
+      date: ''
     },
     {
       id: 24,
-      image: 'https://images.unsplash.com/photo-1759738099669-d64b0656f6cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGVtcG93ZXJtZW50JTIwc2tpbGxzJTIwaGFuZGljcmFmdHxlbnwxfHx8fDE3NzQzODQ1NjN8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: '/images/Making Change Possible.png',
       category: 'Women Empowerment',
-      title: 'Women Empowerment Journey',
-      date: 'May 2024',
+      title: '',
+      date: ''
+    },
+    {
+      id: 25,
+      image: '/images/1775275637316.png',
+      category: 'Health', 
+      title: '',
+      date: ''
+    },
+    {
+      id: 25,
+      image: '/images/blood-donation.jpg',
+      category: 'Health',
+      title: '',
+      date: ''
+    },
+    {
+      id: 26,
+      image: '/images/food.jpg',
+      category: 'Events',
+      title: '',
+      date: ''
+    },
+    {
+      id: 27,
+      image: '/images/cloth.jpg',
+      category: 'Events',
+      title: '',
+      date: ''
+    },
+    {
+      id: 28,
+      image: '/images/VID-20260215-WA0048.png',
+      category: 'Health',
+      title: '',
+      date: '',
       isVideo: true,
-      videoUrl: '#'
-    }
+      videoUrl: '/videoes/VID-20260215-WA0048.mp4'
+    },
+    {
+      id: 29,
+      image: '/images/VID-20260220-WA0010.png',
+      category: 'Workshops',
+      title: '',
+      date: '',
+      isVideo: true,
+      videoUrl: '/videoes/VID-20260220-WA0010.mp4'
+    },
+    
   ];
 
   const filteredItems = useMemo(() => {

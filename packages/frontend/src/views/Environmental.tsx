@@ -5,6 +5,7 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { Leaf, TreePine, Recycle, School, Users, MapPin, TrendingUp, Heart } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import Image from 'next/image';
 
 export default function Environmental() {
   const { t } = useThemeLanguage();
@@ -39,33 +40,33 @@ export default function Environmental() {
       icon: Leaf,
       title: 'Awareness Drives',
       description: 'Educating communities about environmental issues.',
-      image: 'https://images.unsplash.com/photo-1721143913155-672caf43df3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGVudmlyb25tZW50YWwlMjBlZHVjYXRpb24lMjBuYXR1cmV8ZW58MXx8fHwxNzc0MzcxMTA3fDA&ixlib=rb-4.1.0&q=80&w=1080'
+      image: '/images/t1.jpeg'
     },
     {
       icon: TreePine,
       title: 'Tree Plantation',
       description: 'Planting trees in local areas to improve green cover.',
-      image: 'https://images.unsplash.com/photo-1752169580565-c2515f8973f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmVlJTIwcGxhbnRhdGlvbiUyMGVudmlyb25tZW50YWwlMjB2b2x1bnRlZXJpbmd8ZW58MXx8fHwxNzc0MzcxMTA2fDA&ixlib=rb-4.1.0&q=80&w=1080'
+      image: '/images/t2.jpeg'
     },
     {
       icon: Recycle,
       title: 'Cleanliness Campaigns',
       description: 'Encouraging clean surroundings and waste management.',
-      image: 'https://images.unsplash.com/photo-1758599669008-fb6f8eda6f53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGVhbmxpbmVzcyUyMGNhbXBhaWduJTIwY29tbXVuaXR5JTIwY2xlYW51cHxlbnwxfHx8fDE3NzQzNzExMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080'
+      image: '/images/.jpg'
     },
     {
       icon: School,
       title: 'School Programs',
       description: 'Teaching students about sustainability and responsibility.',
-      image: 'https://images.unsplash.com/photo-1623059190081-3045101c6498?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxydXJhbCUyMGluZGlhJTIwdmlsbGFnZSUyMGVudmlyb25tZW50fGVufDF8fHx8MTc3NDM3MTEwOHww&ixlib=rb-4.1.0&q=80&w=1080'
+      image: '/images/images.jpg'
     }
   ];
 
   const impact = [
-    { icon: TreePine, label: 'Trees Planted', value: '5,000+' },
-    { icon: Users, label: 'People Reached', value: '8,500+' },
-    { icon: School, label: 'Schools Covered', value: '28+' },
-    { icon: Recycle, label: 'Campaigns Conducted', value: '65+' }
+    { icon: TreePine, label: 'Trees Planted', value: '1,000+' },
+    { icon: Users, label: 'People Reached', value: '500+' },
+    { icon: School, label: 'Schools Covered', value: '2+' },
+    { icon: Recycle, label: 'Campaigns Conducted', value: '10+' }
   ];
 
   const contributions = [
@@ -87,12 +88,7 @@ export default function Environmental() {
   ];
 
   const galleryImages = [
-    'https://images.unsplash.com/photo-1752169580565-c2515f8973f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmVlJTIwcGxhbnRhdGlvbiUyMGVudmlyb25tZW50YWwlMjB2b2x1bnRlZXJpbmd8ZW58MXx8fHwxNzc0MzcxMTA2fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1758599669008-fb6f8eda6f53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGVhbmxpbmVzcyUyMGNhbXBhaWduJTIwY29tbXVuaXR5JTIwY2xlYW51cHxlbnwxfHx8fDE3NzQzNzExMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1721143913155-672caf43df3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGVudmlyb25tZW50YWwlMjBlZHVjYXRpb24lMjBuYXR1cmV8ZW58MXx8fHwxNzc0MzcxMTA3fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1771172195097-d61aa2103b67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyZWN5Y2xpbmclMjB3YXN0ZSUyMG1hbmFnZW1lbnQlMjBhd2FyZW5lc3N8ZW58MXx8fHwxNzc0MzcxMTA4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1689606646730-312a90287c99?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxncmVlbiUyMG5hdHVyZSUyMHN1c3RhaW5hYmlsaXR5JTIwZWFydGh8ZW58MXx8fHwxNzc0MzcxMTA3fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    'https://images.unsplash.com/photo-1623059190081-3045101c6498?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxydXJhbCUyMGluZGlhJTIwdmlsbGFnZSUyMGVudmlyb25tZW50fGVufDF8fHx8MTc3NDM3MTEwOHww&ixlib=rb-4.1.0&q=80&w=1080'
+    
   ];
 
   return (
@@ -221,7 +217,7 @@ export default function Environmental() {
 
       {/* Key Activities */}
       <section className="py-16 px-4">
-        <div className="max-w-[720px] mx-auto">
+        <div className="max-w-[900px] mx-auto">
           <h2 className="text-[28px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-8 font-['Poppins',sans-serif]">
             Key Activities
           </h2>
@@ -243,7 +239,7 @@ export default function Environmental() {
                   <ImageWithFallback 
                     src={activity.image}
                     alt={activity.title}
-                    className="w-full h-64 object-cover"
+                    className="w-auto h-auto object-cover"
                   />
                 </div>
                 {index < activities.length - 1 && (

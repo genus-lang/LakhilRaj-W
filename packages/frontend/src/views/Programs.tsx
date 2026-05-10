@@ -42,6 +42,14 @@ export default function Programs() {
       image: 'https://images.unsplash.com/photo-1773597579506-67ef572eb71a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFsdGglMjBjYW1wJTIwZG9jdG9yJTIwcnVyYWwlMjBjb21tdW5pdHl8ZW58MXx8fHwxNzc0Mzc0ODM3fDA&ixlib=rb-4.1.0&q=80&w=1080'
     },
     {
+      title: 'Blood Donation Program',
+      emoji: '🩸',
+      description: 'Saving lives through blood donation drives and donor awareness campaigns.',
+      focus: ['Camp organization', 'Donor screening', 'Community awareness'],
+      link: '/blood-donation',
+      image: 'https://images.unsplash.com/photo-1603398938378-e54eab446dde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080'
+    },
+    {
       title: 'Women Empowerment',
       emoji: '👩‍💼',
       description: 'Providing livelihood through handmade bag production.',

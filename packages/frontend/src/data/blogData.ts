@@ -16,111 +16,66 @@ export
   const blogPosts: BlogPost[] = [
     {
       id: 1,
-      title: 'How Education is Changing Rural Lives',
-      category: 'Education',
-      date: 'Jan 2025',
-      image: 'https://images.unsplash.com/photo-1709290749293-c6152a187b14?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlZHVjYXRpb24lMjBzdHVkZW50cyUyMGxlYXJuaW5nJTIwaW5kaWElMjBydXJhbHxlbnwxfHx8fDE3NzQzODQzMjh8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'A look at how access to learning is transforming student confidence and opportunities.',
+      title: 'Donate Blood, Save Lives',
+      category: 'Health',
+      date: 'February 15,2026',
+      image: '/images/1775275637316.png',
+      description: 'The Foundation organized a large-scale Blood Donation & Community Welfare Camp (रक्तदान और सामुदायिक कल्याण शिविर) in February 2026. The camp was held in an open community ground, making it accessible to all members of society. Medical professionals supervised the entire donation process ensuring complete safety and hygiene standards were maintained.',
       content: 'Full blog content here...',
       featured: true
     },
     {
       id: 2,
-      title: 'Why Career Guidance Matters Early',
-      category: 'Career',
-      date: 'Dec 2024',
-      image: 'https://images.unsplash.com/photo-1758273240360-76b908e7582a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYXJlZXIlMjBndWlkYW5jZSUyMGNvdW5zZWxpbmclMjBtZW50b3JzaGlwfGVufDF8fHx8MTc3NDM4NDMyOXww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Understanding how early guidance helps students make better life decisions.',
+      title: 'Donate Blood, Save Lives',
+      category: 'Health',
+      date: 'February 15,2026',
+      image: '/images/blood-donation.jpg',
+      description: 'The Foundation organized a large-scale Blood Donation & Community Welfare Camp (रक्तदान और सामुदायिक कल्याण शिविर) in February 2026. The camp was held in an open community ground, making it accessible to all members of society. Medical professionals supervised the entire donation process ensuring complete safety and hygiene standards were maintained.',
       content: 'Full blog content here...'
     },
     {
       id: 3,
-      title: 'Small Steps Towards a Greener Future',
-      category: 'Environment',
+      title: 'Our Stall at the University of Delhi',
+      category: 'Career',
       date: 'Dec 2024',
-      image: 'https://images.unsplash.com/photo-1641941672934-9e33a79ec482?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbnZpcm9ubWVudCUyMHN1c3RhaW5hYmlsaXR5JTIwZ3JlZW4lMjBuYXR1cmV8ZW58MXx8fHwxNzc0MzQzNzU4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'How awareness and action can create a sustainable environment.',
+      image: '/images/stall.jpeg',
+      description: 'We are excited to share that our team from Lakhil Raj Welfare Foundation successfully set up a stall at the University of Delhi. This opportunity allowed us to connect with a diverse group of students, faculty members, and visitors, and to spread awareness about our mission and ongoing initiatives.At our stall, we introduced people to the work we are doing in areas such as education, social welfare, and community development. We had meaningful conversations with students who showed great interest in volunteering, internships, and contributing to social change. It was inspiring to see such enthusiasm and willingness among the youth to be a part of something impactful.We also shared information about our current projects and future plans, encouraging people to join us in our journey towards creating a better and more inclusive society. The response we received was overwhelming, and it motivated us to continue working harder.We sincerely thank everyone who visited our stall, supported us, and showed interest in our work. Together, we can make a difference.',
       content: 'Full blog content here...'
     },
     {
       id: 4,
-      title: 'Building Health Awareness in Communities',
-      category: 'Health',
+      title: 'The Power of Volunteers',
+      category: 'Women Empowerment',
       date: 'Nov 2024',
-      image: 'https://images.unsplash.com/photo-1758205308181-d52b41e00cef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFsdGglMjB3ZWxsbmVzcyUyMGh5Z2llbmUlMjBhd2FyZW5lc3N8ZW58MXx8fHwxNzc0Mzg0MzMwfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Promoting hygiene and wellness through education and outreach.',
+      image: '/images/Power-of-volunteer.jpeg',
+      description: 'Volunteers are the backbone of any successful organization. Their dedication, passion, and selfless efforts drive real change in society. At Lakhil Raj Welfare Foundation, we believe that every volunteer brings unique energy and ideas that help us grow stronger and create a greater impact.The power of volunteers lies not just in the work they do, but in the intention behind it. Whether it is teaching underprivileged children, organizing events, or spreading awareness, every small effort contributes to a larger purpose. Volunteers inspire communities, build connections, and become the voice for those who are unheard.What makes volunteering truly powerful is that it transforms both the giver and the receiver. While communities benefit from support and care, volunteers gain valuable experiences, skills, and a deeper understanding of real-world challenges.We are proud of our volunteers who continuously work with dedication and compassion. Their efforts remind us that change does not require big resources—just a willing heart and the courage to act,',
       content: 'Full blog content here...'
     },
     {
       id: 5,
-      title: 'Women Leading Change in Villages',
+      title: 'Women Leading Change in Villages ',
       category: 'Women Empowerment',
       date: 'Nov 2024',
-      image: 'https://images.unsplash.com/photo-1637743408313-c9d5e869d9db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGVtcG93ZXJtZW50JTIwc2tpbGxzJTIwdHJhaW5pbmd8ZW58MXx8fHwxNzc0MjU1NjA0fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Stories of women who are creating opportunities and inspiring others.',
-      content: 'Full blog content here...'
+      image: '/images/Women-Leading-Change-in-Villages .jpeg',
+      description: 'Women are not just the backbone of rural communities—they are powerful agents of change. Across villages, women are stepping forward to lead, inspire, and transform lives.From managing households to running businesses, from educating children to participating in local governance, rural women are breaking barriers every day. With access to education, skills, and opportunities, they are creating a ripple effect of development in their communities.Empowered women uplift entire villages. They promote better health, ensure education for future generations, and contribute to economic growth. When women lead, communities become stronger, more inclusive, and more sustainable.',
+      content: 'At Lakhil Raj Welfare Foundation, we are committed to empowering women through education, skill development, and leadership opportunities. Because when a woman rises, the whole village rises with her.<br>Let’s support women. Let’s support change.'
     },
     {
       id: 6,
-      title: 'The Impact of Community Development Programs',
-      category: 'Education',
+      title: 'Building Future Leaders ',
+      category: 'Youth Empowerment',
       date: 'Oct 2024',
-      image: 'https://images.unsplash.com/photo-1634936564306-8a905be6429a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBkZXZlbG9wbWVudCUyMHNvY2lhbCUyMHdvcmt8ZW58MXx8fHwxNzc0Mzg0MzMwfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'How grassroots initiatives are bringing positive change to local communities.',
-      content: 'Full blog content here...'
+      image: '/images/Building.jpeg',
+      description: 'Youth empowerment is not just about education—it is about providing the right skills, confidence, and platform to grow. Skills like communication, digital literacy, leadership, and problem-solving are essential in today’s world. When young people are equipped with these skills, they become self-reliant and capable of contributing to society.One of the major challenges faced by youth is the lack of awareness and direction. Many talented individuals are unable to move forward simply because they do not have access to the right mentorship or opportunities. This is where organizations like Lakhil Raj Welfare Foundation step in.At Lakhil Raj Welfare Foundation, we are committed to empowering youth through skill development programs, workshops, and volunteer opportunities. We aim to create a supportive environment where young minds can explore their potential and build a better future.When youth are empowered, they don’t just improve their own lives—they uplift entire communities.“Today’s youth are not just the future—they are the present driving change.”',
+      content: 'Youth are the driving force of any nation. Their energy, creativity, and passion have the power to shape a better future. However, many young individuals, especially in rural areas, lack proper guidance, opportunities, and resources to reach their full potential.'
     },
     {
       id: 7,
-      title: 'Digital Literacy: Bridging the Gap',
-      category: 'Career',
-      date: 'Oct 2024',
-      image: 'https://images.unsplash.com/photo-1771408427146-09be9a1d4535?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwbGl0ZXJhY3klMjB0ZWNobm9sb2d5JTIwbGVhcm5pbmd8ZW58MXx8fHwxNzc0Mzg0MzMxfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Teaching essential digital skills to prepare students for the modern world.',
-      content: 'Full blog content here...'
-    },
-    {
-      id: 8,
-      title: 'The Power of Volunteering',
+      title: 'Bridging the Rural Gap ',
       category: 'Education',
-      date: 'Sep 2024',
-      image: 'https://images.unsplash.com/photo-1758599668547-2b1192c10abb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2b2x1bnRlZXIlMjBoZWxwaW5nJTIwaGFuZHMlMjBjaGFyaXR5fGVufDF8fHx8MTc3NDM4NDMzMXww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'How volunteers are making a difference in our programs and communities.',
-      content: 'Full blog content here...'
+      date: 'Oct 2024',
+      image: '/images/images.jpg',
+      description: 'The situation becomes even more difficult for girls, who are often deprived of education due to social and economic barriers. Without education, children are unable to break the cycle of poverty and build a better future for themselves.Education is not just about learning to read and write—it is about gaining knowledge, building confidence, and creating opportunities. An educated individual can contribute positively to society and inspire others to grow.At Lakhil Raj Welfare Foundation, we believe that every child deserves the right to education. We work towards spreading awareness, supporting underprivileged children, and creating opportunities for learning and growth.By focusing on education, we are not just helping individuals—we are building stronger communities and a brighter future for the nation.“Education is not a privilege—it is a basic right.”',
+      content: 'Education is one of the most powerful tools for transforming lives. Yet, in many rural areas, access to quality education remains a major challenge. Lack of proper infrastructure, shortage of teachers, and low awareness among families often prevent children from going to school.'
     },
-    {
-      id: 9,
-      title: 'Interactive Workshops: Learning by Doing',
-      category: 'Career',
-      date: 'Sep 2024',
-      image: 'https://images.unsplash.com/photo-1733758283615-224f76ab0792?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b3Jrc2hvcCUyMHRyYWluaW5nJTIwc2VtaW5hciUyMGNsYXNzcm9vbXxlbnwxfHx8fDE3NzQzODQzMzF8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Hands-on training sessions that build practical skills and confidence.',
-      content: 'Full blog content here...'
-    },
-    {
-      id: 10,
-      title: 'Mental Health Matters: Breaking the Silence',
-      category: 'Health',
-      date: 'Aug 2024',
-      image: 'https://images.unsplash.com/photo-1758205308181-d52b41e00cef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFsdGglMjB3ZWxsbmVzcyUyMGh5Z2llbmUlMjBhd2FyZW5lc3N8ZW58MXx8fHwxNzc0Mzg0MzMwfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Addressing mental health awareness and support in our communities.',
-      content: 'Full blog content here...'
-    },
-    {
-      id: 11,
-      title: 'Sustainable Practices for Schools',
-      category: 'Environment',
-      date: 'Aug 2024',
-      image: 'https://images.unsplash.com/photo-1641941672934-9e33a79ec482?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbnZpcm9ubWVudCUyMHN1c3RhaW5hYmlsaXR5JTIwZ3JlZW4lMjBuYXR1cmV8ZW58MXx8fHwxNzc0MzQzNzU4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'Simple eco-friendly practices that schools can adopt for a better tomorrow.',
-      content: 'Full blog content here...'
-    },
-    {
-      id: 12,
-      title: 'Empowering Women Through Skills Training',
-      category: 'Women Empowerment',
-      date: 'Jul 2024',
-      image: 'https://images.unsplash.com/photo-1637743408313-c9d5e869d9db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b21lbiUyMGVtcG93ZXJtZW50JTIwc2tpbGxzJTIwdHJhaW5pbmd8ZW58MXx8fHwxNzc0MjU1NjA0fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      description: 'How vocational training is helping women achieve financial independence.',
-      content: 'Full blog content here...'
-    }
-  ];
+      ];

@@ -4,12 +4,13 @@ import { ImageWithFallback } from '../figma/ImageWithFallback';
 
 interface FoundersMessageProps {
   sectionTitle: string;
-  founderName: string;
+  founderName1: string;
+  founderName2: string;
   founderTitle: string;
   message: string;
 }
 
-export function FoundersMessage({ sectionTitle, founderName, founderTitle, message }: FoundersMessageProps) {
+export function FoundersMessage({ sectionTitle, founderName1, founderName2, founderTitle, message }: FoundersMessageProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -50,25 +51,42 @@ export function FoundersMessage({ sectionTitle, founderName, founderTitle, messa
           <div className={`lg:col-span-1 transition-all duration-700 delay-100 ${
             isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
           }`}>
-            <div className="bg-gradient-to-br from-[#F9FAFB] to-[#E5E7EB] dark:from-[#112F2B] dark:to-[#1F4D47] rounded-2xl p-6 text-center">
-              {/* Photo */}
-              <div className="w-40 h-40 mx-auto mb-5 rounded-full overflow-hidden ring-4 ring-[#1E7A6E] dark:ring-[#4FD1C5] shadow-xl">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1717672134053-a9b92d61c017?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
-                  alt={founderName}
-                  className="w-full h-full object-cover"
-                />
+            <div className="space-y-4">
+              <div className="bg-gradient-to-br from-[#F9FAFB] to-[#E5E7EB] dark:from-[#112F2B] dark:to-[#1F4D47] rounded-2xl p-6 text-center">
+                <div className="w-36 h-36 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-[#1E7A6E] dark:ring-[#4FD1C5] shadow-xl">
+                  <ImageWithFallback
+                    src="/images/PushpaRani.jpeg"
+                    alt={founderName1}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <h3 className="text-[20px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-1 font-['Poppins',sans-serif]">
+                  {founderName1}
+                </h3>
+                <p className="text-[14px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif]">
+                  {founderTitle}
+                </p>
               </div>
 
-              {/* Name & Title */}
-              <h3 className="text-[20px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-1 font-['Poppins',sans-serif]">
-                {founderName}
-              </h3>
-              <p className="text-[14px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif]">
-                {founderTitle}
-              </p>
+              <div className="bg-gradient-to-br from-[#F9FAFB] to-[#E5E7EB] dark:from-[#112F2B] dark:to-[#1F4D47] rounded-2xl p-6 text-center">
+                <div className="w-36 h-36 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-[#1E7A6E] dark:ring-[#4FD1C5] shadow-xl">
+                  <ImageWithFallback
+                    src="/images/NareshGaur.jpeg"
+                    alt={founderName2}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <h3 className="text-[20px] font-bold text-[#111827] dark:text-[#E5E7EB] mb-1 font-['Poppins',sans-serif]">
+                  {founderName2}
+                </h3>
+                <p className="text-[14px] text-[#6B7280] dark:text-[#9CA3AF] font-['Inter',sans-serif]">
+                  {founderTitle}
+                </p>
+              </div>
             </div>
           </div>
+
+          
 
           {/* Right: Message Card */}
           <div className={`lg:col-span-2 transition-all duration-700 delay-200 ${
@@ -96,7 +114,7 @@ export function FoundersMessage({ sectionTitle, founderName, founderTitle, messa
                 {/* Signature */}
                 <div className="mt-8 pt-6 border-t border-[#E5E7EB] dark:border-[#374151]">
                   <p className="text-[16px] font-semibold text-[#1E7A6E] dark:text-[#4FD1C5] font-['Poppins',sans-serif] italic">
-                    — {founderName}
+                    — {founderName1} & {founderName2}
                   </p>
                 </div>
               </div>
