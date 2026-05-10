@@ -25,15 +25,15 @@ model User {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  orders            Order[]
-  donations         Donation[]
-  refreshTokens     RefreshToken[]
-  cartItems         CartItem[]
-  wishlistItems     WishlistItem[]
-  reviews           Review[]
-  addresses         Address[]
-  notifications     Notification[]
-  VerificationToken VerificationToken[]
+  orders             Order[]
+  donations          Donation[]
+  refreshTokens      RefreshToken[]
+  cartItems          CartItem[]
+  wishlistItems      WishlistItem[]
+  reviews            Review[]
+  addresses          Address[]
+  notifications      Notification[]
+  VerificationToken  VerificationToken[]
   PasswordResetToken PasswordResetToken[]
 
   @@index([email])
