@@ -1,0 +1,30 @@
+port { MessageCircle, X, Globe, Send } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+
+type Language = 'en' | 'hi';
+
+type Message = {
+  type: 'bot' | 'user';
+  text: string;
+  timestamp: number;
+};
+
+type QuickReply = {
+  id: string;
+  label_en: string;
+  label_hi: string;
+};
+
+type ChatState = {
+  state_id: string;
+  messages: {
+    en: string[];
+    hi: string[];
+  };
+  quick_replies?: QuickReply[];
+  input_enabled?: boolean;
+  action_type?: 'link' | 'contact';
+  action_data?: string;
+};
+
+// Chatbot Configuration

@@ -865,7 +865,7 @@ export function Header() {
               onClick={() => toggleMobileDropdown('impact')}
               className="w-full flex items-center justify-between text-[14px] font-semibold text-[#6B7280] dark:text-[#9CA3AF] py-3 hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
             >
-              {t('Lmpact')}
+              {t('Impact')}
               <ChevronDown
                 size={16}
                 className={`transition-transform duration-200 ${mobileDropdown === 'impact' ? 'rotate-180' : ''}`}

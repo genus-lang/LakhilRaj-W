@@ -15,12 +15,12 @@ interface TeamGridProps {
 }
 
 const teamImages = [
-  '/images/pushpa-rani.jpeg',
+  '/images/pushparani.jpeg',
   '/images/naresh.jpeg',
   '/images/assneet.jpeg',
   '/images/Akshay.jpeg',
   '/images/Ayush.jpeg',
-  '/images/Meghra meena.jpeg',
+  '/images/Meghram meena.jpeg',
   '/images/sumit kumar.jpeg',
   'https://images.unsplash.com/photo-1758599667718-684569efe224?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600',
 ];
@@ -94,6 +94,7 @@ export function TeamGrid({ sectionTitle, subtitle, members }: TeamGridProps) {
                   
                   {/* Type Badge */}
                   {member.type === 'volunteer' && (
+                    
                     <div className="absolute top-3 right-3">
                       <span className="bg-[#F4B400] text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow-md font-['Inter',sans-serif]">
                         Volunteer

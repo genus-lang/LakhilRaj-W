@@ -39,8 +39,8 @@ export default function AdminOrders() {
   const [orders, setOrders] = useState<Order[]>([
     {
       id: '#ORD789456',
-      customer: 'Meghram Meena',
-      email: 'meghram@email.com',
+      customer: 'Meghramm Meena',
+      email: 'Meghramm@email.com',
       phone: '8058060375',
       amount: 450,
       paymentMethod: 'COD',
@@ -49,7 +49,7 @@ export default function AdminOrders() {
       date: '8 Feb 2026',
       items: [{ name: 'Natural Jute Tote Bag', quantity: 1, price: 450 }],
       shippingAddress: {
-        name: 'Meghram Meena',
+        name: 'Meghramm Meena',
         address: 'IIIT Bhagalpur',
         city: 'Bhagalpur',
         state: 'Bihar',

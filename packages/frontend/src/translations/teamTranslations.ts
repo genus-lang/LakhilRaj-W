@@ -38,7 +38,7 @@ export const teamTranslations = {
           type: 'leadership',
         },
         {
-          name: ' Meghra meena ',
+          name: ' Meghram meena ',
           role: 'Tech Manager & Graphic',
           type: 'leadership',
         },

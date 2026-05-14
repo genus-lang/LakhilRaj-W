@@ -84,7 +84,7 @@ export default function Checkout() {
 
   const savedAddresses: Address[] = [
     {
-      name: 'Meghram Meena',
+      name: 'Meghramm Meena',
       phone: '9XXXXXXXXX',
       address: 'IIIT Bhagalpur',
       city: 'Bhagalpur',

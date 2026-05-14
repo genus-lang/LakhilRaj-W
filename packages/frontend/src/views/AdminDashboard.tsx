@@ -77,7 +77,7 @@ export default function AdminDashboard() {
   ];
 
   const recentOrders = [
-    { id: '#ORD789456', customer: 'Meghram Meena', amount: 450, status: 'Processing', payment: 'COD', date: '8 Feb 2026' },
+    { id: '#ORD789456', customer: 'Meghramm Meena', amount: 450, status: 'Processing', payment: 'COD', date: '8 Feb 2026' },
     { id: '#ORD789457', customer: 'Priya Sharma', amount: 850, status: 'Shipped', payment: 'Prepaid', date: '8 Feb 2026' },
     { id: '#ORD789458', customer: 'Rajesh Kumar', amount: 1200, status: 'Delivered', payment: 'UPI', date: '7 Feb 2026' },
     { id: '#ORD789459', customer: 'Anjali Patel', amount: 650, status: 'Processing', payment: 'Card', date: '7 Feb 2026' },

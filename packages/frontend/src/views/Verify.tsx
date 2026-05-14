@@ -24,10 +24,10 @@ export default function Verify() {
   const mockDatabase: DonationData[] = [
     {
       certificateId: 'LRWF-2025-ABC123',
-      name: 'Meghram Meena',
+      name: 'Meghramm Meena',
       amount: 5000,
       date: '12 March 2025',
-      email: 'meghram@email.com',
+      email: 'Meghramm@email.com',
       transactionId: 'TXN123456789',
       status: 'verified'
     },
