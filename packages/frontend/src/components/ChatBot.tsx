@@ -37,7 +37,7 @@ const chatConfig = {
       state_id: "welcome",
       messages: {
         en: [
-          "👋 Hi! I'm the Akhilt.",
+          "👋 Hi! I'm from the Lakhil Raj Welfare Foundation.",
           "I'm here to help you learn about our work and how you can get involved."
         ],
         hi: [
@@ -60,17 +60,18 @@ const chatConfig = {
         hi: ["हम जमीनी स्तर पर इन कार्यक्रमों के माध्यम से काम करते हैं 👇"]
       },
       quick_replies: [
-        { id: "digital_education", label_en: "💻 Digital Education", label_hi: "💻 डिजिटल शिक्षा" },
-        { id: "career_awareness", label_en: "🎯 Career Awareness", label_hi: "🎯 करियर मार्गदर्शन" },
-        { id: "cyber_safety", label_en: "🔐 Cyber Safety", label_hi: "🔐 साइबर सुरक्षा" },
+        { id: "education", label_en: "📚 Education", label_hi: "📚 शिक्षा" },
+        { id: "environmental", label_en: "🌿 Environmental", label_hi: "🌿 पर्यावरण" },
+        { id: "skill_development", label_en: "🛠️ Skill Development", label_hi: "🛠️ कौशल विकास" },
+        { id: "awareness", label_en: "📢 Awareness", label_hi: "📢 जागरूकता" },
         { id: "welcome", label_en: "⬅️ Back", label_hi: "⬅️ वापस" }
       ]
     },
-    digital_education: {
-      state_id: "digital_education",
+    education: {
+      state_id: "education",
       messages: {
-        en: ["We teach basic computer skills, internet usage, and digital tools to students from government schools and villages."],
-        hi: ["हम सरकारी स्कूलों और गाँवों के छात्रों को कंप्यूटर की बुनियादी जानकारी, इंटरनेट और डिजिटल टूल्स सिखाते हैं।"]
+        en: ["We provide quality education and support to students from marginalized communities."],
+        hi: ["हम हाशिए पर रहने वाले समुदायों के छात्रों को गुणवत्तापूर्ण शिक्षा और सहायता प्रदान करते हैं।"]
       },
       quick_replies: [
         { id: "volunteer", label_en: "🙋 Volunteer", label_hi: "🙋 स्वयंसेवक बनें" },
@@ -78,11 +79,11 @@ const chatConfig = {
         { id: "programs", label_en: "⬅️ Back", label_hi: "⬅️ वापस" }
       ]
     },
-    career_awareness: {
-      state_id: "career_awareness",
+    environmental: {
+      state_id: "environmental",
       messages: {
-        en: ["We guide students to understand career options, exams, and skills—especially where guidance is limited."],
-        hi: ["हम छात्रों को करियर विकल्प, परीक्षा और कौशल समझने में मार्गदर्शन देते हैं—खासकर जहाँ मार्गदर्शन सीमित है।"]
+        en: ["We organize plantation drives and cleanliness campaigns to promote sustainability and protect nature."],
+        hi: ["हम स्थिरता को बढ़ावा देने और प्रकृति की रक्षा के लिए वृक्षारोपण अभियान और स्वच्छता अभियान आयोजित करते हैं।"]
       },
       quick_replies: [
         { id: "volunteer", label_en: "🙋 Volunteer", label_hi: "🙋 स्वयंसेवक बनें" },
@@ -90,11 +91,11 @@ const chatConfig = {
         { id: "programs", label_en: "⬅️ Back", label_hi: "⬅️ वापस" }
       ]
     },
-    cyber_safety: {
-      state_id: "cyber_safety",
+    skill_development: {
+      state_id: "skill_development",
       messages: {
-        en: ["We spread awareness about cyber fraud, online safety, and responsible digital behavior in schools and villages."],
-        hi: ["हम स्कूलों और गाँवों में साइबर धोखाधड़ी, ऑनलाइन सुरक्षा और जिम्मेदार डिजिटल व्यवहार के बारे में जागरूकता फैलाते हैं।"]
+        en: ["We organize training programs for youth to build practical skills for employment and entrepreneurship."],
+        hi: ["हम युवाओं में रोजगार और उद्यमिता के लिए व्यावहारिक कौशल विकसित करने के लिए प्रशिक्षण कार्यक्रम आयोजित करते हैं।"]
       },
       quick_replies: [
         { id: "volunteer", label_en: "🙋 Volunteer", label_hi: "🙋 स्वयंसेवक बनें" },
@@ -224,14 +225,14 @@ const chatConfig = {
       messages: {
         en: [
           "Here's what we've achieved together 🌱",
-          "🎓 1000+ students supported",
-          "🤝 50+ volunteers",
-          "🏫 Multiple villages reached"
+          "🎓 1200+ students supported",
+          "🤝 60+ volunteers",
+          "🏫 12+ villages reached"
         ],
         hi: [
           "हमने साथ मिलकर यह हासिल किया है 🌱",
-          "🎓 1000+ छात्रों की सहायता",
-          "🤝 50+ स्वयंसेवक",
+          "🎓 1200+ छात्रों की सहायता",
+          "🤝 60+ स्वयंसेवक",
           "🏫 कई गाँवों तक पहुँच"
         ]
       },

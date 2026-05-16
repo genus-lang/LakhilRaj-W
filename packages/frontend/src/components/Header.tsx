@@ -151,7 +151,7 @@ export function Header() {
                   href="/team"
                   className="block px-4 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
                 >
-                  {t('Team LAKHIL RAJ')}
+                  {t('team lakhil raj')}
                 </a>
                 {/* <a
                   href="/team#advisory"
@@ -225,12 +225,12 @@ export function Header() {
                     >
                       💻 {t('Digital Education')}
                     </a> */}
-                    <a
+                    {/* <a
                       href="/career-guidance"
                       className="block px-3 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] rounded transition-colors"
                     >
                       🎯 {t('Career Guidance ')}
-                    </a>
+                    </a> */}
                     {/* <a
                       href="/programs/cyber-safety"
                       className="block px-3 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] rounded transition-colors"
@@ -254,6 +254,12 @@ export function Header() {
                       className="block px-3 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] rounded transition-colors"
                     >
                       🏥 {t('Health')}
+                    </a>
+                    <a
+                      href="/blood-donation"
+                      className="block px-3 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] rounded transition-colors"
+                    >
+                      🩸 Blood donation
                     </a>
                     <a
                       href="/women-empowerment"
@@ -835,6 +841,13 @@ export function Header() {
                   🏥 {t('Health')}
                 </a>
                 <a
+                  href="/blood-donation"
+                  onClick={closeMobileMenu}
+                  className="block py-2 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
+                >
+                  🩸 Blood donation
+                </a>
+                <a
                   href="/women-empowerment"
                   onClick={closeMobileMenu}
                   className="block py-2 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
@@ -865,7 +878,7 @@ export function Header() {
               onClick={() => toggleMobileDropdown('impact')}
               className="w-full flex items-center justify-between text-[14px] font-semibold text-[#6B7280] dark:text-[#9CA3AF] py-3 hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
             >
-              {t('Impact')}
+              {t('Lmpact')}
               <ChevronDown
                 size={16}
                 className={`transition-transform duration-200 ${mobileDropdown === 'impact' ? 'rotate-180' : ''}`}

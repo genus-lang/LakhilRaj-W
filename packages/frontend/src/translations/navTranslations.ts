@@ -234,6 +234,15 @@ export const navTranslations: Record<string, Record<Language, string>> = {
     pt: 'Saúde e Higiene', 
     zh: '健康与卫生' 
   },
+  'nav.programs.bloodDonation': {
+    en: 'Blood Donation',
+    hi: 'रक्तदान',
+    es: 'Donación de Sangre',
+    fr: 'Don de Sang',
+    de: 'Blutspende',
+    pt: 'Doação de Sangue',
+    zh: '献血'
+  },
   'nav.programs.womenEmpowerment': { 
     en: 'Women Empowerment', 
     hi: 'महिला सशक्तिकरण', 
