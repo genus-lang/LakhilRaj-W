@@ -76,8 +76,8 @@ export function HeroSection() {
           <div className={`relative transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-x-0 rotate-0' : 'opacity-0 translate-x-8 rotate-2'}`}>
             <div className="rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 group">
               <img
-                src="https://images.unsplash.com/flagged/photo-1574098335395-18cf525e45d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaGlsZHJlbiUyMGxlYXJuaW5nJTIwY2xhc3Nyb29tJTIwaW5kaWElMjB2b2x1bnRlZXJ8ZW58MXx8fHwxNzY5NzY0MDUwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                alt="Children learning with volunteers"
+                src="images/Making Change Possible.png"
+                alt="Women making handmade bags"
                 className="w-full h-[240px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>

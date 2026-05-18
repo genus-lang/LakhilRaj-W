@@ -279,7 +279,7 @@ const translations: Record<string, Record<Language, string>> = {
   
   // Hero Section
   'hero.eyebrow': { 
-    en: 'A Grassroots Initiative for Change', 
+    en: 'A GRASSROOTS INITIATIVE FOR WOMEN EMPOWERMENT', 
     hi: 'बदलाव के लिए एक जमीनी पहल', 
     es: 'Una Iniciativa de Base para el Cambio', 
     fr: 'Une Initiative Populaire pour le Changement', 
@@ -288,7 +288,7 @@ const translations: Record<string, Record<Language, string>> = {
     zh: '基层变革倡议' 
   },
   'hero.heading': { 
-    en: 'Making Change Possible, One Child at a Time', 
+    en: 'Empowering Women,Transforming Communities', 
     hi: 'एक-एक बच्चे के माध्यम से बदलाव को संभव बनाना', 
     es: 'Haciendo Posible el Cambio, Un Niño a la Vez', 
     fr: 'Rendre le Changement Possible, Un Enfant à la Fois', 
@@ -296,15 +296,21 @@ const translations: Record<string, Record<Language, string>> = {
     pt: 'Tornando a Mudança Possível, Uma Criança de Cada Vez', 
     zh: '让改变成为可能，一次一个孩子' 
   },
-  'hero.description': { 
-    en: 'Lakhil Raj Welfare Foundation works at the grassroots to provide education, digital skills, and awareness to underserved communities.', 
-    hi: 'लखिल राज वेलफेयर फाउंडेशन जमीनी स्तर पर काम करता है ताकि वंचित समुदायों को शिक्षा, डिजिटल कौशल और जागरूकता प्रदान की जा सके।', 
-    es: 'Lakhil Raj Welfare Foundation trabaja a nivel comunitario para proporcionar educación, habilidades digitales y conciencia a comunidades desatendidas.', 
-    fr: 'Lakhil Raj Welfare Foundation travaille au niveau local pour fournir éducation, compétences numériques et sensibilisation aux communautés défavorisées.', 
-    de: 'Lakhil Raj Welfare Foundation arbeitet an der Basis, um Bildung, digitale Fähigkeiten und Bewusstsein für unterversorgte Gemeinschaften zu bieten.', 
-    pt: 'Lakhil Raj Welfare Foundation trabalha na base para fornecer educação, habilidades digitais e conscientização a comunidades carentes.', 
-    zh: 'Lakhil Raj Welfare Foundation在基层工作，为服务不足的社区提供教育、数字技能和意识。' 
-  },
+ 'hero.description': { 
+  en: 'Lakhil Raj Welfare Foundation empowers women by creating handmade bags and providing sustainable employment opportunities, skill training, and financial independence in underserved communities.', 
+
+  hi: 'लखिल राज वेलफेयर फाउंडेशन महिलाओं को हस्तनिर्मित बैग बनाने के माध्यम से रोजगार, कौशल प्रशिक्षण और आर्थिक आत्मनिर्भरता के अवसर प्रदान करता है।', 
+
+  es: 'Lakhil Raj Welfare Foundation empodera a las mujeres mediante la creación de bolsas hechas a mano y ofreciendo oportunidades de empleo sostenible, capacitación y autonomía financiera.', 
+
+  fr: 'Lakhil Raj Welfare Foundation autonomise les femmes grâce à la fabrication de sacs faits main en offrant des opportunités d’emploi durable, des formations et une indépendance financière.', 
+
+  de: 'Die Lakhil Raj Welfare Foundation stärkt Frauen durch die Herstellung handgefertigter Taschen und bietet nachhaltige Beschäftigung, Schulungen und finanzielle Unabhängigkeit.', 
+
+  pt: 'A Lakhil Raj Welfare Foundation capacita mulheres através da produção de bolsas artesanais, oferecendo oportunidades de emprego sustentável, treinamento e independência financeira.', 
+
+  zh: 'Lakhil Raj Welfare Foundation通过制作手工包，为女性提供可持续就业机会、技能培训和经济独立支持。' 
+},
   'hero.getInvolved': { 
     en: 'Get Involved', 
     hi: 'शामिल हों', 

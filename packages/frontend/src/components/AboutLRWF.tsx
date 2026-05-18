@@ -86,7 +86,7 @@ export function AboutLRWF() {
           }`}>
             <div className="rounded-[16px] overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
               <ImageWithFallback
-                src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjB3b3JrJTIwdmlsbGFnZSUyMGluZGlhfGVufDF8fHx8MTc2OTc2NDM1MHww&ixlib=rb-4.1.0&q=80&w=1080"
+                src="images\Power-of-volunteer.jpeg"
                 alt="Community work in villages"
                 className="w-full h-[320px] md:h-[380px] object-cover"
               />

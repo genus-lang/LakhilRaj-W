@@ -50,23 +50,36 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     zh: '我们是谁'
   },
   'about.para1': {
-    en: 'Lakhil Raj Welfare Foundation was started with a simple belief — that every child deserves access to education, guidance, and digital awareness.',
-    hi: 'संभव की शुरुआत एक सरल विश्वास के साथ हुई — कि हर बच्चे को शिक्षा, मार्गदर्शन और डिजिटल जागरूकता तक पहुंच का अधिकार है।',
-    es: 'Lakhil Raj Welfare Foundation comenzó con una creencia simple: que cada niño merece acceso a educación, orientación y conciencia digital.',
-    fr: 'Lakhil Raj Welfare Foundation a été créé avec une croyance simple : chaque enfant mérite l\'accès à l\'éducation, à l\'orientation et à la sensibilisation numérique.',
-    de: 'Lakhil Raj Welfare Foundation wurde mit einer einfachen Überzeugung gegründet – dass jedes Kind Zugang zu Bildung, Orientierung und digitaler Bewusstheit verdient.',
-    pt: 'Lakhil Raj Welfare Foundation foi iniciado com uma crença simples — que toda criança merece acesso à educação, orientação e consciência digital.',
-    zh: 'Lakhil Raj Welfare Foundation始于一个简单的信念——每个孩子都应该获得教育、指导和数字意识。'
-  },
-  'about.para2': {
-    en: 'We work closely with government schools and village communities to bridge gaps caused by lack of resources and guidance.',
-    hi: 'हम सरकारी स्कूलों और गांव समुदायों के साथ मिलकर संसाधनों और मार्गदर्शन की कमी से उत्पन्न अंतराल को पाटने के लिए काम करते हैं।',
-    es: 'Trabajamos en estrecha colaboración con escuelas públicas y comunidades rurales para cerrar brechas causadas por falta de recursos y orientación.',
-    fr: 'Nous travaillons en étroite collaboration avec les écoles publiques et les communautés villageoises pour combler les lacunes causées par le manque de ressources et d\'orientation.',
-    de: 'Wir arbeiten eng mit öffentlichen Schulen und Dorfgemeinschaften zusammen, um Lücken zu schließen, die durch Mangel an Ressourcen und Orientierung entstehen.',
-    pt: 'Trabalhamos em estreita colaboração com escolas públicas e comunidades rurais para preencher lacunas causadas pela falta de recursos e orientação.',
-    zh: '我们与公立学校和乡村社区密切合作，弥合因缺乏资源和指导造成的差距。'
-  },
+  en: 'Lakhil Raj Welfare Foundation was started with a simple belief — that every woman deserves opportunities for skill development, financial independence, and a dignified livelihood.',
+
+  hi: 'लखिल राज वेलफेयर फाउंडेशन की शुरुआत एक सरल विश्वास के साथ हुई — कि हर महिला को कौशल विकास, आर्थिक आत्मनिर्भरता और सम्मानजनक आजीविका के अवसर मिलने चाहिए।',
+
+  es: 'Lakhil Raj Welfare Foundation comenzó con una creencia simple: que toda mujer merece oportunidades de desarrollo de habilidades, independencia financiera y un sustento digno.',
+
+  fr: 'Lakhil Raj Welfare Foundation a été créée avec une conviction simple : chaque femme mérite des opportunités de développement des compétences, d’indépendance financière et d’un moyen de subsistance digne.',
+
+  de: 'Die Lakhil Raj Welfare Foundation wurde mit der einfachen Überzeugung gegründet, dass jede Frau Chancen auf Kompetenzentwicklung, finanzielle Unabhängigkeit und eine würdige Lebensgrundlage verdient.',
+
+  pt: 'A Lakhil Raj Welfare Foundation foi criada com uma crença simples — que toda mulher merece oportunidades de desenvolvimento de habilidades, independência financeira e um sustento digno.',
+
+  zh: 'Lakhil Raj Welfare Foundation始于一个简单的信念——每位女性都应获得技能发展、经济独立和体面生计的机会。'
+},
+
+'about.para2': {
+  en: 'We work closely with rural communities to provide women with employment opportunities through handmade bag production, skill training, and self-reliance initiatives.',
+
+  hi: 'हम ग्रामीण समुदायों के साथ मिलकर महिलाओं को हस्तनिर्मित बैग निर्माण, कौशल प्रशिक्षण और आत्मनिर्भरता कार्यक्रमों के माध्यम से रोजगार के अवसर प्रदान करते हैं।',
+
+  es: 'Trabajamos en estrecha colaboración con comunidades rurales para brindar a las mujeres oportunidades de empleo mediante la producción de bolsas hechas a mano, capacitación y programas de autosuficiencia.',
+
+  fr: 'Nous travaillons en étroite collaboration avec les communautés rurales pour offrir aux femmes des opportunités d’emploi grâce à la fabrication de sacs faits main, à la formation et aux initiatives d’autonomie.',
+
+  de: 'Wir arbeiten eng mit ländlichen Gemeinschaften zusammen, um Frauen durch die Herstellung handgefertigter Taschen, Schulungen und Initiativen zur Selbstständigkeit Beschäftigungsmöglichkeiten zu bieten.',
+
+  pt: 'Trabalhamos em estreita colaboração com comunidades rurais para oferecer às mulheres oportunidades de emprego por meio da produção de bolsas artesanais, treinamento e iniciativas de autossuficiência.',
+
+  zh: '我们与农村社区密切合作，通过手工包制作、技能培训和自立计划为女性提供就业机会。'
+},
   'about.highlight1': {
     en: 'Community-first approach',
     hi: 'समुदाय-प्रथम दृष्टिकोण',
@@ -151,24 +164,30 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
     zh: '学生不了解职业道路、考试和超出他们周围环境的机会。'
   },
   'problem.card3.title': {
-    en: 'Cyber Safety Risks',
-    hi: 'साइबर सुरक्षा जोखिम',
-    es: 'Riesgos de Seguridad Cibernética',
-    fr: 'Risques de Sécurité Cyber',
-    de: 'Cybersicherheitsrisiken',
-    pt: 'Riscos de Segurança Cibernética',
-    zh: '网络安全风险'
-  },
-  'problem.card3.desc': {
-    en: 'With increasing internet access, there is no awareness about online fraud, privacy, and safe browsing.',
-    hi: 'बढ़ती इंटरनेट पहुंच के साथ, ऑनलाइन धोखाधड़ी, गोपनीयता और सुरक्षित ब्राउज़िंग के बारे में कोई जागरूकता नहीं है।',
-    es: 'Con el creciente acceso a internet, no hay conciencia sobre fraude en línea, privacidad y navegación segura.',
-    fr: 'Avec l\'accès croissant à Internet, il n\'y a pas de sensibilisation à la fraude en ligne, à la confidentialité et à la navigation sécurisée.',
-    de: 'Mit zunehmendem Internetzugang gibt es kein Bewusstsein für Online-Betrug, Datenschutz und sicheres Surfen.',
-    pt: 'Com o crescente acesso à internet, não há conscientização sobre fraude online, privacidade e navegação segura.',
-    zh: '随着互联网访问的增加，人们对在线欺诈、隐私和安全浏览没有意识。'
-  },
+  en: 'Women Unemployment',
+  hi: 'महिला बेरोजगारी',
+  es: 'Desempleo Femenino',
+  fr: 'Chômage des Femmes',
+  de: 'Arbeitslosigkeit von Frauen',
+  pt: 'Desemprego Feminino',
+  zh: '女性失业问题'
+},
 
+'problem.card3.desc': {
+  en: 'Many women in rural and underserved communities lack access to sustainable employment opportunities, skill training, and financial independence.',
+
+  hi: 'ग्रामीण और वंचित समुदायों की कई महिलाओं को स्थायी रोजगार, कौशल प्रशिक्षण और आर्थिक आत्मनिर्भरता के अवसर नहीं मिल पाते हैं।',
+
+  es: 'Muchas mujeres en comunidades rurales y desatendidas carecen de acceso a oportunidades de empleo sostenible, capacitación y autonomía financiera.',
+
+  fr: 'De nombreuses femmes des communautés rurales et défavorisées n’ont pas accès à des opportunités d’emploi durable, à la formation et à l’indépendance financière.',
+
+  de: 'Viele Frauen in ländlichen und benachteiligten Gemeinschaften haben keinen Zugang zu nachhaltigen Beschäftigungsmöglichkeiten, Schulungen und finanzieller Unabhängigkeit.',
+
+  pt: 'Muitas mulheres em comunidades rurais e carentes não têm acesso a oportunidades de emprego sustentável, treinamento e independência financeira.',
+
+  zh: '许多农村和弱势社区的女性缺乏可持续就业机会、技能培训和经济独立支持。'
+},
   // Programs Detailed Section
   'programs.heading': {
     en: 'Our Programs',
