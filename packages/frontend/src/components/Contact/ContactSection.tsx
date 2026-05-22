@@ -229,7 +229,7 @@ export function ContactSection({ contactInfo, form, socialMedia }: ContactSectio
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-full px-3 py-2 bg-white dark:bg-[#0B1F1D] border border-[#E5E7EB] dark:border-[#374151] rounded-lg text-[#111827] dark:text-[#E5E7EB] text-[14px] font-['Inter',sans-serif] focus:outline-none focus:ring-2 focus:ring-[#1E7A6E] dark:focus:ring-[#4FD1C5] transition-all duration-200"
-                    placeholder="+91 94677 63541"
+                    placeholder="+91 95865 37038"
                   />
                 </div>
 

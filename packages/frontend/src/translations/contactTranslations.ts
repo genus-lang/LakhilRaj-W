@@ -9,7 +9,7 @@ export const contactTranslations = {
     contactInfo: {
       title: 'Get in Touch',
       email: 'tech.lakhilraj@gmail.com',
-      phone: '+91 94677 63541',
+      phone: '+91 95865 37038',
       address: 'H. No. 448, Hansa Mohalla, Deeg - 43 Fatehpur, Pundri, Haryana',
       hours: 'Monday - Friday: 9:00 AM - 6:00 PM\nSaturday: 10:00 AM - 4:00 PM\nSunday: Closed',
     },
@@ -44,7 +44,7 @@ export const contactTranslations = {
     contactInfo: {
       title: 'संपर्क करें',
       email: 'tech.lakhilraj@gmail.com',
-      phone: '+91 94677 63541',
+      phone: '+91 95865 37038',
       address: 'H. No. 448, Hansa Mohalla, Deeg - 43 Fatehpur, Pundri, Haryana',
       hours: 'सोमवार - शुक्रवार: सुबह 9:00 - शाम 6:00\nशनिवार: सुबह 10:00 - शाम 4:00\nरविवार: बंद',
     },
@@ -79,7 +79,7 @@ export const contactTranslations = {
     contactInfo: {
       title: 'Ponte en Contacto',
       email: 'tech.lakhilraj@gmail.com',
-      phone: '+91 94677 63541',
+      phone: '+91 95865 37038',
       address: 'H. No. 448, Hansa Mohalla, Deeg - 43 Fatehpur, Pundri, Haryana',
       hours: 'Lunes - Viernes: 9:00 AM - 6:00 PM\nSábado: 10:00 AM - 4:00 PM\nDomingo: Cerrado',
     },
@@ -114,7 +114,7 @@ export const contactTranslations = {
     contactInfo: {
       title: 'Nous Contacter',
       email: 'tech.lakhilraj@gmail.com',
-      phone: '+91 94677 63541',
+      phone: '+91 95865 37038',
       address: 'H. No. 448, Hansa Mohalla, Deeg - 43 Fatehpur, Pundri, Haryana',
       hours: 'Lundi - Vendredi: 9h00 - 18h00\nSamedi: 10h00 - 16h00\nDimanche: Fermé',
     },
@@ -149,7 +149,7 @@ export const contactTranslations = {
     contactInfo: {
       title: 'Kontakt Aufnehmen',
       email: 'tech.lakhilraj@gmail.com',
-      phone: '+91 94677 63541',
+      phone: '+91 95865 37038',
       address: 'H. No. 448, Hansa Mohalla, Deeg - 43 Fatehpur, Pundri, Haryana',
       hours: 'Montag - Freitag: 9:00 - 18:00 Uhr\nSamstag: 10:00 - 16:00 Uhr\nSonntag: Geschlossen',
     },
@@ -184,7 +184,7 @@ export const contactTranslations = {
     contactInfo: {
       title: 'Entre em Contato',
       email: 'tech.lakhilraj@gmail.com',
-      phone: '+91 94677 63541',
+      phone: '+91 95865 37038',
       address: 'H. No. 448, Hansa Mohalla, Deeg - 43 Fatehpur, Pundri, Haryana',
       hours: 'Segunda - Sexta: 9:00 - 18:00\nSábado: 10:00 - 16:00\nDomingo: Fechado',
     },
@@ -219,7 +219,7 @@ export const contactTranslations = {
     contactInfo: {
       title: '联系我们',
       email: 'tech.lakhilraj@gmail.com',
-      phone: '+91 94677 63541',
+      phone: '+91 95865 37038',
       address: 'H. No. 448, Hansa Mohalla, Deeg - 43 Fatehpur, Pundri, Haryana',
       hours: '周一至周五：上午9:00 - 下午6:00\n周六：上午10:00 - 下午4:00\n周日：关闭',
     },
