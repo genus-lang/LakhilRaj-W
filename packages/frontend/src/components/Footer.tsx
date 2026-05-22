@@ -191,7 +191,7 @@ export function Footer() {
               </div>
               <div className="flex items-start gap-2 text-[13px] text-[#E5E7EB] font-['Inter',sans-serif] group cursor-pointer">
                 <Phone size={16} className="mt-0.5 flex-shrink-0 group-hover:text-[#F4B400] transition-colors" />
-                <span className="group-hover:text-[#F4B400] transition-colors">+91 94677 63541</span>
+                <span className="group-hover:text-[#F4B400] transition-colors">+91 95865 37038</span>
               </div>
             </div>
 

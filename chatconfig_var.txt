@@ -242,12 +242,12 @@ const chatConfig = {
         en: [
           "You can reach us here 👇",
           "📧 Email: tech.lakhilraj@gmail.com",
-          "📞 Phone: +91 94677 63541"
+          "📞 Phone: +91 95865 37038"
         ],
         hi: [
           "आप हमसे यहाँ संपर्क कर सकते हैं 👇",
           "📧 ईमेल: tech.lakhilraj@gmail.com",
-          "📞 फोन: +91 94677 63541"
+          "📞 फोन: +91 95865 37038"
         ]
       },
       quick_replies: [

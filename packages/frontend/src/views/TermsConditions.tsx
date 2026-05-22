@@ -104,7 +104,7 @@ export default function TermsConditions() {
       title: '7. Cancellations',
       content: [
         'You may cancel your order before it is shipped.',
-        'To cancel an order, contact us immediately at tech.lakhilraj@gmail.com or call +91 94677 63541.',
+        'To cancel an order, contact us immediately at tech.lakhilraj@gmail.com or call +91 95865 37038.',
         'Once an order is shipped, cancellation is not possible, but you may return the product as per our Return Policy.',
         'Refunds for cancelled orders will be processed within 5-7 business days.'
       ]
@@ -324,7 +324,7 @@ export default function TermsConditions() {
                 <div>
                   <p className="text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB]">Phone</p>
                   <a href="tel:+918058060375" className="text-[14px] text-[#1E7A6E] dark:text-[#4FD1C5] hover:underline">
-                    +91 94677 63541
+                    +91 95865 37038
                   </a>
                 </div>
               </div>

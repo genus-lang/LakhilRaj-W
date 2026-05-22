@@ -485,7 +485,7 @@ export default function CSRCollaboration() {
                       onChange={handleInputChange}
                       required
                       className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] dark:border-[#1F4D47] bg-white dark:bg-[#0D1F1C] text-[#111827] dark:text-white text-sm focus:outline-none focus:border-[#1E7A6E] dark:focus:border-[#4FD1C5] transition-colors"
-                      placeholder="+91 94677 63541"
+                      placeholder="+91 95865 37038"
                     />
                   </div>
                 </div>

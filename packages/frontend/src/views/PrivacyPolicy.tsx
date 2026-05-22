@@ -606,7 +606,7 @@ export default function PrivacyPolicy() {
                     <div>
                       <p className="text-[13px] font-semibold text-[#111827] dark:text-[#E5E7EB] mb-1">Phone</p>
                       <a href="tel:+918058060375" className="text-[15px] text-[#1E7A6E] dark:text-[#4FD1C5] hover:underline">
-                        +91 94677 63541
+                        +91 95865 37038
                       </a>
                     </div>
                   </div>
