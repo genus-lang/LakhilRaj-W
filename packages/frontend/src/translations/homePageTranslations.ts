@@ -318,50 +318,54 @@ export const homePageTranslations: Record<string, Record<Language, string>> = {
   },
 
   'programs.cyber.title': {
-    en: 'Cyber Safety',
-    hi: 'साइबर सुरक्षा',
-    es: 'Seguridad Cibernética',
-    fr: 'Sécurité Cyber',
-    de: 'Cybersicherheit',
-    pt: 'Segurança Cibernética',
-    zh: '网络安全'
-  },
-  'programs.cyber.item1': {
-    en: 'Online fraud awareness',
-    hi: 'ऑनलाइन धोखाधड़ी जागरूकता',
-    es: 'Conciencia sobre fraude en línea',
-    fr: 'Sensibilisation à la fraude en ligne',
-    de: 'Online-Betrug Bewusstsein',
-    pt: 'Conscientização sobre fraude online',
-    zh: '在线欺诈意识'
-  },
-  'programs.cyber.item2': {
-    en: 'Responsible internet use',
-    hi: 'जिम्मेदार इंटरनेट उपयोग',
-    es: 'Uso responsable de internet',
-    fr: 'Utilisation responsable d\'Internet',
-    de: 'Verantwortungsvolle Internetnutzung',
-    pt: 'Uso responsável da internet',
-    zh: '负责任的互联网使用'
-  },
-  'programs.cyber.item3': {
-    en: 'School & village workshops',
-    hi: 'स्कूल और गांव कार्यशालाएं',
-    es: 'Talleres escolares y comunitarios',
-    fr: 'Ateliers scolaires et villageois',
-    de: 'Schul- und Dorf-Workshops',
-    pt: 'Oficinas escolares e comunitárias',
-    zh: '学校和村庄研讨会'
-  },
-  'programs.cyber.cta': {
-    en: 'Learn About Cyber Safety',
-    hi: 'साइबर सुरक्षा के बारे में जानें',
-    es: 'Conozca la Seguridad Cibernética',
-    fr: 'En Savoir Plus Sur la Sécurité Cyber',
-    de: 'Mehr Über Cybersicherheit Erfahren',
-    pt: 'Saiba Sobre Segurança Cibernética',
-    zh: '了解网络安全'
-  },
+  en: 'Women Employment',
+  hi: 'महिला रोजगार',
+  es: 'Empleo para Mujeres',
+  fr: 'Emploi des Femmes',
+  de: 'Beschäftigung für Frauen',
+  pt: 'Emprego para Mulheres',
+  zh: '女性就业'
+},
+
+'programs.cyber.item1': {
+  en: 'Handmade bag production training',
+  hi: 'हस्तनिर्मित बैग निर्माण प्रशिक्षण',
+  es: 'Capacitación en producción de bolsas artesanales',
+  fr: 'Formation à la fabrication de sacs artisanaux',
+  de: 'Schulung zur Herstellung handgefertigter Taschen',
+  pt: 'Treinamento em produção de bolsas artesanais',
+  zh: '手工包制作培训'
+},
+
+'programs.cyber.item2': {
+  en: 'Skill development & self-reliance',
+  hi: 'कौशल विकास और आत्मनिर्भरता',
+  es: 'Desarrollo de habilidades y autosuficiencia',
+  fr: 'Développement des compétences et autonomie',
+  de: 'Kompetenzentwicklung und Selbstständigkeit',
+  pt: 'Desenvolvimento de habilidades e autossuficiência',
+  zh: '技能发展与自立'
+},
+
+'programs.cyber.item3': {
+  en: 'Employment opportunities for rural women',
+  hi: 'ग्रामीण महिलाओं के लिए रोजगार के अवसर',
+  es: 'Oportunidades de empleo para mujeres rurales',
+  fr: 'Opportunités d’emploi pour les femmes rurales',
+  de: 'Beschäftigungsmöglichkeiten für Frauen in ländlichen Gebieten',
+  pt: 'Oportunidades de emprego para mulheres rurais',
+  zh: '为农村女性提供就业机会'
+},
+
+'programs.cyber.cta': {
+  en: 'Explore Women Empowerment',
+  hi: 'महिला सशक्तिकरण के बारे में जानें',
+  es: 'Explorar el Empoderamiento Femenino',
+  fr: 'Découvrir l’Autonomisation des Femmes',
+  de: 'Frauenförderung Entdecken',
+  pt: 'Explorar o Empoderamento Feminino',
+  zh: '了解女性赋能'
+},
 
   // How We Work
   'howWeWork.heading': {

@@ -54,8 +54,8 @@ export function ProgramsDetailed() {
       title: 'programs.cyber.title',
       items: ['programs.cyber.item1', 'programs.cyber.item2', 'programs.cyber.item3'],
       cta: 'programs.cyber.cta',
-      image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjeWJlciUyMHNhZmV0eSUyMGF3YXJlbmVzc3xlbnwxfHx8fDE3Njk3NjQ0OTB8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      imageAlt: 'Cyber safety workshops',
+      image: '/images/traning.jpeg',
+      imageAlt: 'women empowerment program',
     },
   ];
 

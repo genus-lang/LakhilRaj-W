@@ -96,9 +96,9 @@ export function WomenEmpowermentSection() {
               {/* Two smaller images */}
               <div className="rounded-xl overflow-hidden shadow-md">
                 <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1770239647673-1a0eb5d05a25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGZhYnJpYyUyMGJhZ3MlMjB0cmFkaXRpb25hbCUyMGNyYWZ0fGVufDF8fHx8MTc3MDU4MDMwMXww&ixlib=rb-4.1.0&q=80&w=1080"
+                  src="/images/p12.jpeg"
                   alt="Handmade fabric bags"
-                  className="w-full h-[180px] object-cover"
+                  className="w-full h-[180px] object-cover scale-80 transition-transform duration-500 hover:scale-90"
                 />
               </div>
               <div className="rounded-xl overflow-hidden shadow-md">
