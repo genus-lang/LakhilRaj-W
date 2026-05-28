@@ -489,7 +489,7 @@ const translations: Record<string, Record<Language, string>> = {
   
   // Footer
   'footer.tagline': { 
-    en: 'Making Change Possible, One Child at a Time', 
+    en: 'Empowering Women,Transforming Communities', 
     hi: 'एक-एक बच्चे के माध्यम से बदलाव को संभव बनाना', 
     es: 'Haciendo Posible el Cambio, Un Niño a la Vez', 
     fr: 'Rendre le Changement Possible, Un Enfant à la Fois', 
@@ -498,13 +498,13 @@ const translations: Record<string, Record<Language, string>> = {
     zh: '让改变成为可能，一次一个孩子' 
   },
   'footer.description': { 
-    en: 'A grassroots initiative focused on education, digital skills, and awareness.', 
-    hi: 'शिक्षा, डिजिटल कौशल और जागरूकता पर केंद्रित एक जमीनी पहल।', 
-    es: 'Una iniciativa comunitaria centrada en educación, habilidades digitales y conciencia.', 
-    fr: 'Une initiative locale axée sur l\'éducation, les compétences numériques et la sensibilisation.', 
-    de: 'Eine Basisinitiative mit Fokus auf Bildung, digitale Fähigkeiten und Bewusstsein.', 
-    pt: 'Uma iniciativa de base focada em educação, habilidades digitais e conscientização.', 
-    zh: '一项专注于教育、数字技能和意识的基层倡议。' 
+    en: 'A GRASSROOTS INITIATIVE FOR WOMEN EMPOWERMENT', 
+    hi: 'बदलाव के लिए एक जमीनी पहल', 
+    es: 'Una Iniciativa de Base para el Cambio', 
+    fr: 'Une Initiative Populaire pour le Changement', 
+    de: 'Eine Basisinitiative für Veränderung', 
+    pt: 'Uma Iniciativa de Base para Mudança', 
+    zh: '基层变革倡议' 
   },
   'footer.quickLinks': { 
     en: 'Quick Links', 

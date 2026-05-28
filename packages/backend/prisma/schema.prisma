@@ -517,3 +517,27 @@ model EventRegistration {
   status    String   @default("REGISTERED") // REGISTERED, ATTENDED, CANCELLED
   createdAt DateTime @default(now())
 }
+
+model Certificate {
+  id               String   @id @default(cuid())
+  certificateId    String   @unique // e.g. LRWF2026-0012
+  fullName         String
+  role             String
+  department       String
+  internshipPeriod String
+  duration         String
+  program          String
+  contributions    String   @db.Text
+  conduct          String
+  issueDate        String
+  completionDate   String
+  verificationUrl  String
+  founderName      String?  // e.g. Naresh Gaur
+  techSignatory    String?  // e.g. Meghram Meena or Ayush Kumar Tiwari
+  founderSignature String?  // path or URL to signature image
+  techSignature    String?  // path or URL to signature image
+  status           String   @default("VALID") // VALID, REVOKED
+  photo            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

@@ -153,6 +153,12 @@ export function Header() {
                 >
                   {t('team lakhil raj')}
                 </a>
+                <a
+                  href="/interns-members"
+                  className="block px-4 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
+                >
+                  {t('Interns & Members')}
+                </a>
                 {/* <a
                   href="/team#advisory"
                   className="block px-4 py-2.5 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:bg-[#F9FAFB] dark:hover:bg-[#1F4D47] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
@@ -1014,6 +1020,13 @@ export function Header() {
                   className="block py-2 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
                 >
                   {t('Team LAKHIL RAJ WELFARE FOUNDATION')}
+                </a>
+                <a
+                  href="/interns-members"
+                  onClick={closeMobileMenu}
+                  className="block py-2 text-[13px] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1E7A6E] dark:hover:text-[#4FD1C5] transition-colors"
+                >
+                  {t('Interns & Members')}
                 </a>
                 <a
                   href="/team#advisory"

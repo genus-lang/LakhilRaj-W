@@ -1,9 +1,34 @@
 import { PrismaClient } from '@prisma/client';
+import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🌱 Seeding products...');
+  console.log('🌱 Seeding products and admin user...');
+
+  // Create or ensure admin user exists. Use environment variables if provided,
+  // otherwise fall back to a default that should be changed after first run.
+  const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@lakhilraj.org';
+  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'ChangeMe123!';
+
+  const existingAdmin = await prisma.user.findUnique({ where: { email: ADMIN_EMAIL } });
+  if (!existingAdmin) {
+    const hashed = await bcrypt.hash(ADMIN_PASSWORD, 12);
+    const admin = await prisma.user.create({
+      data: {
+        name: 'Administrator',
+        email: ADMIN_EMAIL,
+        password: hashed,
+        role: 'ADMIN',
+        emailVerified: true,
+      },
+      select: { id: true, email: true, role: true },
+    });
+    console.log(`  ✅ Created admin: ${admin.email} (role=${admin.role})`);
+    console.log('  ⚠️  IMPORTANT: Change the seeded admin password immediately in production.');
+  } else {
+    console.log(`  ⏭️  Admin already exists: ${existingAdmin.email}`);
+  }
 
   const products = [
     {

@@ -17,6 +17,7 @@ import {
   UserCog,
   LogOut,
   Menu,
+  Award,
 } from 'lucide-react';
 
 const menuItems = [
@@ -27,6 +28,7 @@ const menuItems = [
   { id: 'payments', label: 'Payments', icon: CreditCard, href: null },
   { id: 'inventory', label: 'Inventory', icon: Archive, href: '/admin/inventory' },
   { id: 'promotions', label: 'Promotions', icon: Tag, href: null },
+  { id: 'certificates', label: 'Certificates', icon: Award, href: '/admin/certificates' },
   { id: 'notifications', label: 'Notifications', icon: Bell, href: null },
   { id: 'reports', label: 'Reports', icon: BarChart3, href: '/admin/reports' },
 ];
@@ -38,6 +40,7 @@ const pageTitles: Record<string, string> = {
   '/admin/inventory': 'Inventory',
   '/admin/reports': 'Reports',
   '/admin/settings': 'Settings',
+  '/admin/certificates': 'Certificates',
 };
 
 export default function AdminSharedLayout({ children }: { children: React.ReactNode }) {

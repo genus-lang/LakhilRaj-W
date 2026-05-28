@@ -132,6 +132,12 @@ export function Footer() {
                 {t('nav.impact')}
               </a>
               <a
+                href="/verify"
+                className="block text-[13px] text-[#E5E7EB] hover:text-[#F4B400] hover:translate-x-1 transition-all duration-200 font-['Inter',sans-serif]"
+              >
+                Verify Certificate
+              </a>
+              <a
                 href="/privacy-policy"
                 className="block text-[13px] text-[#E5E7EB] hover:text-[#F4B400] hover:translate-x-1 transition-all duration-200 font-['Inter',sans-serif]"
               >

@@ -15,6 +15,7 @@ import notificationRoutes from './notification.routes';
 import couponRoutes from './coupon.routes';
 import paymentRoutes from './payment.routes';
 import formsRoutes from './forms.routes';
+import certificateRoutes from './certificate.routes';
 import { authenticate } from '../middleware/auth.middleware';
 
 const router: import('express').Router = Router();
@@ -35,6 +36,7 @@ router.use('/notifications', notificationRoutes);
 router.use('/coupons', couponRoutes);
 router.use('/payments', paymentRoutes);
 router.use('/forms', formsRoutes);
+router.use('/certificates', certificateRoutes);
 router.delete('/reviews/:id', authenticate, deleteReview);
 
 export default router;
