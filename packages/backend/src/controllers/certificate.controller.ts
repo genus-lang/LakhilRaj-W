@@ -19,7 +19,7 @@ export const createCertificate = async (req: Request, res: Response) => {
 
     fields.forEach((f) => {
       if (Object.prototype.hasOwnProperty.call(body, f) && body[f] !== undefined) {
-        cols.push(`\"${f}\"`);
+        cols.push(`"${f}"`);
         params.push(body[f]);
       }
     });
@@ -33,7 +33,7 @@ export const createCertificate = async (req: Request, res: Response) => {
     const placeholdersArr: string[] = params.map((_, i) => `$${i + 1}`);
     placeholdersArr.push('CURRENT_TIMESTAMP');
     const placeholders = placeholdersArr.join(', ');
-    const sql = `INSERT INTO \"Certificate\" (${cols.join(',')}) VALUES (${placeholders}) RETURNING *;`;
+    const sql = `INSERT INTO "Certificate" (${cols.join(',')}) VALUES (${placeholders}) RETURNING *;`;
 
     const result = await prisma.$queryRawUnsafe(sql, ...params);
     const created = Array.isArray(result) ? result[0] : result;
