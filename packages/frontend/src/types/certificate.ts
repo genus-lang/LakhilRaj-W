@@ -1,4 +1,5 @@
 export interface Certificate {
+  id?: string;
   certificateId: string;
   fullName: string;
   role: string;
@@ -11,6 +12,7 @@ export interface Certificate {
   issueDate: string;
   completionDate: string;
   verificationUrl: string;
+  status?: 'VALID' | 'REVOKED' | string;
   photo?: string;
   founderName?: string;
   techSignatory?: string;

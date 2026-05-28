@@ -4,6 +4,16 @@ import { useState, useEffect } from 'react';
 import { Award, Plus, List, CheckCircle2, Copy, ExternalLink, RefreshCw, Trash2 } from 'lucide-react';
 import { Certificate } from '../types/certificate';
 
+type CertificatePayload = Omit<Certificate, 'id'> & {
+  certificateId: string;
+  verificationUrl: string;
+  founderName?: string;
+  founderSignature?: string;
+  techSignatory?: string;
+  techSignature?: string;
+  photo?: string | null;
+};
+
 export default function AdminCertificates() {
   const [activeTab, setActiveTab] = useState<'issue' | 'list'>('issue');
   const [isLoading, setIsLoading] = useState(false);
@@ -83,19 +93,19 @@ export default function AdminCertificates() {
     
     const verificationUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/verify/${certificateId}`;
 
-    const newCertData = {
+    const newCertData: CertificatePayload = {
       ...formData,
       certificateId,
       verificationUrl
     };
     // Attach signature choices
     if (includeFounderSignature) {
-      newCertData['founderName'] = 'Naresh Gaur';
-      newCertData['founderSignature'] = `/images/signatures/naresh_gaur.png`;
+      newCertData.founderName = 'Naresh Gaur';
+      newCertData.founderSignature = '/images/signatures/naresh_gaur.png';
     }
-    if (techSignatory) {
-      newCertData['techSignatory'] = techSignatory;
-      newCertData['techSignature'] = `/images/signatures/${techSignatory.toLowerCase().replace(/\s+/g,'_')}.png`;
+    if (techSignatory && techSignatory !== 'None') {
+      newCertData.techSignatory = techSignatory;
+      newCertData.techSignature = `/images/signatures/${techSignatory.toLowerCase().replace(/\s+/g, '_')}.png`;
     }
 
     try {

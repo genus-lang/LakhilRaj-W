@@ -9,12 +9,10 @@ export default function DownloadPdfButton() {
 
     if (!input) return;
     // Ensure webfonts are loaded before capturing to avoid text reflow/distortion
-    if (document['fonts'] && document['fonts'].ready) {
-      try {
-        await document['fonts'].ready;
-      } catch (e) {
-        // ignore
-      }
+    try {
+      await document.fonts.ready;
+    } catch {
+      // ignore font loading failures and continue with capture
     }
 
     // Use devicePixelRatio for crisp output and allow cross-origin images

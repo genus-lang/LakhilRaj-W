@@ -532,10 +532,10 @@ model Certificate {
   issueDate        String
   completionDate   String
   verificationUrl  String
-  founderName      String?  // e.g. Naresh Gaur
-  techSignatory    String?  // e.g. Meghram Meena or Ayush Kumar Tiwari
-  founderSignature String?  // path or URL to signature image
-  techSignature    String?  // path or URL to signature image
+  founderName      String? // e.g. Naresh Gaur
+  techSignatory    String? // e.g. Meghram Meena or Ayush Kumar Tiwari
+  founderSignature String? // path or URL to signature image
+  techSignature    String? // path or URL to signature image
   status           String   @default("VALID") // VALID, REVOKED
   photo            String?
   createdAt        DateTime @default(now())

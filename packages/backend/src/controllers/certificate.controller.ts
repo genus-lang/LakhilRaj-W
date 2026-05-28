@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { prisma } from '../lib/prisma';
 
 // Temporary: use raw SQL for create/fetch so API works without regenerating Prisma client
-export const createCertificate = async (req: Request, res: Response) => {
+export const createCertificate = async (req: Request, res: Response): Promise<void> => {
   try {
     const body = req.body || {};
     const fields = [
@@ -27,7 +27,10 @@ export const createCertificate = async (req: Request, res: Response) => {
     // Ensure updatedAt exists (DB requires it and has no default)
     cols.push('"updatedAt"');
 
-    if (cols.length === 0) return res.status(400).json({ success: false, error: 'No valid fields provided' });
+    if (cols.length === 0) {
+      res.status(400).json({ success: false, error: 'No valid fields provided' });
+      return;
+    }
 
     // Build placeholders: numbered for params, but use CURRENT_TIMESTAMP for updatedAt
     const placeholdersArr: string[] = params.map((_, i) => `$${i + 1}`);

@@ -148,7 +148,9 @@ export default function Verify() {
               setInternshipResults([json.data]);
             }
           }
-        } catch (err) {}
+        } catch (err) {
+          console.error('Auto-search failed:', err);
+        }
         setIsSearching(false);
       };
       runSearch();
