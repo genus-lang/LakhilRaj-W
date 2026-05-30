@@ -91,7 +91,7 @@ export default function AdminCertificates() {
     const randomNum = Math.floor(1000 + Math.random() * 9000);
     const certificateId = `LRWF${year}-${randomNum}`;
     
-    const verificationUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/verify/${certificateId}`;
+    const verificationUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://lakhilrajwelfarefoundation.com'}/verify/${certificateId}`;
 
     const newCertData: CertificatePayload = {
       ...formData,

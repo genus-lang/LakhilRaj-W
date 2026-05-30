@@ -32,7 +32,7 @@ export default async function CertificatePage({ params }: Props) {
   // Format the data as expected by InternshipCertificate
   const formattedData = {
     ...certificateData,
-    verificationUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/verify/${certificateData.certificateId}`
+    verificationUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'https://lakhilrajwelfarefoundation.com'}/verify/${certificateData.certificateId}`
   };
 
   return (
